@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F59",
+  "issue": 59,
+  "title": "Integrated circuits: same electricity and heat for logic and memory types",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 234939,
+      "name": "Integrated circuit, IC, logic type, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 344442,
+      "name": "Integrated circuit, IC, memory type, at plant",
+      "location": "GLO"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Both datasets take 36.75 kWh of electricity and 27.1 MJ of heat from heavy fuel oil per kg of circuit. Both name Umweltbundesamt (2021) as the source of their 2023 energy update.\n\nFor processors, that report gives 0.204 kWh of electricity per cm² of good die for packaging and testing (Table 25). With the logic type's wafer area of 0.02 m² per kg, this reproduces the 36.75 kWh. The table has no line for heat. For memory chips, the report says it could not update the production data and keeps those of an earlier study.\n\nQuestions to BAFU:\n\n1. How was the 27.1 MJ of heat derived?\n2. Is the memory type meant to carry the logic type's electricity and heat?",
+  "exposure": "The effect on results is small. The two energy lines give 29.4 kg CO₂-eq per kg of circuit: 5% of the logic type's 602 kg and 8% of the memory type's 347 kg. The heat is 2.8 kg of that. 37 other datasets use at least one of the two circuits directly.",
+  "method": "- The amounts and wafer areas were read from the ecoSpold XML files of BAFU:2026 v1, and the scores from BAFU's LCIA results workbook (EF 3.1, climate change).\n- Calculation: 0.204 kWh per cm² × 90% yield of packaging and testing × 200 cm² of wafer = 36.7 kWh per kg. With the memory type's 0.0191 m² of wafer the same calculation gives 35.1 kWh.\n- The report is [TEXTE 94/2021, Green Cloud Computing](https://www.umweltbundesamt.de/publikationen/green-cloud-computing): section 3.2.3.3.2.2 for processors, section 3.2.3.4.2 for memory chips.\n- Not checked: the earlier study that the report refers to for memory chips (Prakash et al. 2013).\n- The measurement and this text were prepared with an AI agent (Claude).",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-11",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/59"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on BAFU's release files. Then the finding is reported to BAFU.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "This comes from the discussion of the printed wiring board in [issue 56](https://github.com/sentier-dev/sentier-bafu/issues/56), which also covers the gold supply."
+}
