@@ -127,7 +127,11 @@ def reach_claim(reach: dict[str, dict[str, set]], text: str) -> dict:
     ]
     union = set().union(*(e["items"] for e in entries)) if entries else set()
     return claims.claim(
-        text, entries, by=claims.origin("code", "compare_builds.py, reach"), reach=len(union)
+        text,
+        entries,
+        by=claims.origin("code", "compare_builds.py, reach"),
+        # no dataset in reach is a claim without an entry: nothing moves, and it has no reach
+        reach=len(union) if entries else None,
     )
 
 
