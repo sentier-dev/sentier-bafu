@@ -39,7 +39,7 @@ brightway = [
     # What changed between the builds, before and after, in the format every Sentier dataset
     # repository writes (sentier-dev/sentier-diagnostics). Standard library only. Pinned to the
     # commit of main where its first version was merged, until it is tagged; then to that tag.
-    "sentier-diagnostics @ git+https://github.com/sentier-dev/sentier-diagnostics@117a586db3aa0bc30fbf87502b656bead5b7edc4",
+    "sentier-diagnostics @ git+https://github.com/sentier-dev/sentier-diagnostics@d8dd120afb4837778d9ef51d3cb43be572216d0a",
 ]
 
 [project.scripts]
