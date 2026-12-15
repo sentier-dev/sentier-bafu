@@ -472,7 +472,7 @@ class SiteTests(unittest.TestCase):
         index = parse(self.out / "index.html").find("main")
         sentences = [squash(n.text()) for n in index.find_all("span", "path-desc")]
         self.assertEqual(sentences, ["Someone measures it on the BAFU files.", "A second person repeats the measurement.",
-                                     "The finding is reported to BAFU.", "BAFU answers.", "A BAFU release covers the point."])
+                                     "The finding is reported to BAFU.", "If BAFU answers, its answer is recorded.", "A BAFU release covers the point."])
         self.assertEqual(index.find("h2", id="how").text(), "How it works")
 
     def test_no_generated_page_frames_the_path_by_a_release_or_says_what_bafu_will_do(self):

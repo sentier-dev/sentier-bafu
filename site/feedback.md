@@ -2,9 +2,9 @@
 
 This page shows what was reported to FOEN, what FOEN answered, and what is resolved. Feedback to FOEN is the main purpose of this workspace.
 
-The Swiss Federal Office for the Environment (FOEN) publishes the BAFU life-cycle inventory database and decides what it changes. Nothing on this site promises that FOEN will change its data.
+The Federal Office for the Environment (FOEN) publishes the BAFU life-cycle inventory database and decides what it changes. Nothing on this site promises that FOEN will change its data.
 
-This workspace is an initiative of the open-source community, represented by Départ de Sentier. It is not a cooperation with FOEN, and FOEN has not approved it. FOEN has made no commitment to take part in it, and nothing proposed here has a claim to be taken into the BAFU database. Findings are reported to FOEN through its own channels, and an answer is recorded here only when FOEN gives one.
+This workspace is an initiative of the open-source community, represented by Départ de Sentier. It is not a formal cooperation with FOEN, and FOEN has not officially approved it. FOEN has made no commitment to take part in it, and changes proposed here have no claim to be adopted into the BAFU database. Findings are reported to FOEN, and an answer is recorded here only when FOEN gives one.
 
 <!-- generated: feedback-lists -->
 

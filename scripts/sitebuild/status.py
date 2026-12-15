@@ -21,7 +21,7 @@ STEPS = (
     ("reported", "Measured", "Someone measures it on the {d} files."),
     ("repeated", "Repeated", "A second person repeats the measurement."),
     ("sent", "Reported to {p}", "The finding is reported to {p}."),
-    ("answer", "Answered by {p}", "{p} answers."),
+    ("answer", "Answered by {p}", "If {p} answers, its answer is recorded."),
     ("fixed_in", "Resolved", "{a_d} release covers the point."),
 )
 # The status of the findings that wait after each step, and the words under their count.

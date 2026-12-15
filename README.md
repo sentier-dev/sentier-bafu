@@ -2,7 +2,7 @@
 
 # BAFU inventory database: community findings
 
-This workspace collects measured findings on the BAFU life-cycle inventory database as feedback to the Swiss Federal Office for the Environment (FOEN), which decides what it changes. People who work with the database record here what they measure in the BAFU data, and a second person is asked to repeat each measurement.
+This workspace collects measured findings on the BAFU life-cycle inventory database as feedback to the Federal Office for the Environment (FOEN), which decides what it changes. People who work with the database record here what they measure in the BAFU data, and a second person is asked to repeat each measurement.
 
 Beside the findings, this workspace holds contributions (mappings, models and variants, which keep their own name) and community patches for users who need a change now.
 
@@ -91,4 +91,4 @@ Some files that come with the code keep their own terms:
 - The Rubik font in the patch tool's reports ([Rubik-OFL.txt](src/bafu_community_fixes/report_assets/Rubik-OFL.txt)) and the site's Nunito font ([OFL.txt](site/assets/OFL.txt)) are under the SIL Open Font License 1.1.
 - The Départ de Sentier logo (`site/assets/dds-logo.svg`) is by Sylvain Prevost, under CC BY 4.0 (see [site/README.md](site/README.md)).
 
-This workspace is an initiative of the open-source community, represented by Départ de Sentier. It is not a cooperation with FOEN, and FOEN has not approved it. FOEN has made no commitment to take part in it, and nothing proposed here has a claim to be taken into the BAFU database. Nothing in it implies FOEN's endorsement.
+This workspace is an initiative of the open-source community, represented by Départ de Sentier. It is not a formal cooperation with FOEN, and FOEN has not officially approved it. FOEN has made no commitment to take part in it, and changes proposed here have no claim to be adopted into the BAFU database. Nothing in it implies FOEN's endorsement.

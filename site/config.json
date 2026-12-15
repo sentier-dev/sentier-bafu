@@ -1,8 +1,8 @@
 {
   "dataset": "BAFU",
   "provider": "FOEN",
-  "provider_full": "the Swiss Federal Office for the Environment (FOEN)",
-  "position": "This workspace is an initiative of the open-source community, represented by Départ de Sentier. It is not a cooperation with FOEN, and FOEN has not approved it. FOEN has made no commitment to take part in it, and nothing proposed here has a claim to be taken into the BAFU database.",
+  "provider_full": "the Federal Office for the Environment (FOEN)",
+  "position": "This workspace is an initiative of the open-source community, represented by Départ de Sentier. It is not a formal cooperation with FOEN, and FOEN has not officially approved it. FOEN has made no commitment to take part in it, and changes proposed here have no claim to be adopted into the BAFU database.",
   "releases": [
     {
       "id": "2025-v2",

@@ -57,7 +57,7 @@ The scripts in `scripts/`, the stylesheet and the two scripts of the pages are t
 | Key | What it says | Left out |
 |---|---|---|
 | `provider`, `dataset`, `repository`, `site_url`, `releases` | the office that publishes the data (in English: `FOEN`), what the database is called (`BAFU`), where the repository and the site are, and the provider's releases. A release has an `id` (any name that can be the name of a page: `2026-v1`, `3.2`), a `name`, and may name its `background` (what the release is built on) | required, except `dataset` |
-| `provider_full`, `position` | the office's name where a page first gives it in full ("the Swiss Federal Office for the Environment (FOEN)"), and what this workspace is to the office, in this workspace's words: on the overview, on every page's foot | the short name; a sentence that the site is not run by the office |
+| `provider_full`, `position` | the office's name where a page first gives it in full ("the Federal Office for the Environment (FOEN)", the form the office gives), and what this workspace is to the office, in this workspace's words: on the overview, on every page's foot | the short name; a sentence that the site is not run by the office |
 | `index` | the index colour of this dataset's site: one colour as `"#rrggbb"`, or `{"color", "dark", "tint", "soft"}`. The build works out what is not given and refuses a colour that can't be read (below) | the brand's green |
 | `dataset_code_pattern` | what a dataset number looks like, as a pattern (`^[0-9]{6}$`): the findings list then looks a number up exactly and leads to the dataset's page | datasets have no number to look up |
 | `lookup_example` | the example in the lookup field | `F1` |
