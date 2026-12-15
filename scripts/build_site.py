@@ -99,6 +99,9 @@ class Site:
         # `position` what the office has said about this workspace, in this workspace's words.
         self.provider_full = self.config.get("provider_full") or self.provider
         self.position = self.config.get("position", "")
+        # `position_short` the same in one short sentence, for the foot of every page; the full text stays
+        # on the pages that carry it (the overview, and a page whose text gives it).
+        self.position_short = self.config.get("position_short", "")
         self.root_path = urlsplit(self.config["site_url"]).path.rstrip("/") + "/"
         self.records_config = community.load_config(self.root)
         self.docs = self.config["documents"]

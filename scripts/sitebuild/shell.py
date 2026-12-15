@@ -50,7 +50,8 @@ def shell(site, title, body, current, up="", page=None, description=None, head="
     # has given one (site/config.json, "position"), else that the site is not theirs.
     office = site.provider_full[:1].upper() + site.provider_full[1:]
     owner = (f"{esc(office)} publishes the {esc(site.dataset)} inventory database under its own Terms of Use. "
-             + (esc(site.position) if site.position else f"This site is not run by {p}, and nothing on it implies {p}'s endorsement."))
+             + (esc(site.position_short or site.position) if site.position
+                else f"This site is not run by {p}, and nothing on it implies {p}'s endorsement."))
     canonical = f'<link rel="canonical" href="{esc(c["site_url"] + page)}"><meta property="og:url" content="{esc(c["site_url"] + page)}">' if page else ""
     # A site with an index colour of its own says so on every page: the stylesheet is the same
     # file on every dataset site, and this one rule sets its tokens.
