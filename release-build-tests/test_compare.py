@@ -608,6 +608,400 @@ class Tables(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "the comparison counted 2 moved of 3"):
             account()
 
+    def chain_inputs(self):
+        """What compare_scores gives the writers, on the synthetic tables."""
+        import pandas as pd
+
+        rows = compare.compare_rows(self.base, self.cand, self.steps)
+        seeds = compare.relevant_seeds(rows["rows"], self.effective, ["climate", "fossils"])
+        graph = compare.consumer_graph(self.base[1], self.cand[1])
+        index = pd.Index(["farm", "gas", "mix"], name="code")
+        before = pd.DataFrame(
+            {"climate": [300.0, 0.0, 2.0], "fossils": [5.0, 36.0, 72.0]}, index=index
+        )
+        after = pd.DataFrame(
+            {"climate": [1.0, 0.0, 2.0], "fossils": [0.1, 0.0, 72.0 * (1 + 1e-9)]}, index=index
+        )
+        names = {
+            "farm": {"name": "Fruit", "location": "CH"},
+            "gas": {"name": "Gas", "location": "NO"},
+        }
+        moved, reach = {}, {}
+        scores = compare.compare_scores(before, after, seeds, graph, names, moved, reach)
+        comparison = {
+            "scores": scores,
+            "rows": rows["summary"],
+            "builds": {"candidate": {"datasets": 3}},
+            "linked_on_the_declared_flow": {"exchanges": 2},
+            "elementary_flows": {"exchanges_that_lost_their_ef_3_1_flow": 0},
+        }
+        records = (
+            {"databases": {"inventory": "x-2026"}, "tools": {"this repository": "abc1234"}},
+            {"databases": {"inventory": "x-2026-patched"}, "release": {"name": "X:2026"}},
+        )
+        steps = {AMOUNT: {"kind": "patch", "description": "Correct the disposal."}}
+        units = {"farm": "kg", "gas": "MJ", "mix": "MJ"}
+        return comparison, records, (before.to_dict(), after.to_dict()), names, steps, reach, units
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("sentier_diagnostics"), "needs sentier-diagnostics"
+    )
+    def test_the_comparison_is_written_as_a_chain_in_the_shared_format(self):
+        import tempfile
+
+        from release_build import diagnostics_account as account
+        from sentier_diagnostics import fileformat
+
+        comparison, records, scores, names, steps, reach, units = self.chain_inputs()
+        data = account.chain(
+            comparison, records, scores, names, {"climate": "kg CO2 eq"}, steps, reach, units,
+            item_groups={"farm": "agriculture", "gas": "fuels"},
+        )  # fmt: skip
+        self.assertEqual(fileformat.errors(data), [])
+        # a dataset's sector is its group; one without a sector has none
+        groups = {item["id"]: item["group"] for item in data["items"]}
+        self.assertEqual(groups.get("farm"), "agriculture")
+        self.assertEqual([s["id"] for s in data["states"]], ["before", "after"])
+        # noise belongs to a state, and none is built twice in a run: each state says so, and a
+        # step takes the noise of its two states, not measured either
+        for state in data["states"]:
+            self.assertEqual(
+                (state["noise"]["measured"], state["noise"]["note"]),
+                (False, "No state is built twice in a run."),
+            )
+        (step,) = data["steps"]
+        self.assertFalse(step["noise"]["measured"])
+        # the claim is the comparison's reach (farm in climate; farm, gas and mix in fossil
+        # resources), published as a count only
+        self.assertEqual((step["claim"]["reach"], step["claim"]["scope"][0]["items"]), (3, None))
+        climate = data["counts"]["steps"]["fixes"]["climate"]
+        self.assertEqual(climate["verdicts"]["as claimed"], 1)
+        self.assertEqual(climate["verdicts"]["not claimed"], 0)
+        # with a build of the world's factors, the countries' factors are a step of their own,
+        # claimed in the categories the install report names
+        with tempfile.TemporaryDirectory() as tmp:
+            world, provider = Path(tmp) / "world", Path(tmp) / "provider"
+            for folder in (world / "audit", provider / "logs"):
+                folder.mkdir(parents=True)
+            (world / "audit" / "scores.csv").write_text(
+                "code,climate,fossils\nfarm,300,5\ngas,0,36\nmix,1.5,72\n"
+            )
+            report = {"coverage": {"located_by_method": [["climate", 1], ["fossils", 0]]}}
+            (provider / "logs" / "install-report.json").write_text(json.dumps(report))
+            # the state "the world's factors" is BAFU's release built without the countries'
+            # factors, as the provider build was built: any other build is refused
+            record = world / "build.json"
+            for written, said in (
+                (None, "not a build with the world's factors"),
+                ({"install": {"located": True}}, "not a build with the world's factors"),
+                ({"install": {"located": False}, "patched": True}, "a patched copy"),
+                ({"install": {"located": False}, "release": {"name": "Y:2027"}},
+                 "another release"),
+                ({"install": {"located": False, "flow_links": {"file": "links.csv"}}},
+                 "another linking"),
+            ):  # fmt: skip
+                if written is not None:
+                    record.write_text(json.dumps(written))
+                with self.assertRaisesRegex(account.ChainError, said):
+                    account.chain(
+                        comparison, records, scores, names, {}, steps, reach, units,
+                        world=world, candidate=provider,
+                    )  # fmt: skip
+            record.write_text(json.dumps({"patched": False, "install": {"located": False}}))
+            data = account.chain(
+                comparison, records, scores, names, {}, steps, reach, units,
+                world=world, candidate=provider,
+            )  # fmt: skip
+            self.assertEqual(fileformat.errors(data), [])
+            self.assertEqual([s["id"] for s in data["states"]], ["world", "before", "after"])
+            located = data["steps"][0]
+            self.assertEqual(located["claim"]["text"], "Climate may move; nothing else moves.")
+            self.assertEqual(located["claim"]["scope"][0]["indicators"], ["climate"])
+            # mix moved 1.5 -> 2 in climate: as claimed; nothing moved in fossils
+            self.assertEqual(
+                data["counts"]["steps"]["located-factors"]["climate"]["verdicts"]["as claimed"], 1
+            )
+            # an install report that does not say where the countries' factors are refuses
+            (provider / "logs" / "install-report.json").write_text(json.dumps({"coverage": {}}))
+            with self.assertRaisesRegex(account.ChainError, "located_by_method"):
+                account.chain(
+                    comparison, records, scores, names, {}, steps, reach, units,
+                    world=world, candidate=provider,
+                )  # fmt: skip
+        # a value that moved outside every reach where the comparison says all is explained
+        # stops the file: the two must agree
+        narrowed = {method: {} for method in reach}
+        with self.assertRaisesRegex(account.ChainError, "outside the reach of every step"):
+            account.chain(comparison, records, scores, names, {}, steps, narrowed, units)
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("sentier_diagnostics"), "needs sentier-diagnostics"
+    )
+    def test_the_chain_and_the_comparison_count_what_nothing_explains_by_one_rule(self):
+        """The comparison judges every value above its threshold, however small. The chain
+        must not set such a value aside as "near zero", nor take the comparison's label
+        "unexplained" for a step that reaches it."""
+        import pandas as pd
+        from release_build import diagnostics_account as account
+        from sentier_diagnostics import fileformat
+
+        comparison, records, _, names, steps, _, units = self.chain_inputs()
+        rows = compare.compare_rows(self.base, self.cand, self.steps)
+        seeds = compare.relevant_seeds(rows["rows"], self.effective, ["climate", "fossils"])
+        graph = compare.consumer_graph(self.base[1], self.cand[1])
+        index = pd.Index(["farm", "gas", "mix"], name="code")
+        before = pd.DataFrame(
+            {"climate": [300.0, 2.0, 1e-9], "fossils": [5.0, 36.0, 72.0]}, index=index
+        )
+        # "mix" goes from 1e-9 to 5e-9 in climate, and no step reaches it there. Beside
+        # "gas" (2.0, in the same unit) it lies far below 1 % of the median size, the floor
+        # sentier-diagnostics would set by itself.
+        after = pd.DataFrame(
+            {"climate": [1.0, 2.0, 5e-9], "fossils": [0.1, 0.0, 72.0]}, index=index
+        )
+        moved, reach = {}, {}
+        scores = compare.compare_scores(before, after, seeds, graph, names, moved, reach)
+        self.assertEqual(scores["unexplained_moves"], 1)
+        tiny = comparison | {"scores": scores}
+        tables = (before.to_dict(), after.to_dict())
+        data = account.chain(tiny, records, tables, names, {}, steps, reach, units)
+        self.assertEqual(fileformat.errors(data), [])
+        climate = data["counts"]["steps"]["fixes"]["climate"]["verdicts"]
+        self.assertEqual((climate["not claimed"], climate["as claimed"]), (1, 1))
+        # the comparison's label among the reach, as it is when a row is unexplained: the
+        # value is still not claimed
+        labelled = {m: by | {account.UNEXPLAINED: {"mix"}} for m, by in reach.items()}
+        again = account.chain(tiny, records, tables, names, {}, steps, labelled, units)
+        self.assertEqual(again["counts"]["steps"]["fixes"]["climate"]["verdicts"]["not claimed"], 1)
+        # and the two counts must be equal: a comparison that calls one value unexplained
+        # where the chain finds none outside a reach is refused as well
+        wider = {m: by | {AMOUNT: {"farm", "mix"}} for m, by in reach.items()}
+        with self.assertRaisesRegex(account.ChainError, "0 values moved outside"):
+            account.chain(tiny, records, tables, names, {}, steps, wider, units)
+
+    def test_scores_are_read_exactly_on_both_sides(self):
+        import tempfile
+
+        from release_build import diagnostics_account as account
+
+        # A default CSV reader reads this score one bit off. A change of one bit would then be
+        # merged with no change, and a score the two sides read differently would read as one.
+        written = "449.49106478873813"
+        with tempfile.TemporaryDirectory() as tmp:
+            build = Path(tmp)
+            (build / "audit").mkdir()
+            (build / "audit" / "scores.csv").write_text(f"code,climate\nfarm,{written}\n")
+            exact = float(written)
+            self.assertEqual(compare.read_scores(build).at["farm", "climate"], exact)
+            self.assertEqual(
+                account.scores_of(build, ["climate"], ["farm"])["climate"]["farm"], exact
+            )
+
+    @unittest.skipUnless(
+        importlib.util.find_spec("sentier_diagnostics"), "needs sentier-diagnostics"
+    )
+    def test_each_fix_on_its_own_is_a_file_of_fixes_on_the_local_chain(self):
+        from release_build import diagnostics_account as account
+        from release_build import fixes_account
+        from sentier_diagnostics import fixes, matrix
+
+        comparison, records, scores, names, steps, reach, units = self.chain_inputs()
+        data, full = account.chain(
+            comparison, records, scores, names, {}, steps, reach, units, local=True
+        )
+        # the local chain: every dataset in its matrix, each claim with its list
+        self.assertEqual(data["audience"], "local")
+        self.assertEqual(matrix.against(full, data), [])
+        self.assertEqual(data["steps"][0]["claim"]["scope"][0]["items"], ["farm"])
+        before, after = scores
+        summary = {
+            "steps": [
+                {"id": "location-codes", "kind": "import fix"},
+                {"id": AMOUNT, "kind": "patch", "description": "Correct the disposal."},
+                {"id": NAMES, "kind": "patch", "description": "Correct the names."},
+                {"id": LOCATION, "kind": "patch", "description": "Correct the locations."},
+            ]
+        }
+        # the comparison says which patches reach a result: those are built alone
+        planned = fixes_account.plan(summary, comparison)
+        self.assertEqual(
+            [(b["id"], b["skip"], b["only"]) for b in planned["builds"]],
+            [
+                ("import-fixes", [AMOUNT, NAMES, LOCATION], None),
+                (AMOUNT, None, [AMOUNT]),
+                (NAMES, None, [NAMES]),
+            ],
+        )
+        self.assertEqual(planned["not_built"], [LOCATION])
+        # the patch to the amount alone moves the fruit, the names alone the gas and the mix
+        alone_amount = {m: dict(v) for m, v in before.items()}
+        alone_names = {m: dict(v) for m, v in before.items()}
+        for method in before:
+            alone_amount[method]["farm"] = after[method]["farm"]
+            for code in ("gas", "mix"):
+                alone_names[method][code] = after[method][code]
+        index = {"builds": planned["builds"], "not_built": planned["not_built"]}
+
+        built = {"import-fixes": before, AMOUNT: alone_amount, NAMES: alone_names}
+
+        def made(every_fix=after, results=built):
+            return fixes_account.fixes_file(
+                data, full, summary, index,
+                results=results,
+                every_fix=every_fix,
+                claims_of={
+                    fixes_account.IMPORT_FIXES: fixes_account.claim_of({}, "Nothing moves.", "t"),
+                    AMOUNT: fixes_account.claim_of(
+                        fixes_account.step_reach(reach, {AMOUNT}), "The fruit may move.", "t"
+                    ),
+                    NAMES: fixes_account.claim_of(
+                        fixes_account.step_reach(reach, {NAMES}), "The gas may move.", "t"
+                    ),
+                },
+                pairs=[], tolerance=account.tolerance_of(comparison),
+            )  # fmt: skip
+
+        f = made()
+        self.assertEqual(fixes.errors(f), [])
+        self.assertEqual(fixes.against(f, data, full), [])
+        self.assertEqual(
+            [one["id"] for one in f["fixes"]], ["import-fixes", AMOUNT, NAMES, LOCATION]
+        )
+        self.assertTrue(all(one["requires"] == ["import-fixes"] for one in f["fixes"][1:]))
+        # the base is BAFU's release, whose noise was not measured, and the release is the
+        # chain's state after it
+        self.assertEqual((f["of"]["base"], f["of"]["base_noise"]["measured"]), ("before", False))
+        self.assertEqual([(b["id"], b["state"]) for b in f["built"]], [("patched", "after")])
+        effect = {one["id"]: one["effect"] for one in f["fixes"]}
+        self.assertEqual(effect["import-fixes"], {"climate": [], "fossils": []})
+        self.assertEqual(effect[LOCATION], {"climate": [], "fossils": []})
+        self.assertEqual(len(effect[AMOUNT]["climate"]), 1)
+        # a patch alone is a build; two that were checked and are no pair add up exactly
+        self.assertEqual(fixes.label(f, [AMOUNT]), fixes.BUILT)
+        self.assertEqual(fixes.label(f, [AMOUNT, NAMES]), fixes.EXACT)
+        self.assertEqual(fixes.chosen(f, [AMOUNT])[1], ["import-fixes"])
+        both = fixes.compose(f, [AMOUNT, NAMES])["results"]
+        # results are in the matrix's order of items, the worst first
+        farm = [item[0] for item in full["items"]].index("farm")
+        self.assertEqual(both["climate"][farm], after["climate"]["farm"])
+        # a patched copy that is not the sum of its fixes is refused: two fixes called
+        # independent are not
+        wrong = {m: dict(v) for m, v in after.items()}
+        wrong["climate"]["farm"] = 7.0
+        with self.assertRaisesRegex(
+            ValueError, "built set 'patched'.*independent, and they are not"
+        ):
+            made(every_fix=wrong)
+        # also far below the size of the other values: every value is judged, with no floor
+        # (the sum of the effects gives 1.0 for the fruit, the built copy says 2.9)
+        small = {m: dict(v) for m, v in after.items()}
+        small["climate"]["farm"] = 2.9
+        with self.assertRaisesRegex(
+            ValueError, "built set 'patched'.*independent, and they are not"
+        ):
+            made(every_fix=small)
+        # results of a patch that was not built alone are refused
+        with self.assertRaisesRegex(fixes_account.FixesError, "not built alone"):
+            made(results=built | {LOCATION: before})
+
+    def test_what_a_patch_changes_counts_only_the_rows_a_score_follows(self):
+        """`changes_of`, on the made-up tables with their three patches: the amount patch
+        changes an input, the names patch elementary flows, and the location patch only a
+        field no score is computed from."""
+        from release_build import fixes_account
+
+        rows = compare.compare_rows(self.base, self.cand, self.steps)["rows"]
+        amount = fixes_account.changes_of(rows, {AMOUNT})
+        names = fixes_account.changes_of(rows, {NAMES})
+        location = fixes_account.changes_of(rows, {LOCATION})
+        self.assertTrue(amount["rows"] and amount["technosphere"] and not amount["emission"])
+        self.assertTrue(names["rows"] and names["emission"] and not names["technosphere"])
+        self.assertFalse(amount["rows"] & names["rows"])
+        # the location patch did change rows, and none of them is one a score follows
+        self.assertTrue(any(LOCATION in found for _, found in rows))
+        self.assertEqual(location, {"rows": set(), "technosphere": False, "emission": False})
+        both = fixes_account.changes_of(rows, {AMOUNT, NAMES})
+        self.assertEqual(both["rows"], amount["rows"] | names["rows"])
+        self.assertTrue(both["technosphere"] and both["emission"])
+        # with two patches at hand, the pairs are found from what each changes and reaches
+        changes = {AMOUNT: amount, NAMES: names}
+        apart = {AMOUNT: {"farm"}, NAMES: {"gas", "mix"}}
+        self.assertEqual(fixes_account.pairs_of([AMOUNT, NAMES], apart, changes), [])
+        meeting = {AMOUNT: {"farm", "mix"}, NAMES: {"gas", "mix"}}
+        self.assertEqual(len(fixes_account.pairs_of([AMOUNT, NAMES], meeting, changes)), 1)
+
+    def test_a_patch_that_was_passed_over_for_a_row_a_score_follows_is_built_alone(self):
+        """The comparison names the narrowest patch that fits a changed row, by dataset. A
+        wider patch on the same dataset could have made the change too. Where the row is one
+        a score follows, the comparison says that it passed the patch over, and the plan
+        builds it alone: its effect is measured and not declared empty."""
+        from release_build import fixes_account
+
+        fields = compare.step_fields(None) | {
+            "0001-a": {"exchange": {"amount"}, "process": set()},
+            "0009-b": {"exchange": {"amount", "flow"}, "process": set()},
+        }
+        chosen = compare.explain({"amount"}, ["0001-a", "0009-b"], "exchange", fields)
+        self.assertEqual(chosen, ["0001-a"])
+        self.assertEqual(
+            compare.could_explain({"amount"}, ["0001-a", "0009-b"], "exchange", fields),
+            ["0001-a", "0009-b"],
+        )
+        # on the made-up tables no dataset has two patches that fit one row
+        rows = compare.compare_rows(self.base, self.cand, self.steps)
+        self.assertEqual(rows["passed_over"], [])
+        # with a wider patch recorded on every dataset the amount patch changed, the row of
+        # the amount is passed over for it, and it is a row scores follow
+        wider = {AMOUNT: fields[AMOUNT], "0009-wider": fields["0009-b"]} | fields
+        steps = {code: [*found, "0009-wider"] for code, found in self.steps.items()}
+        rows = compare.compare_rows(self.base, self.cand, steps, wider)
+        self.assertTrue(rows["passed_over"])
+        self.assertTrue(all(also == ["0009-wider"] for _, also in rows["passed_over"]))
+        seeds = compare.relevant_seeds(rows["passed_over"], self.effective, ["climate", "fossils"])
+        self.assertEqual(compare.passed_over_seeds(seeds), {"0009-wider": 1})
+        # the plan: the comparison's reach, and what it passed over
+        comparison = self.chain_inputs()[0]
+        summary = {
+            "steps": [
+                {"id": "location-codes", "kind": "import fix"},
+                {"id": AMOUNT, "kind": "patch"},
+                {"id": "0009-wider", "kind": "patch"},
+                {"id": LOCATION, "kind": "patch"},
+            ]
+        }
+        plain = fixes_account.plan(summary, comparison)
+        self.assertEqual([b["id"] for b in plain["builds"]], ["import-fixes", AMOUNT])
+        self.assertEqual(plain["built_although_no_reach"], {})
+        said = comparison | {"scores": comparison["scores"] | {"passed_over": {"0009-wider": 1}}}
+        planned = fixes_account.plan(summary, said)
+        self.assertEqual(
+            [b["id"] for b in planned["builds"]], ["import-fixes", AMOUNT, "0009-wider"]
+        )
+        self.assertEqual(planned["built_although_no_reach"], {"0009-wider": 1})
+        self.assertEqual(planned["not_built"], [LOCATION])
+
+    def test_two_patches_are_a_pair_where_their_changes_meet(self):
+        from release_build import fixes_account
+        from sentier_diagnostics import fixes
+
+        a = {"rows": {("farm", 1)}, "technosphere": True, "emission": False}
+        b = {"rows": {("gas", 1)}, "technosphere": False, "emission": True}
+        c = {"rows": {("mix", 2)}, "technosphere": False, "emission": True}
+        same = {"rows": {("farm", 1)}, "technosphere": True, "emission": False}
+        self.assertEqual(fixes_account.pair_kind(a, same), fixes.SAME_ENTRY)
+        self.assertEqual(fixes_account.pair_kind(a, b), fixes.TECHNOSPHERE_AND_EMISSION)
+        # two changes to amounts of elementary flows in different rows add up exactly
+        self.assertIsNone(fixes_account.pair_kind(b, c))
+        changes = {"a": a, "b": b, "c": c}
+        # a pair only where what the two reach overlaps
+        reach = {"a": {"farm"}, "b": {"gas", "mix"}, "c": {"mix"}}
+        self.assertEqual(fixes_account.pairs_of(["a", "b", "c"], reach, changes), [])
+        reach["b"] = {"gas", "farm"}
+        self.assertEqual(
+            fixes_account.pairs_of(["a", "b", "c"], reach, changes),
+            [fixes.pair("a", "b", fixes.TECHNOSPHERE_AND_EMISSION)],
+        )
+
     def test_a_contribution_is_compared_with_the_patched_copy_under_its_own_name(self):
         from release_build import before_after_account
 

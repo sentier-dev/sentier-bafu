@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -232,6 +233,24 @@ class Plan(unittest.TestCase):
         self.assertEqual(paths["pinned_data"], Path("shared").resolve())
 
 
+class FixBuilds(unittest.TestCase):
+    def test_the_options_after_two_dashes_go_to_each_build(self):
+        seen = {}
+
+        def record(args):
+            seen.update(vars(args))
+            return 0
+
+        command = ["fix-builds", "release", "out", "--summary", "s.json", "--comparison", "c.json"]
+        command += ["--", "--tools", "t", "--linking", "brightway-flows"]
+        with unittest.mock.patch.object(build_release, "fix_builds", record):
+            self.assertEqual(build_release.main(command), 0)
+        # the options of the fix builds themselves, after the folders, are theirs
+        self.assertEqual((seen["summary"], seen["comparison"]), (Path("s.json"), Path("c.json")))
+        self.assertEqual((seen["release"], seen["out"]), (Path("release"), Path("out")))
+        self.assertEqual(seen["options"], ["--tools", "t", "--linking", "brightway-flows"])
+
+
 class Pins(unittest.TestCase):
     def test_the_importer_is_the_one_pinned_checkout(self):
         pins = build_release.load_pins()
@@ -436,7 +455,10 @@ class WholePathRecord(unittest.TestCase):
         self.assertEqual(
             steps["exports"]["reason"], "the patched build wrote no database to export"
         )
-        self.assertEqual(self.calls, ["provider-build", "patched-build"])
+        # the build with the world's factors runs beside the provider build, whatever the
+        # patched build does
+        self.assertEqual(self.calls, ["provider-build", "world-factors-build", "patched-build"])
+        self.assertEqual(steps["world factors build"]["status"], "completed")
         manifest = json.loads((self.root / "run" / "manifest.json").read_text())
         self.assertEqual(manifest["status"], "failed")
         self.assertIn("step patched build failed: the build wrote no record", manifest["problems"])

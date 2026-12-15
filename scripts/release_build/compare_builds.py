@@ -181,6 +181,25 @@ def explain(
     return sorted(known) if groups <= together else []
 
 
+def could_explain(
+    groups: set[str], steps: list[str], table: str, fields: dict[str, dict] | None = None
+) -> list[str]:
+    """Every recorded step that could account for a change to `groups` on its own: the steps
+    `explain` chooses among. It names the narrowest; the others are passed over."""
+    fields = STEP_FIELDS if fields is None else fields
+    return sorted(step for step in steps if step in fields and groups <= fields[step][table])
+
+
+def passed_over_seeds(seeds: dict[str, dict[str, set[str]]]) -> dict[str, int]:
+    """Per step that was passed over for a row a score follows: in how many datasets, at the
+    most over the methods. Such a step is given no reach by the comparison and may have one."""
+    found: dict[str, int] = {}
+    for by_step in seeds.values():
+        for step, datasets in by_step.items():
+            found[step] = max(found.get(step, 0), len(datasets))
+    return dict(sorted(found.items()))
+
+
 def may_change(step: str, kinds: set[str], fields: dict[str, dict] | None = None) -> bool:
     """Whether `step` changes exchanges of these kinds at all (`rows` in the table of steps)."""
     rows = ((STEP_FIELDS if fields is None else fields).get(step) or {}).get("rows")
@@ -226,7 +245,10 @@ def read_inventory(build: Path):
 def read_scores(build: Path):
     import pandas as pd
 
-    return pd.read_csv(build / "audit" / "scores.csv").set_index("code")
+    # Exactly, as written: a default reader rounds the last bit of about half the scores, and
+    # a change of one bit then reads as none (sentier-diagnostics, SPEC 16.4).
+    scores = pd.read_csv(build / "audit" / "scores.csv", float_precision="round_trip")
+    return scores.set_index("code")
 
 
 def read_json(path: Path) -> dict | None:
@@ -321,7 +343,7 @@ def compare_rows(
         frozenset(g for g, mask in changed_groups.items() if mask[i]) for i in changed.index
     ]
 
-    by_step, unexplained, rows = defaultdict(Counter), [], []
+    by_step, unexplained, rows, passed_over = defaultdict(Counter), [], [], []
     for row in changed.itertuples(index=False):
         kinds = {
             kind for kind in (row.flow_type_before, row.flow_type_after) if isinstance(kind, str)
@@ -340,6 +362,11 @@ def compare_rows(
             by_step[label][group] += 1
         by_step[label]["rows"] += 1
         rows.append((row, found))
+        # the steps on this dataset that could have made the change too, and were not named
+        also = [s for s in could_explain(set(row.groups), recorded, "exchange", fields)
+                if s not in found]  # fmt: skip
+        if found and also:
+            passed_over.append((row, also))
         if not found:
             unexplained.append({"dataset": row.process_id, "fields": sorted(row.groups)})
     datasets_by_step = defaultdict(set)
@@ -378,6 +405,9 @@ def compare_rows(
             "unexplained_count": len(unexplained) + len(process_unexplained),
         },
         "rows": rows,
+        # changed rows with the steps that could explain them too and were passed over for a
+        # narrower one: `(row, steps)`, as `rows`
+        "passed_over": passed_over,
     }
 
 
@@ -783,12 +813,15 @@ def compare(baseline: Path, candidate: Path, account_out: list | None = None) ->
 
     base_scores, cand_scores = read_scores(baseline), read_scores(candidate)
     seeds = relevant_seeds(rows["rows"], effective, list(base_scores.columns))
+    passed_over = relevant_seeds(rows["passed_over"], effective, list(base_scores.columns))
     names = cand[0].set_index("process_id")[["name", "location"]].to_dict("index")
     moved: dict[str, dict] = {}
     reach: dict[str, dict] = {}
     scores = compare_scores(
         base_scores, cand_scores, seeds, consumer_graph(base[1], cand[1]), names, moved, reach
     )
+    # steps that the attribution passed over for a row a score follows: `{step: datasets}`
+    scores["passed_over"] = passed_over_seeds(passed_over)
     audits = {
         label: json.loads((build / "audit" / "audit.json").read_text())
         for label, build in (("baseline", baseline), ("candidate", candidate))
@@ -865,6 +898,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("candidate", type=Path, help="Build folder of the patched copy")
     parser.add_argument("--out", type=Path, required=True, help="JSON file to write")
     parser.add_argument(
+        "--diagnostics",
+        type=Path,
+        metavar="FILE",
+        help="Also write the comparison as a chain of states in the format of sentier-diagnostics "
+        "(release_build/diagnostics_account.py)",
+    )
+    parser.add_argument(
+        "--world-factors",
+        type=Path,
+        metavar="BUILD",
+        help="With --diagnostics: the build of BAFU's release with the world's factors, so that "
+        "the chain shows the countries' factors as a step of their own",
+    )
+    parser.add_argument(
         "--before-after",
         type=Path,
         metavar="FILE",
@@ -874,7 +921,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     parts: list = []
     try:
-        result = compare(args.baseline, args.candidate, parts if args.before_after else None)
+        wanted = args.before_after or args.diagnostics
+        result = compare(args.baseline, args.candidate, parts if wanted else None)
     except (CompareError, FileNotFoundError) as error:
         print(f"Comparison failed: {error}", file=sys.stderr)
         return 2
@@ -889,6 +937,23 @@ def main(argv: list[str] | None = None) -> int:
             args.before_after.unlink(missing_ok=True)
             name = args.before_after.name
             print(f"  {name} not written, the page of the comparison is not shown: {error}")
+    if args.diagnostics:
+        # The same comparison as a chain of states. If it can't be written, the comparison
+        # stands, and the line says why.
+        try:
+            from release_build import diagnostics_account
+
+            # each dataset's unit, and BAFU's sector of it: the group a reader filters by
+            item_units, item_groups = diagnostics_account.items_of(args.candidate)
+            records, scores, _moved, names, units, steps, reach = parts
+            data = diagnostics_account.chain(
+                result, records, scores, names, units, steps, reach, item_units,
+                world=args.world_factors, candidate=args.baseline, item_groups=item_groups,
+            )  # fmt: skip
+            diagnostics_account.write(data, args.diagnostics)
+        except Exception as error:  # noqa: BLE001 - whatever stops this file, the comparison stands
+            args.diagnostics.unlink(missing_ok=True)
+            print(f"  {args.diagnostics.name} not written: {type(error).__name__}: {error}")
     climate = next(
         m for m in result["scores"]["methods"] if m["method"].endswith(":climate-change")
     )
