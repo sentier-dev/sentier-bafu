@@ -1,5 +1,5 @@
 name: BAFU data finding
-description: Something you measured in BAFU's data that looks wrong, or that you cannot explain
+description: Something you measured in the BAFU data that looks wrong, or that you cannot explain
 title: "[Finding] "
 # `needs-triage` means: no record of this finding has been merged yet. A workflow takes it off.
 labels: ["bafu-finding", "needs-triage"]
@@ -10,14 +10,14 @@ body:
     attributes:
       value: |
         Say in the title, in one line, what you observed. Give numbers with their units.
-        Quote dataset names, numbers and single values; never paste text from BAFU's reports.
+        Quote dataset names, numbers and single values; never paste text from the reports of the BAFU database.
 
         **What happens next**
 
         1. A record of your finding is proposed as a pull request. Its number is the number of this issue: issue 48 is finding F48.
         2. A maintainer reads the record and merges it. The finding is then listed on the site with the status "Needs a second measurement".
-        3. A second person repeats your measurement on BAFU's release files and comments here, beginning with the line `/repeated reproduced` or `/repeated not-reproduced`.
-        4. Findings are reported to BAFU together. BAFU decides what it changes; its answer is recorded here.
+        3. A second person repeats your measurement on the BAFU release files and comments here, beginning with the line `/repeated reproduced` or `/repeated not-reproduced`.
+        4. Findings are reported to FOEN together. FOEN decides what it changes; if it answers, its answer is recorded here.
   - type: dropdown
     id: kind
     attributes:
@@ -58,7 +58,7 @@ body:
     id: observation
     attributes:
       label: What the data says
-      description: The value with its unit and the exchange it sits on, what you compared it with, and why it looks wrong. If it is a question to BAFU, put the question here.
+      description: The value with its unit and the exchange it sits on, what you compared it with, and why it looks wrong. If it is a question to FOEN, put the question here.
     validations:
       required: true
   - type: textarea

@@ -52,10 +52,10 @@ Without `--data-root` and without `$SENTIER_DATA_ROOT` the command downloads the
 ## What is still the installer's and missing there
 
 - **The spelling of a location in a patched copy.** The import fixes write
-  `EURwoCH` where BAFU's results workbook says `Europe without Switzerland`. The join of
+  `EURwoCH` where the BAFU results workbook says `Europe without Switzerland`. The join of
   our scores with the published results is inside the installer, so until it knows that
   spelling, the datasets of that location are not compared when a patched copy is compared
-  with BAFU's published results. A pull request to sentier-brightway is prepared.
+  with the published BAFU results. A pull request to sentier-brightway is prepared.
 - **Five unit spellings** of Brightway Flows (`m2.a`, `m3.a`, `t.km`, `p.km`, `sm3`).
   `brightway_flows.py` spells them itself; they would be better placed in the installer.
 - **Which data files were read.** The installer does not record its reads, so the manifest

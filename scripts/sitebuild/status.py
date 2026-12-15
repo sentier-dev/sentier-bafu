@@ -13,16 +13,16 @@ import community
 
 from .text import day, esc, thousands
 
-# (evidence key, name of the step, what happens). {p} is the provider's name, {a_p} the name
-# with its article ("A ..." or "An ...").
+# (evidence key, name of the step, what happens). {p} is the name of the office that publishes
+# the data, {d} the name of its database, {a_d} that name with its article ("A ..." or "An ...").
 # The feedback is continuous: the path ends when a release of the provider covers the point,
 # and nothing here frames it as waiting for a release.
 STEPS = (
-    ("reported", "Measured", "Someone measures it on {p}'s files."),
+    ("reported", "Measured", "Someone measures it on the {d} files."),
     ("repeated", "Repeated", "A second person repeats the measurement."),
     ("sent", "Reported to {p}", "The finding is reported to {p}."),
     ("answer", "Answered by {p}", "{p} answers."),
-    ("fixed_in", "Resolved", "{a_p} release covers the point."),
+    ("fixed_in", "Resolved", "{a_d} release covers the point."),
 )
 # The status of the findings that wait after each step, and the words under their count.
 AFTER = {
@@ -120,7 +120,7 @@ def finding_tracker(site, f, up=""):
         f'<section class="tracker{" is-off" if off else ""}" aria-label="Where this finding stands">'
         + path(steps, "The path of this finding")
         + f'<p class="stage-line"><strong>{esc(site.label(f["stage"]))}.</strong> '
-        f'{esc(community.status_description(f["stage"], p))}</p></section>'
+        f'{esc(community.status_description(f["stage"], p, site.dataset))}</p></section>'
     )
 
 
@@ -144,7 +144,7 @@ def chips(site, counts, href="#stage-{}", label="Filter by status"):
     """The statuses as links. Without the script a link filters the rows on the page
     (the stylesheet hides the others); with it, the list script takes the click."""
     out = f'<div class="chips" role="group" aria-label="{esc(label)}">'
-    for status in community.statuses(site.provider):
+    for status in community.statuses(site.provider, site.dataset):
         key, n = status["key"], counts.get(status["key"], 0)
         if key == "not-a-defect":
             out += '<span class="chips-gap">Off the path</span>'
@@ -165,7 +165,7 @@ def path_with_counts(site, up=""):
         stage, one, many = AFTER[key]
         n = counts.get(stage, 0)
         caption = esc((one if n == 1 else many).format(p=p))
-        box = f'<span class="path-desc">{esc(text.format(p=p, a_p=community.with_article(p)))}</span>' + (
+        box = f'<span class="path-desc">{esc(text.format(p=p, d=site.dataset, a_d=community.with_article(site.dataset)))}</span>' + (
             f'<a class="path-count{" help" if stage == "filed" else ""}" href="{up}findings.html#stage-{stage}">'
             f"<strong>{thousands(n)}</strong> <span>{caption}</span></a>"
             if n else f'<span class="path-count none"><strong>0</strong> <span>{caption}</span></span>'
@@ -187,7 +187,7 @@ def path_with_counts(site, up=""):
 def vocabulary(site):
     """Every status with its meter and the one sentence that is true of every finding that has it."""
     rows = ""
-    for status in community.statuses(site.provider):
+    for status in community.statuses(site.provider, site.dataset):
         mark = meter(TYPICAL[status["key"]]) if status["key"] in TYPICAL else OFF
         rows += f'<div><dt>{mark}{esc(status["label"])}</dt><dd>{esc(status["description"])}</dd></div>'
     return f'<dl class="panel vocabulary">{rows}</dl>'

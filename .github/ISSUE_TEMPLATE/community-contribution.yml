@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        A contribution is a proposal with evidence. A variant keeps its own name and never replaces BAFU's numbers.
-        A maintainer adds a record for the contribution; its status follows the review. BAFU decides what it changes.
+        A contribution is a proposal with evidence. A variant keeps its own name and never replaces the BAFU numbers.
+        A maintainer adds a record for the contribution; its status follows the review. FOEN decides what it changes.
   - type: input
     id: baseline
     attributes:
@@ -35,5 +35,5 @@ body:
   - type: textarea
     id: upstream
     attributes:
-      label: What to recommend to BAFU
+      label: What to recommend to FOEN
       description: Say whether it is a change to the data, a variant that stands beside it, or a repair every reader of the release needs.

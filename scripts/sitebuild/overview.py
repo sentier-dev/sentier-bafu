@@ -20,12 +20,12 @@ def second_measurement_list(site, up="", limit=5):
 
 def ways(site, up=""):
     """The three ways to take part."""
-    p = esc(site.provider)
+    d = esc(site.dataset)
     report = f"{site.repo}/issues/new?template={site.finding_form}"
     return (
         '<div class="ways">'
         f'<div class="card"><h3>Repeat a measurement</h3><p>Take a finding that needs a second measurement, repeat it on '
-        f"{p}'s files and write in its discussion what you got. A different result is as useful as the same one.</p>"
+        f"the {d} files and write in its discussion what you got. A different result is as useful as the same one.</p>"
         f'<a class="arrow" href="{up}take-part.html">How to take part</a></div>'
         '<div class="card"><h3>Report a finding</h3><p>Say which dataset and which release, what you measured and how. '
         f'Reporting needs a free GitHub account.</p>{ext(report, "Report a finding")}</div>'
@@ -40,11 +40,12 @@ def overview(site):
     waiting = site.triage["counts"].get("filed", 0)
     opening = (
         f'<section class="wrap hero"><p class="eyebrow">{d} life-cycle inventory database</p>'
-        f"<h1>Feedback on {p}'s inventory data, from the people who use it</h1>"
+        f"<h1>Feedback on the {d} inventory data, from the people who use it</h1>"
         f'<p class="lead">Users of the {d} life-cycle inventory database record here what they find in the data, check '
-        f"each other's measurements and report the findings to {p}. "
+        f"each other's measurements and report the findings to {esc(site.provider_full)}. "
         f"{p} decides what it changes.</p>"
-        f'<div class="actions"><a class="button primary" href="findings.html">See the findings</a></div>'
+        + (f'<p class="note position">{esc(site.position)}</p>' if site.position else "")
+        + f'<div class="actions"><a class="button primary" href="findings.html">See the findings</a></div>'
         f"{shell.lookup(site)}</section>"
     )
     steps = (
@@ -65,7 +66,7 @@ def overview(site):
         '<section class="wrap section" aria-labelledby="part"><div class="section-head"><h2 id="part">Take part</h2></div>'
         + ways(site)
         + (f'<p class="aside">For those who need a change now, the <a href="{site.patched_page}">patched copy</a> '
-           f"applies community patches to a copy of {p}'s files. A community patch is not {p}'s correction.</p>"
+           f"applies community patches to a copy of the {d} files. A community patch is not {p}'s correction.</p>"
            if site.patched_page else "")
         + "</section>"
     )

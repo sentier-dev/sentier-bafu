@@ -3,7 +3,7 @@
 The site is built from the records, not written by hand:
 
 - one page per finding (`community/findings/<number // 1000>/F<number>.json`) and per contribution (`community/contributions/C*.json`), so it holds thousands of them;
-- one page per dataset a finding names (`datasets/<code>.html`), per BAFU release (`releases/<id>.html`) and per report to BAFU (`feedback/<batch>.html`);
+- one page per dataset a finding names (`datasets/<code>.html`), per BAFU release (`releases/<id>.html`) and per report to FOEN (`feedback/<batch>.html`);
 - the overview, what changed (`changes.html`, `feed.xml`), housekeeping for maintainers, the sitemap;
 - the prose pages named in `site/config.json`, written in Markdown, with generated blocks where a marker asks for one.
 
@@ -56,11 +56,12 @@ The scripts in `scripts/`, the stylesheet and the two scripts of the pages are t
 
 | Key | What it says | Left out |
 |---|---|---|
-| `provider`, `dataset`, `repository`, `site_url`, `releases` | whose data it is, what the database is called, where the repository and the site are, and the provider's releases. A release has an `id` (any name that can be the name of a page: `2026-v1`, `3.2`), a `name`, and may name its `background` (what the release is built on) | required, except `dataset` |
+| `provider`, `dataset`, `repository`, `site_url`, `releases` | the office that publishes the data (in English: `FOEN`), what the database is called (`BAFU`), where the repository and the site are, and the provider's releases. A release has an `id` (any name that can be the name of a page: `2026-v1`, `3.2`), a `name`, and may name its `background` (what the release is built on) | required, except `dataset` |
+| `provider_full`, `position` | the office's name where a page first gives it in full ("the Swiss Federal Office for the Environment (FOEN)"), and what this workspace is to the office, in this workspace's words: on the overview, on every page's foot | the short name; a sentence that the site is not run by the office |
 | `index` | the index colour of this dataset's site: one colour as `"#rrggbb"`, or `{"color", "dark", "tint", "soft"}`. The build works out what is not given and refuses a colour that can't be read (below) | the brand's green |
 | `dataset_code_pattern` | what a dataset number looks like, as a pattern (`^[0-9]{6}$`): the findings list then looks a number up exactly and leads to the dataset's page | datasets have no number to look up |
 | `lookup_example` | the example in the lookup field | `F1` |
-| `finding_label`, `finding_form` | the label of an issue that is a finding, and the file name of its form in `.github/ISSUE_TEMPLATE/`. The form's field for the release is headed "*provider* release it was observed in" | `finding`, `data-finding.yml` |
+| `finding_label`, `finding_form` | the label of an issue that is a finding, and the file name of its form in `.github/ISSUE_TEMPLATE/`. The form's field for the release is headed "*dataset* release it was observed in" | `finding`, `data-finding.yml` |
 | `older_numbering_until`, `older_numbering_note` | the last finding number of an older numbering, and a sentence about it for the table of findings | this repository's number; a sibling sets `0` |
 | `ledger_notes` | sentences for the head of the table of findings (`ledger.md`) | none |
 | `download` | how a file of a build is handed out: `{title, intro, points, more, accept, cancel, page, anchor, free}`. A link to a file then asks first: it leads to `page#anchor`, and `assets/download.js` shows these words in a dialog and hands out the file only when the reader accepts. `free` names files that hold no data (a manifest), linked as they are. See "The walk through a run" | a file is linked as it is |
@@ -216,21 +217,21 @@ To say it outright, start the state with `ok:`, `part:` or `todo:`; the prefix i
 
 ## Words
 
-The public word for where a finding stands is **status**, and the site shows it in words. The keys below stay inside the code, the JSON, `data-stage` attributes and the anchors `#stage-<key>`. Texts carry a `{provider}` placeholder; the name comes from `provider` in `site/config.json`.
+The public word for where a finding stands is **status**, and the site shows it in words. The keys below stay inside the code, the JSON, `data-stage` attributes and the anchors `#stage-<key>`. Texts carry a `{provider}` placeholder for the office and a `{dataset}` placeholder for the database; the names come from `provider` and `dataset` in `site/config.json`.
 
 | Key | Status shown | Reached when the record has |
 |---|---|---|
 | `filed` | Needs a second measurement | nothing but `reported` |
 | `confirmed` | Repeated, not yet reported | `repeated` with result `reproduced`, by someone other than the reporter |
-| `sent` | Reported to BAFU | `sent` |
-| `answered` | Answered by BAFU | `answer` |
+| `sent` | Reported to FOEN | `sent` |
+| `answered` | Answered by FOEN | `answer` |
 | `fixed` | Resolved | `fixed_in` |
 | `not-a-defect` | For information | `closed.as = "not-a-defect"` |
 | `withdrawn` | Withdrawn | `closed.as = "withdrawn"` |
 
-The status is the first that applies of `closed`, `fixed_in`, `answer`, `sent`, `repeated`; otherwise the finding is `filed`. A community patch and BAFU's answer are facts beside the status, never a status.
+The status is the first that applies of `closed`, `fixed_in`, `answer`, `sent`, `repeated`; otherwise the finding is `filed`. A community patch and FOEN's answer are facts beside the status, never a status.
 
-The tracker shows the five steps of the path, in these words wherever it appears: Measured, Repeated, Reported to BAFU, Answered by BAFU, Resolved. A step is shown as done only when the record holds its evidence. A step without evidence that a later step has passed says "not recorded". The feedback is continuous and not tied to BAFU's releases: a finding is resolved once a BAFU release covers the point, and no generated text frames the path as waiting for a release or says what BAFU will do.
+The tracker shows the five steps of the path, in these words wherever it appears: Measured, Repeated, Reported to FOEN, Answered by FOEN, Resolved. A step is shown as done only when the record holds its evidence. A step without evidence that a later step has passed says "not recorded". The feedback is continuous and not tied to the BAFU releases: a finding is resolved once a BAFU release covers the point, and no generated text frames the path as waiting for a release or says what FOEN will do.
 
 Generated text follows the house style: British spelling; "12 October 2026" in prose and "12 Oct 2026" in lists, always inside `<time datetime>`; no person's name except the author and the authoriser of a community patch, as the registry gives them; never stage, triage, ledger, layer, upstream, provider, candidate or fix (except "import fix") for the site's own things.
 
@@ -262,8 +263,8 @@ Everything a page needs comes from two modules. Neither is specific to a templat
 | `stage(record)` | the status key of a finding |
 | `STATUSES`, `statuses(provider)` | the vocabulary in path order: `key`, `label`, `description` (one sentence, true of every finding with that status) |
 | `status_label(key, provider)`, `status_description(key, provider)` | the words for one key |
-| `KINDS`, `OUTCOMES`, `DATASET_ROLES` | kind of a finding, outcome of BAFU's answer, role of a listed dataset, each with its words |
-| `CONTRIBUTION_CLASSES`, `CONTRIBUTION_GROUPS` | class of a contribution; the group says whether it can enter the patched copy or stands beside BAFU's numbers |
+| `KINDS`, `OUTCOMES`, `DATASET_ROLES` | kind of a finding, outcome of FOEN's answer, role of a listed dataset, each with its words |
+| `CONTRIBUTION_CLASSES`, `CONTRIBUTION_GROUPS` | class of a contribution; the group says whether it can enter the patched copy or stands beside the BAFU numbers |
 | `evidence(record)` | the dated evidence of a record, oldest first: `(date, name, block)` |
 | `last_change(record)` | date of the newest evidence: when the finding changed, not when its issue did |
 | `waiting_since(record)` | that date while the finding is still on the path; `None` once it is resolved or closed |

@@ -94,6 +94,11 @@ class Site:
         self.elsewhere = self.built_by != own
         self.dataset = self.config["dataset"]
         self.provider = self.config["provider"]
+        # The provider is the office that publishes the data; `dataset` names its database.
+        # `provider_full` is the office's name where a page first gives it in full, and
+        # `position` what the office has said about this workspace, in this workspace's words.
+        self.provider_full = self.config.get("provider_full") or self.provider
+        self.position = self.config.get("position", "")
         self.root_path = urlsplit(self.config["site_url"]).path.rstrip("/") + "/"
         self.records_config = community.load_config(self.root)
         self.docs = self.config["documents"]

@@ -21,9 +21,9 @@ Interface for the site build and other tools (all take plain records, none reads
     load_contributions(root)           every contribution record; record.path is its file
     load_patches(root)                 community/patches.json: the community patches, as the registry has them
     stage(record)                      the stage key, computed as above
-    STATUSES, statuses(provider)       the status vocabulary in path order: key, label, description
+    STATUSES, statuses(provider, dataset)  the status vocabulary in path order: key, label, description
     status_label(key, provider)        the words the site shows for a stage key
-    status_description(key, provider)  one sentence, true of every finding with that status
+    status_description(key, provider, dataset)  one sentence, true of every finding with that status
     KINDS, OUTCOMES, DATASET_ROLES     the other fixed vocabularies, with their words
     CONTRIBUTION_CLASSES               class of a contribution and the group it belongs to
     evidence(record)                   the dated evidence of a record, oldest first
@@ -145,12 +145,13 @@ LAST_LEGACY_NUMBER = 47
 # ----------------------------------------------------------------------------- vocabularies
 
 # The path of a finding, in order. `key` is internal; the site shows `label`.
-# {provider} is the dataset provider's name from site/config.json.
+# {provider} is the name of the office that publishes the data, {dataset} the name of the
+# database, both from site/config.json; {a_dataset} is the database's name with its article.
 STATUSES = [
     {
         "key": "filed",
         "label": "Needs a second measurement",
-        "description": "No second person is on record as having repeated this measurement on {provider}'s files.",
+        "description": "No second person is on record as having repeated this measurement on the {dataset} files.",
     },
     {
         "key": "confirmed",
@@ -170,7 +171,7 @@ STATUSES = [
     {
         "key": "fixed",
         "label": "Resolved",
-        "description": "{a_provider} release covers this point; the release is named below.",
+        "description": "{a_dataset} release covers this point; the release is named below.",
     },
     {
         "key": "not-a-defect",
@@ -215,7 +216,7 @@ RETAINED_KINDS = {"ask", "objection", "earlier-interpretation"}
 # beside the provider's numbers under its own name and never replaces them.
 CONTRIBUTION_GROUPS = {
     "patched-release": "Can enter the patched copy",
-    "beside": "Stands beside {provider}'s numbers",
+    "beside": "Stands beside the {dataset} numbers",
 }
 CONTRIBUTION_CLASSES = [
     {
@@ -234,7 +235,7 @@ CONTRIBUTION_CLASSES = [
         "key": "re-declaration",
         "label": "Re-declaration",
         "group": "patched-release",
-        "description": "A unit or label that {provider}'s own change log corrects.",
+        "description": "A unit or label that the {dataset} change log corrects.",
     },
     {
         "key": "variant",
@@ -284,17 +285,25 @@ def with_article(name):
     return ("An " if str(name)[:1].lower() in "aeiou" else "A ") + str(name)
 
 
-def statuses(provider):
-    """The status vocabulary with the provider's name filled in."""
-    return [{k: v.format(provider=provider, a_provider=with_article(provider)) for k, v in s.items()} for s in STATUSES]
+def names(provider, dataset=None):
+    """What the vocabulary fills in: the office that publishes the data and the database.
+    A repository that names no database separately uses the provider's name for both."""
+    dataset = dataset or provider
+    return {"provider": provider, "dataset": dataset, "a_dataset": with_article(dataset)}
+
+
+def statuses(provider, dataset=None):
+    """The status vocabulary with the names of the provider and of its database filled in."""
+    words = names(provider, dataset)
+    return [{k: v.format(**words) for k, v in s.items()} for s in STATUSES]
 
 
 def status_label(key, provider):
     return STATUSES[STAGE_ORDER[key]]["label"].format(provider=provider)
 
 
-def status_description(key, provider):
-    return STATUSES[STAGE_ORDER[key]]["description"].format(provider=provider, a_provider=with_article(provider))
+def status_description(key, provider, dataset=None):
+    return STATUSES[STAGE_ORDER[key]]["description"].format(**names(provider, dataset))
 
 
 # ------------------------------------------------------------------------------ JSON Schema
@@ -929,7 +938,7 @@ def index_text(findings, config=None):
     """The one-line-per-finding table, generated from the records; the site publishes it."""
     config = config or load_config()
     provider = config["provider"]
-    vocabulary = "".join(f"| **{s['label']}** | {s['description']} |\n" for s in statuses(provider))
+    vocabulary = "".join(f"| **{s['label']}** | {s['description']} |\n" for s in statuses(provider, config.get("dataset")))
     rows = "".join(
         f"| {r['id']} | {concerns(r)} | {r['title']} | {release_names(r, config)} | "
         f"{status_label(stage(r), provider)} | "

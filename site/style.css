@@ -203,6 +203,7 @@ a.ext:not(.button) {
 .lead { font-size: var(--t-lg); line-height: 1.55; max-width: var(--measure); }
 .quiet { color: var(--muted); }
 .note { margin-top: var(--s1); font-size: var(--t-sm); color: var(--muted); line-height: 1.5; }
+.hero .position { max-width: var(--measure); }
 
 /* prose: every direct child keeps the reading width; what holds records opts out on a .wide page */
 .prose { min-width: 0; font-size: var(--t-read); line-height: 1.65; }

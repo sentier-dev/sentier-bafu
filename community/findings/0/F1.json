@@ -39,7 +39,7 @@
   "answer": {
     "date": "2026-10-12",
     "outcome": "confirmed",
-    "summary": "BAFU confirmed the error and gave corrected amounts. They equal each dataset's own polyethylene granulate input. BAFU said it will correct the datasets in its next release.",
+    "summary": "FOEN confirmed the error and gave corrected amounts. They equal each dataset's own polyethylene granulate input. FOEN said it will correct the datasets in its next release.",
     "url": "https://github.com/sentier-dev/sentier-bafu/issues/6#issuecomment-6312243969"
   },
   "fixed_in": null,

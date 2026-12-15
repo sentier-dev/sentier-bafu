@@ -15,6 +15,6 @@ The contribution description's broader 787-family count is not the scope reprodu
 - Full reconstructed-export score parity against the same pinned baseline.
 - Held-out forecasting performance and applicability of normalization constraints.
 - Coverage of columns outside the toolkit's explicit checks and obsolete-sector handling.
-- Partner approvals and any agreed recommendation to BAFU.
+- Partner approvals and any agreed recommendation to FOEN.
 
 The result is attached to C001 as partial validation. C001 remains proposed. The next recommendation should distinguish a useful compact representation from a source-dataset correction and from a forecasting extension.

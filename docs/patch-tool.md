@@ -1,6 +1,6 @@
 # The patch tool
 
-`bafu-community-fixes` reads BAFU's release (its life cycle inventories, distributed as EcoSpold 1 XML), makes
+`bafu-community-fixes` reads the BAFU release (its life cycle inventories, distributed as EcoSpold 1 XML), makes
 it schema-compliant, applies the community patches, and writes EcoSpold 1 XML again, optionally
 with additional fields. Its package is `src/bafu_community_fixes/`; its commands are `bafu-fixes`
 and `bafu-fixes-tui`.
@@ -109,7 +109,7 @@ output stays valid. Extensions record:
 - the original BAFU number of each exchange that got a dummy number (`originalNumber`)
 
 The tool reads two more attributes of a dataset there and never writes them itself: `label`
-and `credit`. The export of a build writes them (*Modified Data* and BAFU's credit) into the
+and `credit`. The export of a build writes them (*Modified Data* and the BAFU credit) into the
 copy it packs as ecoSpold v1, see [Exports](exports.md), so that the tool can read such a
 copy again.
 
@@ -184,18 +184,18 @@ def fix_something(db: Database) -> None:
   patches in the repository; the site reads the patches from that file, and the check of
   the records fails while the file differs from the patches. Never edit it by hand.
 - Open a pull request with the patch, its test and `community/patches.json`. Its checks run
-  the patch on BAFU's full release and show what it changes there: see
+  the patch on the full BAFU release and show what it changes there: see
   [Full release run](../community/ci/README.md#full-release-run).
 
 ## Patches
 
 `uv run bafu-fixes list` prints the import fixes and patches of this checkout, with who
 authorised each patch and the findings it answers; `list --json` gives the same to other
-tools. How many datasets, exchanges and values each one changes in BAFU's release is
+tools. How many datasets, exchanges and values each one changes in the BAFU release is
 measured by the [Full release run](../community/ci/README.md#full-release-run) on every
 change, and listed in its job summary.
 
-Patches 0004–0008 change BAFU's own flow attributes and don't depend on 0010, which
+Patches 0004–0008 change the BAFU flow attributes and don't depend on 0010, which
 only adds links. The Brightway Flows data in `src/bafu_community_fixes/data/` is used
 with its author's permission (see
 [the README there](../src/bafu_community_fixes/data/README.md)); rebuild it from public sources

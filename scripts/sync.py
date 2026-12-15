@@ -123,6 +123,7 @@ def quote(text):
 def announcement(records, config):
     """The comment that says where the findings of an issue stand: generated from the records."""
     provider, site = config["provider"], config["site_url"]
+    dataset = config.get("dataset") or provider
     releases = {release["id"]: release["name"] for release in config["releases"]}
     parts, closing = [], all(community.stage(record) in FINAL for record in records)
     for record in records:
@@ -133,7 +134,7 @@ def announcement(records, config):
         )
         if key == "filed":
             body = (
-                f"This issue is recorded as a finding. To help, repeat the measurement on {provider}'s "
+                f"This issue is recorded as a finding. To help, repeat the measurement on the {dataset} "
                 "release files and comment here, beginning with the line `/repeated reproduced` or "
                 "`/repeated not-reproduced`; then say what you measured and got."
             )

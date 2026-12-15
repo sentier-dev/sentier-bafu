@@ -2,11 +2,11 @@
 
 `scripts/export_release.py` turns a Brightway build of the patched copy into files for
 openLCA, SimaPro and Brightway, each with its provenance. It also packs the patched copy in
-the format BAFU's release comes in, ecoSpold v1, with the same provenance. It is the last
+the format the BAFU release comes in, ecoSpold v1, with the same provenance. It is the last
 step of a build and runs outside the package project, on its own pinned requirements.
 
 The writers come from [bw-interchange-export](https://gitlab.com/eos-lci/bw-interchange-export)
-(MIT), pinned by commit in the script. The step adds what BAFU's
+(MIT), pinned by commit in the script. The step adds what the BAFU
 [Terms of Use](terms-of-use.md) ask of anything passed on: the credit, the *Modified Data*
 label and the record of modifications.
 
@@ -46,7 +46,7 @@ uv lock --script scripts/export_release.py --python 3.12
 `--brightway-dir` is required: the step reads only the Brightway folder you name and never
 the projects in the default location. The output folder must be new or empty. `--summary`
 is the run summary of the patch tool (`bafu-fixes run --summary`); the address and the
-checksum of BAFU's release are taken from it. The step runs on Python 3.12.
+checksum of the BAFU release are taken from it. The step runs on Python 3.12.
 
 The step exports only a database that says what it is. It refuses, before it writes
 anything:
@@ -58,7 +58,7 @@ anything:
 - exchanges that point at a database you did not name (the writers would drop the rows).
 
 A build with a tag keeps the export files under its tag on GitHub, beside its manifest, with
-BAFU's terms at the top of the tag's notes. The site asks the reader to accept those terms
+The BAFU terms at the top of the tag's notes. The site asks the reader to accept those terms
 before it links a file. That question is a notice in the page, not a gate: the tag's page on
 GitHub lists the same files, and each downloads there, or by its address, without a question.
 A build without a tag keeps no export file. A format that is held back (`HELD_BACK` in
@@ -101,7 +101,7 @@ fails no run by its differences: it is not offered.
 | `held-back/<name>-openlca.zip` | openLCA | its JSON-LD import. Held back: see below |
 | `held-back/<name>-ilcd.zip` | ILCD readers | written by the same call; counted, not compared. Held back |
 | `<name>-simapro.csv` | SimaPro | its CSV import |
-| `<name>-ecospold1.zip` | readers of ecoSpold v1, BAFU's own format | an EcoSpold 1 import; `bafu-fixes` reads the files too |
+| `<name>-ecospold1.zip` | readers of ecoSpold v1, the BAFU format | an EcoSpold 1 import; `bafu-fixes` reads the files too |
 | `MODIFICATIONS.md`, `MODIFICATIONS.json` | everyone | the record of modifications |
 | `manifest.json`, `SHA256SUMS` | everyone | provenance, tool versions, checksums, checks |
 
@@ -137,15 +137,15 @@ The step gives the writers the labels of a declared table,
 divided or dropped because of the table, and the manifest says so
 (`labels.amounts_converted: 0`).
 
-**Units.** One row per unit of BAFU's files (20 strings, two of them, `p` and `unit`, for
+**Units.** One row per unit of the BAFU files (20 strings, two of them, `p` and `unit`, for
 one thing), with what the Brightway build writes and what each format is given:
 
 - openLCA and ILCD get the Brightway spelling, which their writer knows, for every unit but
   one. It has no unit named `normal cubic meter` or `Nm3` and refuses both. openLCA's
   reference data lists `Nm3` as a synonym of its unit `m3`, so these files write `cubic
-  meter` and each such dataset's description says: "Unit in BAFU's release: Nm3. It is
+  meter` and each such dataset's description says: "Unit in the BAFU release: Nm3. It is
   written here as cubic meter; the amounts are unchanged." 669 datasets are in `Nm3`.
-- SimaPro gets BAFU's own unit symbols (`kg`, `kWh`, `Nm3`, `personkm`, …), each declared in
+- SimaPro gets the BAFU unit symbols (`kg`, `kWh`, `Nm3`, `personkm`, …), each declared in
   the file's Units block.
 - The Brightway package keeps the database's own spelling.
 
@@ -161,7 +161,7 @@ for a dataset in `Nm3`: the same quantity by the table, counted in the manifest.
 
 **Compartments.** The elementary flows of the build carry the three-level compartments of
 the EF 3.1 flow list (`Emissions / Emissions to water / Emissions to fresh water`) or, for
-flows without an EF 3.1 flow, BAFU's own (`emissions to water / river`). The SimaPro CSV
+flows without an EF 3.1 flow, those of the BAFU files (`emissions to water / river`). The SimaPro CSV
 has one section per compartment. The table declares the section of each compartment; the
 subcompartment written is the rest of the flow's compartment as the database has it. A
 flow in use whose compartment is not declared fails the SimaPro format.
@@ -190,7 +190,7 @@ package holds the databases whole.
 
 ## The ecoSpold v1 archive
 
-Nothing is converted for it. The patches are applied to BAFU's EcoSpold 1 files, and the
+Nothing is converted for it. The patches are applied to the BAFU EcoSpold 1 files, and the
 Brightway database of a build is made from the result. The archive holds those files, one
 for every dataset, and the step adds one thing to each dataset: the label and the credit.
 They are written twice, because one file can be passed on without the others:
@@ -199,7 +199,7 @@ They are written twice, because one file can be passed on without the others:
   where the patch tool already lists the import fixes and patches that changed the dataset.
   A program reads the label there;
 - at the start of the dataset's general comment (`referenceFunction/@generalComment`), which
-  LCA tools show. BAFU's own comment follows, unchanged.
+  LCA tools show. The comment of the BAFU dataset follows, unchanged.
 
 `MODIFICATIONS.md`, `MODIFICATIONS.json` and `NOTICE.txt` (the statement) travel inside the
 archive. The same patched files give the same archive, byte for byte.

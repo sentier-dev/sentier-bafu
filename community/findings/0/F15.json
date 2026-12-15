@@ -30,7 +30,7 @@
   "related": [],
   "threads": [],
   "next": {
-    "action": "Send to BAFU with the next batch: relabel the 40 exchanges as Nm3, no rescale.",
+    "action": "Send to FOEN with the next batch: relabel the 40 exchanges as Nm3, no rescale.",
     "role": "maintainer"
   },
   "retained": [],

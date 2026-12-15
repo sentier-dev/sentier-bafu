@@ -1,6 +1,8 @@
 {
   "dataset": "BAFU",
-  "provider": "BAFU",
+  "provider": "FOEN",
+  "provider_full": "the Swiss Federal Office for the Environment (FOEN)",
+  "position": "This workspace is an initiative of the open-source community, represented by Départ de Sentier. It is not a cooperation with FOEN, and FOEN has not approved it. FOEN has made no commitment to take part in it, and nothing proposed here has a claim to be taken into the BAFU database.",
   "releases": [
     {
       "id": "2025-v2",
@@ -32,14 +34,14 @@
   },
   "patched_page": "patch-and-build.html",
   "download": {
-    "title": "Before you download: BAFU's Terms of Use",
-    "intro": "This file is part of a patched copy of BAFU's life cycle inventories: Modified Data, not BAFU's original data. Download it only if you accept BAFU's Terms of Use, and with them these three conditions:",
+    "title": "Before you download: the BAFU Terms of Use",
+    "intro": "This file is part of a patched copy of the BAFU life cycle inventories: Modified Data, not the original BAFU data. Download it only if you accept the BAFU Terms of Use, and with them these three conditions:",
     "points": [
       "Credit the source: “Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026”.",
       "Keep the label Modified Data and the record of modifications with the data.",
-      "Pass it on only under terms substantially equivalent to BAFU's, and never sell it."
+      "Pass it on only under terms substantially equivalent to the BAFU terms, and never sell it."
     ],
-    "more": "BAFU's terms, and what they ask of a copy",
+    "more": "The BAFU terms, and what they ask of a copy",
     "accept": "Accept and download",
     "cancel": "Cancel",
     "page": "about/terms.html",
@@ -53,7 +55,7 @@
   "source_ref": "main",
   "home_title": "BAFU inventory database: community findings · Sentier",
   "title_suffix": "BAFU findings · Sentier",
-  "description": "Users of the BAFU life-cycle inventory database record measured findings here, repeat each other's measurements and report them to BAFU.",
+  "description": "Users of the BAFU life-cycle inventory database record measured findings here, repeat each other's measurements and report them to FOEN.",
   "sibling_name": "AGRIBALYSE preview",
   "sibling_url": "https://mklarmann.github.io/sentier-agribalyse/",
   "nav": [
@@ -71,7 +73,7 @@
     ],
     [
       "feedback.html",
-      "Feedback to BAFU"
+      "Feedback to FOEN"
     ],
     [
       "patch-and-build.html",
@@ -105,13 +107,13 @@
       "title": "Findings",
       "source": "site/findings.md",
       "page": "findings.html",
-      "description": "Measured observations about BAFU's inventory data. Each finding has a status, a record and a public place where it is discussed."
+      "description": "Measured observations about the BAFU inventory data. Each finding has a status, a record and a public place where it is discussed."
     },
     {
-      "title": "Feedback to BAFU",
+      "title": "Feedback to FOEN",
       "source": "site/feedback.md",
       "page": "feedback.html",
-      "description": "What was reported to BAFU and when, what BAFU answered, what is resolved, and what is ready to be reported."
+      "description": "What was reported to FOEN and when, what FOEN answered, what is resolved, and what is ready to be reported."
     },
     {
       "title": "Contributions",
@@ -126,7 +128,7 @@
       "also": [
         "site/import.md"
       ],
-      "description": "How a change is applied to a copy of BAFU's release: the last build, step by step and line for line, what stands in the way of its use, and how to run it yourself."
+      "description": "How a change is applied to a copy of the BAFU release: the last build, step by step and line for line, what stands in the way of its use, and how to run it yourself."
     },
     {
       "title": "Take part",
@@ -138,13 +140,13 @@
       "title": "Data and terms",
       "source": "docs/terms-of-use.md",
       "page": "about/terms.html",
-      "description": "A short reading of BAFU's Terms of Use for people who work with the data here. It is not legal advice."
+      "description": "A short reading of the BAFU Terms of Use for people who work with the data here. It is not legal advice."
     },
     {
       "title": "How builds are checked",
       "source": "community/build-validation.md",
       "page": "about/checks.html",
-      "description": "What was measured about the import of BAFU's release: row accounting, factor coverage and a score comparison with BAFU's published results."
+      "description": "What was measured about the import of the BAFU release: row accounting, factor coverage and a score comparison with the published BAFU results."
     },
     {
       "title": "Data (JSON)",

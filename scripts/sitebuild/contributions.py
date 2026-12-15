@@ -44,7 +44,7 @@ def check_bar(record):
 
 def kind_words(site, c):
     kind = community.CONTRIBUTION_CLASS[c["class"]]
-    group = community.CONTRIBUTION_GROUPS[kind["group"]].format(provider=site.provider)
+    group = community.CONTRIBUTION_GROUPS[kind["group"]].format(**community.names(site.provider, site.dataset))
     return kind["label"], group[:1].lower() + group[1:]
 
 
@@ -130,9 +130,9 @@ def tracker(site, c):
 
 
 def release_words(site, baseline):
-    """A record names a release with the provider before its id; the site calls it by its name."""
+    """A record names a release with the database before its id; the site calls it by its name."""
     release = str(baseline.get("release", ""))
-    prefix = site.provider + "-"
+    prefix = site.dataset + "-"
     return site.release_name(release[len(prefix):] if release.startswith(prefix) else release)
 
 

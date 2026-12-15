@@ -3,7 +3,7 @@
 A contribution that changes the inventory (a variant such as residual electricity mixes, a
 rebuilt supply chain) is never applied to the patched copy. It is built as a database of
 its own: the patched copy plus that one contribution, under the contribution's own name,
-labelled Modified Data, with the contribution's id in its metadata. BAFU's numbers and the
+labelled Modified Data, with the contribution's id in its metadata. The BAFU numbers and the
 patched copy's numbers stay where they are; the variant stands beside them.
 
 This page says how that works and what a contribution has to deliver to be built this way.
@@ -118,12 +118,12 @@ For a variant such as residual electricity mixes:
 2. **The layer file**, as above, written against the patched copy it is to be built on.
 3. **Every supplier it substitutes to must be a dataset of the release.** This is the
    limit of the mechanism today: a layer can re-route inputs between datasets that exist,
-   and it can't add a dataset. A residual mix that is not in BAFU's release needs one of:
+   and it can't add a dataset. A residual mix that is not in the BAFU release needs one of:
    - the new datasets as EcoSpold 1 files, with their own source, licence and a record of
      how each amount was derived, plus a second kind of change (`dataset-addition`) in
      `layer.py` that appends them to the importer's tables. Whether such files may be
-     committed depends on what they were derived from; data derived from BAFU's inventory
-     is under BAFU's terms;
+     committed depends on what they were derived from; data derived from the BAFU inventory
+     is under the BAFU terms;
    - or the residual mix expressed with existing datasets only (a consumer's one input
      from the supply mix replaced by several inputs from existing technology datasets),
      which needs a third kind of change (`supplier-split`: one input replaced by several,
@@ -150,5 +150,5 @@ the comparison attributes one changed row and one moved score to the layer and l
 patched copy's score as it was, the exports name the contribution, and the manifest
 lists it. The refusals above each have a test.
 
-Not verified: a layer on BAFU's full release (no real layer exists), a layer with many
+Not verified: a layer on the full BAFU release (no real layer exists), a layer with many
 changes, and the two kinds of change that a residual mix would need.

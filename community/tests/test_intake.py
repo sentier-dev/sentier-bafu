@@ -159,7 +159,7 @@ class FormFileTests(unittest.TestCase):
 
     def test_the_form_says_what_happens_next(self):
         for words in ("What happens next", "proposed as a pull request", "issue 48 is finding F48",
-                      "/repeated reproduced", "BAFU decides what it changes"):
+                      "/repeated reproduced", "FOEN decides what it changes"):
             self.assertIn(words, FORM_TEXT)
 
     def test_the_forms_are_well_formed_issue_forms(self):
@@ -277,7 +277,7 @@ class FormTests(unittest.TestCase):
         self.assertEqual(record["reported"], {"by": "reporter", "date": "2026-11-20", "url": f"{REPO}/issues/48"})
         self.assertEqual((record["scope"], record["exposure"], record["notes"]), ("", "", ""))
         self.assertEqual(record["next"]["role"], "reviewer")
-        self.assertIn("A second person repeats the measurement on BAFU's release files", record["next"]["action"])
+        self.assertIn("A second person repeats the measurement on the BAFU release files", record["next"]["action"])
         self.assertEqual(community.stage(record), "filed")
         self.assertEqual(community.validate_finding(record, "community/findings/0/F48.json"), [])
         self.assertEqual(outcome["notes"], [])
