@@ -44,9 +44,11 @@ def overview(site):
         f'<p class="lead">Users of the {d} life-cycle inventory database record here what they find in the data, check '
         f"each other's measurements and report the findings to {esc(site.provider_full)}. "
         f"{p} decides what it changes.</p>"
+        f'<div class="actions"><a class="button primary" href="findings.html">See the findings</a></div>'
+        f"{shell.lookup(site)}"
+        # The office's position sits under the lookup, so that the button and the field keep their place.
         + (f'<p class="note position">{esc(site.position)}</p>' if site.position else "")
-        + f'<div class="actions"><a class="button primary" href="findings.html">See the findings</a></div>'
-        f"{shell.lookup(site)}</section>"
+        + "</section>"
     )
     steps = (
         '<section class="wrap section" aria-labelledby="how"><div class="section-head"><h2 id="how">How it works</h2></div>'
