@@ -151,7 +151,7 @@ The hue of the colour may not lie between 345 and 60 degrees, where amber and re
 
 ### Why the frame is as it is
 
-**One frame, every site.** Every Sentier site is built from the same files (`site/shared-sets.json`); today the BAFU and the AGRIBALYSE sites take them, and a new site takes them rather than copying them. A change to a shared file changes every site that takes it. It is made here, in a pull request with its test, and each sibling takes it in a pull request of its own (`scripts/shared_files.py`). A restyle of one copy is a restyle of all of them.
+**One frame, every site.** Every Sentier site is built from the same files (`site/shared-sets.json`); today the BAFU and the AGRIBALYSE sites take them, and a new site takes them with `scripts/shared_files.py` rather than editing its own copy. A change to a shared file changes every site that takes it. It is made here, in a pull request with its test, and each sibling takes it in a pull request of its own (`scripts/shared_files.py`). A restyle of one copy is a restyle of all of them.
 
 **An index colour for each site.** Readers move between the sites, and the sites look alike on purpose. The index colour is the one thing that tells them which dataset they are on (above). It is outside the brand palette on purpose, and the build checks its contrast and its hue instead of leaving them to the eye. A site that sets none is in the brand's green.
 
