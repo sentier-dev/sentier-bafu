@@ -1,5 +1,5 @@
 {
-  "note": "What this repository shares with the other Sentier dataset repositories, in sets. A file is written and tested here; elsewhere it is a copy that is never edited. `python3 scripts/shared_files.py take` copies the sets a repository asks for and records them in its own site/shared.json; `check` compares. site/README.md, 'Shared with the sibling repositories', says how.",
+  "note": "What this repository shares with every other Sentier repository, in sets. A file is written and tested here; elsewhere it is a copy that is never edited. `python3 scripts/shared_files.py take` copies the sets a repository asks for and records them in its own site/shared.json; `check` compares. site/README.md, 'Shared with the sibling repositories', says how.",
   "sets": {
     "sharing": {
       "about": "The script that takes the shared files and checks them. Every repository that takes a set has it.",
@@ -44,10 +44,27 @@
       ],
       "folders": []
     },
+    "frame": {
+      "about": "The frame every Sentier site is built from: the style sheet, the index colour worked out and checked (theme.py), the logo, the font and the favicon, and the check of the frame on a built site (check_frame.py). For a site with a page builder of its own: its own rules go in a style sheet of their own, loaded after this one, and never touch the frame. site/README.md, 'Why the frame is as it is', says why it is as it is.",
+      "includes": [
+        "sharing"
+      ],
+      "folders": [],
+      "files": [
+        "scripts/check_frame.py",
+        "scripts/sitebuild/theme.py",
+        "site/style.css",
+        "site/assets/nunito-latin.woff2",
+        "site/assets/OFL.txt",
+        "site/assets/dds-logo.svg",
+        "site/assets/favicon-32x32.png"
+      ]
+    },
     "site": {
       "about": "The whole site of a dataset repository: the records and their checks, the intake, the build, the stylesheet, the walk through a run and the page of a comparison.",
       "includes": [
         "sharing",
+        "frame",
         "run",
         "before-after",
         "review"
@@ -61,14 +78,9 @@
         "scripts/sync.py",
         "scripts/github_api.py",
         "scripts/last_run.py",
-        "site/style.css",
         "site/assets/list.js",
         "site/assets/replay.js",
-        "site/assets/download.js",
-        "site/assets/nunito-latin.woff2",
-        "site/assets/OFL.txt",
-        "site/assets/dds-logo.svg",
-        "site/assets/favicon-32x32.png"
+        "site/assets/download.js"
       ],
       "folders": [
         "scripts/sitebuild",

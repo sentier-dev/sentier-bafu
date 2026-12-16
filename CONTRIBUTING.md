@@ -23,6 +23,7 @@ uv run --no-project --python 3.12 python scripts/build_checks.py community/templ
 uv run --no-project --python 3.12 --with pandas==2.2.3 --with pyarrow==19.0.1 python -m unittest discover -s registry-tests
 uv run --no-project --python 3.12 --with markdown==3.7 python scripts/build_site.py --offline --out _site
 uv run --no-project --python 3.12 python scripts/check_site.py _site
+python3 scripts/check_frame.py _site
 uv run --no-project --python 3.12 --with markdown==3.7 --with pyyaml==6.0.2 python community/tests/lifecycle_steps.py
 ```
 

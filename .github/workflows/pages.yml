@@ -59,6 +59,8 @@ jobs:
           --source-repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --source-ref "$GITHUB_REF_NAME"
       - name: Check links, assets and published file types
         run: uv run --no-project --python 3.12 python scripts/check_site.py _site
+      - name: Check the frame every Sentier site shares
+        run: python3 scripts/check_frame.py _site
       - name: Hand the site, and nothing else, to the deployment
         # Only a run on the default branch deploys (a scheduled run is always one).
         if: github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
