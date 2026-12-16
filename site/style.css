@@ -632,6 +632,7 @@ td:first-child { font-weight: 600; }
 .step {
   display: grid; grid-template-columns: 2rem minmax(0, 1fr) 13rem; column-gap: var(--s4);
   grid-template-areas: "num title state" "num body state";
+  grid-template-rows: auto 1fr; /* a tall status leaves its room below the text, not between the title and the text */
   padding: var(--s4) var(--s5);
 }
 .step + .step { border-top: 1px solid var(--line); }
@@ -655,7 +656,7 @@ td:first-child { font-weight: 600; }
 .step.todo .step-state { color: var(--muted); }
 .step.todo .step-state::before { background: none; border: 1.5px solid var(--line-strong); }
 @media (max-width: 47.99rem) {
-  .step { grid-template-columns: 2rem minmax(0, 1fr); grid-template-areas: "num title" "num state" "num body"; padding-inline: var(--s4); }
+  .step { grid-template-columns: 2rem minmax(0, 1fr); grid-template-areas: "num title" "num state" "num body"; grid-template-rows: auto auto 1fr; padding-inline: var(--s4); }
   .step-state { padding-top: .1rem; }
   .step-state::before { top: .42rem; }
   .step-body { margin-top: var(--s2); }
