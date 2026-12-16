@@ -163,7 +163,7 @@ The hue of the colour may not lie between 345 and 60 degrees, where amber and re
 
 **Light only.** No Sentier site follows a dark setting of the reader's system (`color-scheme: light`, and a `<meta name="color-scheme" content="light">` on every page). The frame, the signals and the index colours are checked against one ground, the beige of the design system, and a dark page would need all of them worked out and checked a second time on every site. Decided on 16 December 2026.
 
-**Checked, not only written down.** `scripts/check_frame.py` reads a built site, the pages and style sheets a reader receives, and fails when the frame is gone: the band, the masthead in one row from 68rem up, the logo at 120 px, a green "good", the terminal darker than the stage, the page light only, the index colour on every page, and no rule for the frame in any style sheet but the shared one. It runs in the checks of every Sentier site and names this section when it fails. `community/tests/test_check_frame.py` plants each of these breaks and expects the check to fail on it.
+**Checked, not only written down.** `scripts/check_frame.py` reads a built site, the pages and style sheets a reader receives, and fails when the frame is gone: the band, the masthead in one row from 68rem up, the logo at 120 px, a green "good", the terminal darker than the stage, the page light only, the index colour on every page, the shared style sheet loaded first by every page, and no rule or `style` attribute for the frame outside that sheet, whatever block a rule stands in. It runs in the checks of every Sentier site and names this section when it fails. `community/tests/test_check_frame.py` plants each of these breaks and expects the check to fail on it.
 
 ## Prose pages
 

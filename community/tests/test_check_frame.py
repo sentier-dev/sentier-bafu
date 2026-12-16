@@ -19,7 +19,10 @@ STYLE = (ROOT / "site" / "style.css").read_text(encoding="utf-8")
 CONFIG = {"index": "#3e5c76"}
 
 
-def page(colours, *, meta=True, masthead=True, has_index=True, style=""):
+SHEET = '<link rel="stylesheet" href="style.css">'
+
+
+def page(colours, *, meta=True, masthead=True, has_index=True, style="", sheets=SHEET):
     head = '<meta name="color-scheme" content="light">' if meta else ""
     rule = (
         f"<style>{THEME.rule(colours)}{style}</style>"
@@ -36,7 +39,7 @@ def page(colours, *, meta=True, masthead=True, has_index=True, style=""):
         else ""
     )
     return (
-        f'<!doctype html><html lang="en"{mark}><head>{head}<link rel="stylesheet" href="style.css">'
+        f'<!doctype html><html lang="en"{mark}><head>{head}{sheets}'
         f"{rule}</head><body>{top}<main><h1>A page</h1></main></body></html>"
     )
 
@@ -139,6 +142,127 @@ class Frame(unittest.TestCase):
         colours = THEME.read(CONFIG)
         (self.site / "index.html").write_text(page(colours, style=css), encoding="utf-8")
         return check_frame.check(self.site, conf, shared, root=ROOT)
+
+    def test_the_frame_restyled_inside_another_block(self):
+        for own in (
+            "@supports (display:grid){.masthead{padding:9rem}}",
+            "@layer x{.logo img{width:3rem}}",
+            "@container (min-width:1px){.nav{display:none}}",
+            "@media print{@supports (display:grid){.footer{display:none}}}",
+            "@scope (.masthead){img{width:3rem}}",
+            ".card{color:red;.logo img{width:3rem}}",
+            ".logo{img{width:3rem}}",
+            ".logo{@media print{width:3rem}}",
+        ):
+            with self.subTest(own=own):
+                self.assertBroken(self.build(own=own), "sets a rule for the frame")
+
+    def test_the_frame_restyled_after_something_that_is_not_a_rule(self):
+        for before in (
+            '@charset "utf-8";',
+            '@import "more.css";',
+            "@layer a, b;",
+            '.a::before{content:"}"}',
+            '.a::before{content:"/*"}',
+            ".a{background:url(data:image/svg+xml;utf8,{)}",
+            ".a{color:red}}",
+        ):
+            with self.subTest(before=before):
+                own = before + ' .logo img{width:2rem} .b::before{content:"*/"}'
+                self.assertBroken(self.build(own=own), "sets a rule for the frame")
+
+    def test_the_shared_sheet_changed_inside_another_block(self):
+        for added, words in (
+            ("@supports (display:grid){.logo img{width:3rem}}", "the logo is 3rem wide"),
+            ("@layer x{.masthead-in{flex-wrap:wrap}}", "second row"),
+            ("@container (max-width:40rem){.masthead-in{flex-wrap:wrap}}", "second row"),
+            (".logo{img{width:3rem}}", "the logo is 3rem wide"),
+        ):
+            with self.subTest(added=added):
+                self.assertBroken(self.build(style=STYLE + added), words)
+
+    def test_a_sites_own_rules_may_stand_in_any_block(self):
+        own = (
+            '@charset "utf-8"; @import "more.css"; @font-face{font-family:X;src:url(x.woff2)}'
+            "@supports (display:grid){.card{display:grid;.title{color:red}}}"
+            "@keyframes in{from{opacity:0}to{opacity:1}} .navigator,.my-logo{color:red}"
+        )
+        self.assertEqual(self.build(own=own), [])
+
+    def test_a_page_that_does_not_load_the_shared_sheet(self):
+        own = '<link rel="stylesheet" href="own.css">'
+        for sheets in (
+            "",
+            own,
+            '<link rel="stylesheet" href="https://example.org/style.css">',
+            '<link rel="stylesheet" href="style.css" media="print">',
+            '<link rel="alternate stylesheet" href="style.css">',
+            '<link rel="stylesheet" href="style.css" disabled>',
+        ):
+            with self.subTest(sheets=sheets):
+                self.assertBroken(
+                    self.build(own=".card{color:red}", sheets=sheets),
+                    "does not load the shared style sheet",
+                )
+
+    def test_a_page_that_loads_its_own_sheet_first(self):
+        own = '<link rel="stylesheet" href="own.css">'
+        self.assertEqual(self.build(own=".card{color:red}", sheets=SHEET + own), [])
+        self.assertBroken(
+            self.build(own=".card{color:red}", sheets=own + SHEET),
+            "loads own.css before the shared style sheet",
+        )
+
+    def test_every_way_a_page_may_link_the_shared_sheet(self):
+        for sheets in (
+            '<link rel="stylesheet" href="style.css?v=bc1f0ca583">',
+            '<link rel="stylesheet" href="/sentier-bafu/style.css">',
+            '<base href="/sentier-bafu/"><link rel="stylesheet" href="style.css">',
+        ):
+            with self.subTest(sheets=sheets):
+                self.assertEqual(self.build(sheets=sheets), [])
+
+    def test_a_page_in_a_folder(self):
+        self.build()
+        (self.site / "findings").mkdir()
+        html = (self.site / "index.html").read_text(encoding="utf-8")
+        conf, shared = self.tmp / "config.json", self.tmp / "style.css"
+        inner = self.site / "findings" / "F1.html"
+        inner.write_text(html.replace('"style.css"', '"../style.css"'), encoding="utf-8")
+        self.assertEqual(check_frame.check(self.site, conf, shared, root=ROOT), [])
+
+    def test_a_style_attribute_on_the_frame(self):
+        self.build()
+        file = self.site / "index.html"
+        html = file.read_text(encoding="utf-8")
+        conf, shared = self.tmp / "config.json", self.tmp / "style.css"
+        for old, new in (
+            ('alt="" width="120"', 'alt="" width="120" style="width:40px"'),
+            ('<header class="masthead"', '<header class="masthead" style="padding:9rem"'),
+            ("</a></div></header>", '</a><div><p style="margin:0">x</p></div></div></header>'),
+            ('class="has-index"', 'class="has-index" style="--index:red"'),
+        ):
+            with self.subTest(new=new):
+                self.assertEqual(html.count(old), 1)
+                file.write_text(html.replace(old, new), encoding="utf-8")
+                self.assertBroken(
+                    check_frame.check(self.site, conf, shared, root=ROOT),
+                    "styles an element of the frame",
+                )
+        outside = html.replace("<h1>", '<h1 style="color:red">')
+        file.write_text(outside, encoding="utf-8")
+        self.assertEqual(check_frame.check(self.site, conf, shared, root=ROOT), [])
+
+    def test_line_endings_of_a_windows_checkout(self):
+        self.build()
+        conf, shared = self.tmp / "config.json", self.tmp / "style.css"
+        ends = {"LF": STYLE.encode("utf-8")}
+        ends["CRLF"] = ends["LF"].replace(b"\n", b"\r\n")
+        for source, built in (("CRLF", "CRLF"), ("CRLF", "LF"), ("LF", "CRLF")):
+            with self.subTest(source=source, built=built):
+                shared.write_bytes(ends[source])
+                (self.site / "style.css").write_bytes(ends[built])
+                self.assertEqual(check_frame.check(self.site, conf, shared, root=ROOT), [])
 
     def test_a_page_without_the_masthead(self):
         self.assertBroken(self.build(masthead=False), "masthead with the logo is missing")
