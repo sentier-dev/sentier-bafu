@@ -17,9 +17,11 @@ What it holds:
   a green tint for "good", and `color-scheme: light`.
 - No other style sheet of the site and no `<style>` of a page sets a rule for the frame's
   classes (masthead, logo, site name, navigation, repository link, footer, index band), at
-  the top of the sheet or inside any other block. No element of the frame has a `style`
-  attribute. A site's own additions go in a style sheet of their own and leave the frame
-  alone.
+  the top of the sheet or inside any other block, or gives a token of the shared style
+  sheet (`--good-tint`, `--line` ...) another value. A page sets the tokens of its index
+  colour, and those as the theme works them out. No element of the frame has a `style`
+  attribute, and neither has the body. A site's own additions go in a style sheet of
+  their own and leave the frame alone.
 - No style sheet follows a dark setting of the reader's system.
 - Every page that is not a redirect loads the shared style sheet, before any other, has the
   masthead with the logo, says it is light only, and carries the index colour of the site
@@ -182,10 +184,25 @@ def check_shared(css, theme):
     return wrong
 
 
-def check_own(name, css):
-    """A style sheet that is not the shared one: no rules for the frame, no dark page."""
-    wrong = []
-    for _, selector, _ in rules(css):
+def shared_tokens(css):
+    """The tokens of the frame: what the shared style sheet sets on :root. One it sets on a
+    class (`--cols` of a listing) is an offer to the sites, and theirs to set."""
+    found = rules(css)
+    return {k for _, s, d in found if s.strip() == ":root" for k in d if k.startswith("--")}
+
+
+def check_own(name, css, tokens=(), given=None):
+    """A style sheet that is not the shared one: no rule for the frame, and no other value for
+    one of its `tokens`. `given` is what a page may set of them, with the values: the colours
+    the theme worked out."""
+    wrong, given = [], given or {}
+    for _, selector, declarations in rules(css):
+        for token in sorted(set(tokens) & set(declarations)):
+            if given.get(token[2:], "").lower() != declarations[token].lower():
+                wrong.append(
+                    f"{name} sets {token} of the shared style sheet ({selector.strip()[:80]}): "
+                    "the frame takes its colours and sizes from there; use a name of your own"
+                )
         hit = FRAME.search(selector)
         if hit:
             wrong.append(
@@ -236,7 +253,7 @@ class Page(HTMLParser):
                 self._frame[1] += 1
         elif framed and tag not in ("html", "img"):  # html is the page; an img holds nothing
             self._frame = [tag, 1]
-        if a.get("style") is not None and (framed or self._frame):
+        if a.get("style") is not None and (framed or self._frame or tag == "body"):
             self.styled.append(f'<{tag} style="{a["style"][:60]}">')
         if tag == "base" and not self.base:
             self.base = a.get("href") or ""
@@ -324,6 +341,7 @@ def check(site, config, shared, root=ROOT):
         )
     shared_text = shared.read_text(encoding="utf-8")
     wanted = digest(shared.read_bytes())
+    common = shared_tokens(shared_text)
     wrong += [f"{shared}: {line}" for line in check_shared(shared_text, theme)]
     sheets = sorted(site.rglob("*.css"))
     copies = {path for path in sheets if digest(path.read_bytes()) == wanted}
@@ -334,7 +352,7 @@ def check(site, config, shared, root=ROOT):
         name = str(path.relative_to(site))
         wrong += check_dark(name, text)
         if path not in copies:
-            wrong += check_own(name, text)
+            wrong += check_own(name, text, common)
     pages = 0
     for path in sorted(site.rglob("*.html")):
         page = Page()
@@ -362,7 +380,9 @@ def check(site, config, shared, root=ROOT):
                 '(<meta name="color-scheme" content="light">)'
             )
         for style in page.styles:
-            wrong += [f"{name}: {line}" for line in check_own("its <style>", style)]
+            wrong += [
+                f"{name}: {line}" for line in check_own("its <style>", style, common, colours)
+            ]
             wrong += check_dark(f"{name} <style>", style)
         if colours:
             given = {}

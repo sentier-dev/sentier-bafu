@@ -181,6 +181,27 @@ class Frame(unittest.TestCase):
             with self.subTest(added=added):
                 self.assertBroken(self.build(style=STYLE + added), words)
 
+    def test_a_token_of_the_frame_given_another_value(self):
+        for own in (
+            ":root{--good-tint:#e0ded1}",
+            "html{--index:#ff0000}",
+            "body{--line:red}",
+            "@media print{:root{--paper:#fff}}",
+            "*{--surface:#eee}",
+        ):
+            with self.subTest(own=own):
+                self.assertBroken(self.build(own=own), "of the shared style sheet")
+                self.assertBroken(self.build_with_page_style(own), "its <style> sets --")
+        own = ":root{--panel:#eee}.card{color:var(--index)}.listing.of-cases{--cols:1fr 2fr}"
+        self.assertEqual(self.build(own=own), [], "a name of its own, or one that is offered")
+        html = self.site / "index.html"
+        html.write_text(
+            html.read_text(encoding="utf-8").replace("<body>", '<body style="--index:red">'),
+            encoding="utf-8",
+        )
+        conf, shared = self.tmp / "config.json", self.tmp / "style.css"
+        self.assertBroken(check_frame.check(self.site, conf, shared, root=ROOT), "<body style=")
+
     def test_a_sites_own_rules_may_stand_in_any_block(self):
         own = (
             '@charset "utf-8"; @import "more.css"; @font-face{font-family:X;src:url(x.woff2)}'
