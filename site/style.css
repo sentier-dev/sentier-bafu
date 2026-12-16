@@ -16,7 +16,7 @@
   --green: #3c5343;
   --green-dark: #2d3f33;
   --sage: #84ae99;         /* never text: 2.1 to 1 on the paper */
-  --sage-tint: #e0ded1;
+  --sage-tint: #dce9e1;
   --paper: #f0ebe1;        /* the ground */
   --paper-deep: #e8e6d9;   /* quiet fills: table heads, code, footer */
   --surface: #ffffff;      /* what holds a record: lists, cards, panels */
@@ -37,15 +37,15 @@
   --arrow-ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 1.5h7v7M10 2 1.8 10.2' fill='none' stroke='%233c5343' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%233c5343' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   /* the greys of the one dark surface, the run on "Patch and release": they lean to its colour */
-  --stage-soft: rgba(255, 255, 255, .92);
-  --stage-quiet: rgba(255, 255, 255, .75);
-  --stage-dim: rgba(255, 255, 255, .6);
-  --stage-clock: rgba(255, 255, 255, .6);
-  --stage-well: #2d3f33;
+  --stage-soft: #cfdbd3;
+  --stage-quiet: #a9bbb0;
+  --stage-dim: #8a9f93;
+  --stage-clock: #7f9388;
+  --stage-well: #1b2820;
   /* a third signal beside waiting and failed: good. The same on every site. */
   --good: #3c5343;
   --good-ink: #2d3f33;
-  --good-tint: #e0ded1;
+  --good-tint: #dce9e1;
   /* two signals outside the brand palette, used only for a status */
   --wait: #b07a1b;
   --wait-ink: #6f4a00;
@@ -146,7 +146,8 @@ a.ext:not(.button) {
   .with-rail > .prose { grid-column: 1; grid-row: 1; }
 }
 
-/* masthead: one row; the navigation drops to a second row below 62rem and scrolls sideways when it must */
+/* masthead: one row; the navigation drops to a second row below 68rem and scrolls sideways when it must.
+   The logo stays at 120px, the smallest size the DdS design system allows on screen. */
 .masthead { border-bottom: 1px solid var(--line); }
 .has-index .masthead { border-top: 4px solid var(--index); }
 .masthead-in { display: flex; align-items: stretch; column-gap: var(--s5); min-height: 4.75rem; }
@@ -174,7 +175,6 @@ a.ext:not(.button) {
 @media (max-width: 67.99rem) {
   .masthead-in { flex-wrap: wrap; min-height: 0; }
   .logo { padding-block: var(--s3); }
-  .logo img { width: 7rem; }
   .site-name { margin-block: var(--s3); padding-left: var(--s4); }
   .repo { margin-left: auto; padding-block: var(--s3); }
   .nav {
@@ -978,127 +978,12 @@ html.run-has-full { overflow: hidden; }
   .run-tabs { display: none; }
 }
 
-/* ======================================================= Départ de Sentier website layer
-   Makes a Sentier dataset site read as part of www.d-d-s.ch: the same container, header
-   rhythm, navigation type, headings, buttons, cards and footer as the main site's dds.css.
-   Later rules here deliberately override the sections above. */
-:root {
-  --wrap: 62.5rem;           /* the main site: a 1080px container with 40px padding, 1000px of content */
-  --shadow-sm: 0 2px 12px rgba(60, 83, 67, .06);
-  --shadow-md: 0 4px 16px rgba(60, 83, 67, .08);
-  --gh-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/%3E%3C/svg%3E");
-}
+/* ======================================================= Départ de Sentier design system
+   Rules of the DdS design system (github.com/Depart-de-Sentier/dds-design) that the sections
+   above do not already carry. The frame itself (masthead, index colour, signals, the stage) is
+   this site's own, for the reasons in site/README.md, "Why the frame is as it is". */
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-
 /* a page enters as on the main site */
 @keyframes dds-fade-in-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 main { animation: dds-fade-in-up .4s ease both; }
 @media (prefers-reduced-motion: reduce) { main { animation: none; } }
-
-/* header: two rows, one hairline under both. Row 1 is the main site's: logo, the site's name,
-   and a quiet link to the repository. Row 2 is this site's own navigation. */
-.has-index .masthead { border-top: 0; }
-.masthead { border-bottom: 1px solid var(--line); padding-top: var(--s5); background: var(--paper); }
-.masthead-in { flex-wrap: wrap; align-items: center; min-height: 0; row-gap: 0; }
-.logo { padding-block: 0; }
-.logo img { width: 12.5rem; }    /* the logo's visible size on www.d-d-s.ch */
-.site-name { align-self: stretch; gap: .15rem; margin-block: var(--s2); padding-left: var(--s3); border-left: 0; }
-.site-name strong { font-size: 1.75rem; font-weight: 600; line-height: 1.1; color: var(--green); letter-spacing: -.01em; }
-.site-name span { font-size: 1rem; line-height: 1.3; }
-.nav {
-  order: 3; flex: 0 0 100%; margin: var(--s4) 0 0; padding: 0;
-  display: flex; gap: 0 1.75rem; border-top: 0;
-  overflow-x: auto; scrollbar-width: none;
-}
-.nav::-webkit-scrollbar { display: none; }
-.nav a {
-  padding: .6rem 0 .7rem; border: 0; border-bottom: 2px solid transparent;
-  font-size: 1rem; font-weight: 400; color: var(--ink);
-  transition: color .2s ease, border-color .2s ease;
-}
-.nav a:hover { color: var(--green); border-bottom-color: var(--sage); }
-.nav a[aria-current="page"] { color: var(--green); font-weight: 600; border-bottom-color: var(--green); }
-a.repo.ext:not(.button), a.repo.ext:not(.button):hover {
-  position: relative; margin-left: auto; padding: .25rem 0 .25rem 1.4rem;
-  background: none; color: var(--muted); font-size: .9375rem; font-weight: 400; text-decoration: none;
-}
-a.repo.ext:not(.button)::before {
-  content: ""; position: absolute; left: 0; top: 50%; width: 1rem; height: 1rem; transform: translateY(-50%);
-  background: currentColor;
-  -webkit-mask: var(--gh-mark) center / contain no-repeat; mask: var(--gh-mark) center / contain no-repeat;
-}
-a.repo.ext:not(.button):hover { color: var(--green); }
-@media (max-width: 67.99rem) {
-  .masthead { padding-top: var(--s4); }
-  .logo { padding-block: 0; }
-  .logo img { width: 9rem; }
-  .site-name { margin-block: var(--s2); padding-left: var(--s3); }
-  .site-name strong { font-size: 1.5rem; }
-  .site-name span { font-size: .9375rem; }
-  .nav { margin: var(--s3) calc(-1 * var(--gutter)) 0; padding-inline: var(--gutter); flex-basis: calc(100% + 2 * var(--gutter)); gap: 0 1.25rem; border-top: 0; }
-  .nav::after { content: ""; flex: none; width: 1px; }
-  .nav a { padding-block: .6rem .7rem; }
-  a.repo.ext:not(.button) { margin-left: auto; padding-block: .25rem; }
-}
-@media (max-width: 40rem) {
-  .masthead-in { column-gap: .75rem; }
-  .logo img { width: 6.75rem; }
-  .site-name { padding-left: .25rem; }
-  .site-name strong { font-size: 1.25rem; }
-  .site-name span { font-size: .8125rem; }
-  a.repo.ext:not(.button), a.repo.ext:not(.button):hover { font-size: .875rem; }
-}
-
-/* headings, as on the main site */
-h1, h2, h3, h4 { font-weight: 600; line-height: 1.3; }
-.hero h1, main h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
-.section-head h2, .prose h2 { font-size: clamp(1.35rem, 4vw, 1.75rem); font-weight: 600; letter-spacing: -.01em; }
-.prose h3, .ways h3 { font-size: 1.25rem; font-weight: 600; }
-.eyebrow { color: var(--green); }
-.lead { font-size: 1.125rem; line-height: 1.7; color: var(--ink); }
-
-/* buttons: the main site's size; primary hover is green-500 and lifts */
-.button {
-  min-height: 0; padding: .75rem 1.75rem; font-weight: 600; font-size: .95rem;
-  transition: background-color .2s ease, color .2s ease, transform .2s ease;
-}
-.button:hover { transform: translateY(-1px); }
-.button.primary:hover { background: #4a6652; border-color: #4a6652; }
-.lookup-row .button { padding-inline: 1.25rem; }
-
-/* cards: white on the paper, sage border and a soft shadow on hover */
-.card, .records { background: #fff; }
-.ways { gap: var(--s5); }
-.ways .card { padding: var(--s6); }
-.card, .record { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
-.ways .card:hover { border-color: var(--sage); box-shadow: var(--shadow-sm); }
-.record:hover { background: var(--paper-deep); }
-
-/* footer: three quiet layers. Who (the name, the accounts), where to go (one row of links),
-   and the small print under a single hairline. */
-.footer { background: var(--paper); border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; line-height: 1.6; }
-.footer-in { display: block; padding-block: var(--s6) var(--s5); }
-.footer a { color: inherit; text-decoration: none; transition: color .2s ease; }
-.footer a:hover { color: var(--green); }
-.footer-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); }
-.footer-brand { display: flex; flex-direction: column; gap: .1rem; }
-.footer-brand strong { font-size: 1rem; font-weight: 600; color: var(--green); }
-.footer-brand a { color: var(--ink); }
-.footer-social { display: flex; gap: var(--s5); list-style: none; margin: 0; padding: 0; }
-.footer-social li { margin: 0; }
-.footer-social a { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem 0; font-size: .875rem; color: var(--muted); }
-.footer-social a span { white-space: nowrap; }
-.footer-social svg { display: block; width: 16px; height: 16px; }
-.footer-links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .35rem 1.75rem; max-width: none; margin-top: var(--s5); padding: 0; }
-.footer-links a { padding: 0; font-weight: 400; color: var(--ink); white-space: nowrap; }
-.footer-links a:hover { color: var(--green); }
-.footer-fine { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line); font-size: .75rem; line-height: 1.7; color: var(--muted); }
-.footer-fine p { overflow-wrap: normal; }
-.footer-fine p + p { margin-top: .25rem; }
-.footer-fine .sep { margin-inline: .2rem; color: var(--line-strong); }
-.footer-fine a { white-space: nowrap; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .2em; }
-@media (max-width: 40rem) {
-  .footer-top { flex-direction: column; align-items: flex-start; }
-  .footer-social { gap: var(--s4); }
-  .footer-links { gap: .5rem 1.25rem; }
-}
