@@ -23,7 +23,7 @@ def shell(site, title, body, current, up="", page=None, description=None, head="
     footer = "".join(f'<a href="{up}{href}">{esc(label)}</a>' for href, label in c["footer"])
     footer += ext(site.repo, "Repository") + ext(f"{site.repo}/issues/new/choose", "Open an issue")
     if c.get("sibling_url"):
-        footer += ext(c["sibling_url"], f'Other datasets: {esc(c["sibling_name"])}')
+        footer += ext(c["sibling_url"], f'Another dataset: {esc(c["sibling_name"])}')
     notice = (
         '<aside class="preview-notice" aria-label="Preview"><div class="wrap"><strong>Preview.</strong> '
         "This is a proposed version of the site, not the published one. "
