@@ -23,7 +23,7 @@ The build validates every record first, with the rules of `python3 scripts/commu
 
 [The Site workflow](../.github/workflows/pages.yml) deploys to GitHub Pages after a push to `main`, once a day, and when an issue is opened, closed or reopened. Pull requests are built and checked by [the Checks workflow](../.github/workflows/checks.yml), without the network and without deploying. [docs/automation.md](../docs/automation.md) describes every workflow.
 
-The design follows [Départ de Sentier's website](https://www.d-d-s.ch/): the green logo from [Depart-de-Sentier/dds-logo](https://github.com/Depart-de-Sentier/dds-logo) by Sylvain Prevost (CC BY 4.0), Nunito from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/nunito) under `site/assets/OFL.txt`, dark green `#3C5343`, beige `#F0EEE1` and sage `#84AE99`. The renderer and stylesheet are meant to be shared with the sibling dataset sites; dataset-specific text lives in `site/config.json` and the Markdown sources.
+The design follows the [Départ de Sentier design system](https://github.com/Depart-de-Sentier/dds-design) (version 1.4.0): the green logo from [Depart-de-Sentier/dds-logo](https://github.com/Depart-de-Sentier/dds-logo) by Sylvain Prevost (CC BY 4.0), Nunito from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/nunito) under `site/assets/OFL.txt`, dark green `#3C5343`, beige `#F0EBE1`, sage `#84AE99`, its weights, radii and spacing. The frame of a Sentier dataset site adds four things that a single website does not need; [why the frame is as it is](#why-the-frame-is-as-it-is) says which and why. The renderer and stylesheet are meant to be shared with the sibling dataset sites; dataset-specific text lives in `site/config.json` and the Markdown sources.
 
 ## Where things are
 
@@ -147,6 +147,18 @@ The stylesheet reads the colour from four tokens (`--index`, `--index-dark`, `--
 | the soft colour on the dark colour (marks, never text) | 3 to 1 |
 
 The hue of the colour may not lie between 345 and 60 degrees, where amber and red-brown are: a reader would take the site's colour for a status. A grey passes, whatever its hue.
+
+### Why the frame is as it is
+
+**One frame, every site.** Every Sentier site is built from the same files (`site/shared-sets.json`); today the BAFU and the AGRIBALYSE sites take them, and a new site takes them with `scripts/shared_files.py` rather than editing its own copy. A change to a shared file changes every site that takes it. It is made here, in a pull request with its test, and each sibling takes it in a pull request of its own (`scripts/shared_files.py`). A restyle of one copy is a restyle of all of them.
+
+**An index colour for each site.** Readers move between the sites, and the sites look alike on purpose. The index colour is the one thing that tells them which dataset they are on (above). It is outside the brand palette on purpose, and the build checks its contrast and its hue instead of leaving them to the eye. A site that sets none is in the brand's green.
+
+**Three signals, the same on every site.** Amber for waiting, red-brown for failed, green for good. They carry a status and nothing else, they always come with words, and the index colour may never look like one of them. The tint of "good" stays green: a beige one would no longer read as good.
+
+**Content first.** The masthead is one row: the logo at 120 px, the smallest size the design system allows on screen, the site's name, the navigation and the repository. Below 68rem the navigation moves to a second row. A page opens with what a reader came for. On "Patch and build" that is the replay of the last run, the showcase of the whole path from the BAFU files to a build, and it is the first thing on the page. A masthead of two rows with a 200 px logo (11 December 2026) moved the title of every page 111 px down at 1280 px wide.
+
+**The run's lines stand apart.** The replay is a dark stage in the site's dark colour, and the terminal inside it is darker still (`--stage-well`), so that the lines the run printed read as the run's own. The greys of the stage lean to its colour.
 
 ## Prose pages
 

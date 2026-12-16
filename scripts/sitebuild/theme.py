@@ -1,8 +1,8 @@
 """The index colour of a dataset's site: what tells one Sentier dataset site from another.
 
 Every Sentier dataset site has the same frame: the logo, the paper, the type. One colour of
-its own marks which dataset a reader is on: the current item of the navigation, headings,
-links, buttons, the focus ring, and the one dark surface of the site.
+its own marks which dataset a reader is on: a band over the masthead, the current item of the
+navigation, headings, links, buttons, the focus ring, and the one dark surface of the site.
 
 site/config.json sets it under "index": one colour, or the colour with the three that go
 with it.

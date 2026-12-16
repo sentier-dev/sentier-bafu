@@ -4,8 +4,6 @@ This page shows what was reported to FOEN, what FOEN answered, and what is resol
 
 The Federal Office for the Environment (FOEN) publishes the BAFU life-cycle inventory database and decides what it changes. Nothing on this site promises that FOEN will change its data.
 
-This workspace is an initiative of the open-source community, represented by Départ de Sentier. It is not a formal cooperation with FOEN, and FOEN has not officially approved it. FOEN has made no commitment to take part in it, and changes proposed here have no claim to be adopted into the BAFU database. Findings are reported to FOEN, and an answer is recorded here only when FOEN gives one.
-
 <!-- generated: feedback-lists -->
 
 ## How to read this page
@@ -14,6 +12,10 @@ This workspace is an initiative of the open-source community, represented by Dé
 - **FOEN's answer.** An answer is shown as a short summary, with its date and a link to the place where it is recorded. The summary is attributed to FOEN as an office. It names no person and quotes no message. An answer says what FOEN said. It does not show that the data has changed.
 - **Resolved.** A finding is resolved once a BAFU release or file that the record names covers the point, whether or not that followed a report made here.
 - **Repeated, not yet reported.** A second person repeated the measurement and got the same result. The finding has not been reported to FOEN yet.
+
+## This workspace and FOEN
+
+This workspace is an initiative of the open-source community, represented by Départ de Sentier. It is not a formal cooperation with FOEN, and FOEN has not officially approved it. FOEN has made no commitment to take part in it, and changes proposed here have no claim to be adopted into the BAFU database. Findings are reported to FOEN, and an answer is recorded here only when FOEN gives one.
 
 ## A community patch is not FOEN's correction
 
