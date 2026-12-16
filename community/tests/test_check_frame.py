@@ -105,6 +105,16 @@ class Frame(unittest.TestCase):
         own = "@media (prefers-color-scheme: dark) { :root { --paper: #181b19; } }"
         self.assertBroken(self.build(own=own), "light only")
 
+    def test_every_other_way_of_following_a_dark_setting(self):
+        for own in (
+            "@media not (prefers-color-scheme: light) { :root { --paper: #181b19; } }",
+            ":root { color-scheme: light dark; }",
+            ".card { color-scheme: dark; }",
+            ":root { --paper: light-dark(#f0ebe1, #181b19); }",
+        ):
+            with self.subTest(own=own):
+                self.assertBroken(self.build(own=own), "light only")
+
     def test_the_shared_sheet_no_longer_light_only(self):
         style = STYLE.replace("color-scheme: light;", "")
         self.assertBroken(self.build(style=style), "no longer light only")

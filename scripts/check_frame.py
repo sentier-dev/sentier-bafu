@@ -161,10 +161,22 @@ def check_own(name, css):
     return wrong
 
 
+# Every way a style sheet can follow a dark setting of the reader's system: a dark media
+# query, a negated light one, a color-scheme that offers dark, and light-dark().
+DARK = re.compile(
+    r"prefers-color-scheme\s*:\s*dark"
+    r"|not\s*\(\s*prefers-color-scheme\s*:\s*light\s*\)"
+    r"|color-scheme\s*:[^;}]*\bdark\b"
+    r"|\blight-dark\s*\(",
+    re.IGNORECASE,
+)
+
+
 def check_dark(name, css):
-    if re.search(r"prefers-color-scheme\s*:\s*dark", strip_comments(css)):
+    hit = DARK.search(strip_comments(css))
+    if hit:
         return [
-            f"{name} follows a dark setting of the reader's system: "
+            f"{name} follows a dark setting of the reader's system ({hit.group(0).strip()}): "
             "every Sentier site is light only"
         ]
     return []
