@@ -193,6 +193,9 @@ a.ext:not(.button) {
 }
 @media (max-width: 26rem) {
   .site-name span { display: none; }
+  /* a long site name takes two lines rather than push the repository to a row of its own */
+  .site-name { flex: 1 1 0; min-width: 0; }
+  .site-name strong { white-space: normal; }
 }
 
 .preview-notice { background: var(--wait-tint); border-bottom: 1px solid var(--wait-line); color: var(--wait-ink); font-size: var(--t-sm); padding-block: var(--s2); }
