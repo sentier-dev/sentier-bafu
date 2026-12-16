@@ -1,0 +1,97 @@
+{
+  "schema": 2,
+  "id": "F56",
+  "issue": 56,
+  "title": "Primary gold: data of 2002–2006, lower climate impact than recent sources",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 231775,
+      "name": "Gold, primary, at refinery",
+      "location": "GLO"
+    },
+    {
+      "code": 548073,
+      "name": "Gold, from combined gold-silver production, at refinery",
+      "location": "PG"
+    },
+    {
+      "code": 323503,
+      "name": "Gold, at refinery",
+      "location": "ZA"
+    },
+    {
+      "code": 568262,
+      "name": "Gold, at refinery",
+      "location": "CA"
+    },
+    {
+      "code": 285535,
+      "name": "Gold, at refinery",
+      "location": "US"
+    },
+    {
+      "code": 148879,
+      "name": "Gold, at refinery",
+      "location": "AU"
+    },
+    {
+      "code": 440702,
+      "name": "Gold, from combined gold-silver production, at refinery",
+      "location": "PE"
+    },
+    {
+      "code": 537780,
+      "name": "Gold, from combined gold-silver production, at refinery",
+      "location": "CL"
+    },
+    {
+      "code": 329804,
+      "name": "Gold, at refinery",
+      "location": "TZ"
+    },
+    {
+      "code": 502761,
+      "name": "Gold, from combined metal production, at refinery",
+      "location": "SE"
+    },
+    {
+      "code": 234939,
+      "name": "Integrated circuit, IC, logic type, at plant",
+      "location": "GLO",
+      "role": "affected"
+    },
+    {
+      "code": 593934,
+      "name": "Printed wiring board, surface mounted, unspec., Pb free, at plant",
+      "location": "GLO",
+      "role": "affected"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2025-v2",
+    "2026-v1"
+  ],
+  "observation": "`Gold, primary, at refinery` (231775, GLO) scores 18,923 kg CO₂e/kg in the LCIA workbook of BAFU:2026 v1. It mixes nine country datasets from Classen et al. (2009), with data for 2002 to 2006. Six figures from four recent sources, for 2017 to 2024, lie between 21,862 and 36,415 kg CO₂e/kg, which is 1.2 to 1.9 times as high. Four of the six count only a mine's own fuel, its process emissions and the electricity it buys. The dataset counts the supply chains as well, so on the same gold it should score higher than such a figure, not lower. No unit or linking error was found. The question to BAFU: are the gold datasets due for an update?",
+  "exposure": "Eight datasets buy `Gold, primary, at refinery` directly, among them `Integrated circuit, IC, logic type, at plant` (234939) with 0.0108 kg per kg. Through that circuit, gold carries 35.5 of the 161 kg CO₂e per kg of `Printed wiring board, surface mounted, unspec., Pb free, at plant` (593934). With the recent figures the board would score about 5.5 to 33 kg CO₂e/kg higher. Only climate change was compared.",
+  "method": "Datasets, shares, periods and sources read from the ecoSpold XML of both releases. The nine country datasets and the mix have the same exchanges and amounts in 2025 v2 and 2026 v1. Scores read from the LCIA workbook of 2026 v1 (EF 3.1, climate change). Figures per troy ounce converted at 32.15 ounces per kg. Not measured: a production-weighted inventory of today's gold from mine to refinery, because none was found. The sources differ in scope, and in how gold and its co-metals share the burden; not all of them say how.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-11",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/56#issuecomment-7615966688"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on BAFU's release files and checks the recent figures against their sources. Then the question is put to BAFU.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "**The mix** (share of the kilogram): Papua New Guinea 19%, South Africa 19%, Canada 18%, United States 12%, Australia 11%, Peru 10%, Chile 5%, Tanzania 5%, Sweden 1%. Papua New Guinea alone gives 39% of the score, and its dataset names the reports of two mines, for 2000 and 2006. The eight datasets that state a gold output add up to about 410 t a year; the mix stands for 2,533 t.\n\n**The recent figures**, in kg CO₂e per kg of gold. Scope 1 and 2 is a mine's own emissions and the electricity it buys.\n\n- 29,128 for 2017 and 32,689 for 2018, scope 1 and 2, a sample of listed mines: [World Gold Council 2019](https://www.gold.org/download/file/14316/gold-and-climate-change-current-and-future-impacts.pdf), Table 2.\n- 36,415 for 2017, with upstream scope 3: the same report, Table 3. The council's [guidance of 2024](https://www.gold.org/download/file/19149/RS6259%20WGC%20Scope%203%20Emissions%20White%20Paper%207.5.pdf) says the upstream part may be an underestimate.\n- 33,000 for 2020, unweighted mean of 128 gold-only mines in the SKARN database, scope not stated: [Fritz and Schmidt 2025](https://doi.org/10.1088/2634-4505/ade473).\n- 22,184 for 2022 to 2023, scope 1 and 2, median of 35 Australian mining centres: [Trench et al. 2024](https://doi.org/10.3390/su16145951).\n- 21,862 for 2024, scope 1 and 2, one company, per gold-equivalent ounce: [Newmont 2024](https://s24.q4cdn.com/382246808/files/doc_downloads/sustainability/2025/newmont-2024-performance-data.pdf).\n\n[Fritz and Schmidt 2021](https://doi.org/10.1007/978-3-030-50519-6_8) analysed the same country datasets."
+}
