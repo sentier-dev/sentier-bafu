@@ -1,6 +1,6 @@
-# The whole path: from BAFU's release to exports and a manifest
+# The whole path: from the BAFU release to exports and a manifest
 
-One command runs everything that is built from BAFU's release in this repository, and CI
+One command runs everything that is built from the BAFU release in this repository, and CI
 runs that command: for patches that are proposed (pull requests, on a made-up release and,
 for the patch run, on the full release), for patches that are accepted (`main`), and for a
 tagged build (a tag). This page says what the command does, what stops it, what is kept of
@@ -17,12 +17,12 @@ python3 scripts/build_release.py release latest output/run     # the patch tool 
 ```
 
 It needs Python 3.12 or newer, `uv` and `git`. Everything is written under the output
-folder, which holds BAFU's inventory and stays local.
+folder, which holds the BAFU inventory and stays local.
 
 | Step | What it does | It fails when |
 |---|---|---|
-| provider build | BAFU's release as it is: adapter, importer, Brightway database `bafu-2026` with the EF 3.1 methods, audit | a step of the build stops, or the audit has an error. Findings on BAFU's own release are reported and do not fail |
-| world factors build | BAFU's release once more (`build --no-patches --skip-located`): every elementary flow on its world-wide factor, also one that names a country. The state before the countries' factors. For information only: nothing that is kept depends on it. If it fails, the run says so, the comparison is made without that state, and the run is judged without it (`FOR_INFORMATION` in `release_manifest.py`) | as the provider build |
+| provider build | The BAFU release as it is: adapter, importer, Brightway database `bafu-2026` with the EF 3.1 methods, audit | a step of the build stops, or the audit has an error. Findings on the BAFU release are reported and do not fail |
+| world factors build | The BAFU release once more (`build --no-patches --skip-located`): every elementary flow on its world-wide factor, also one that names a country. The state before the countries' factors. For information only: nothing that is kept depends on it. If it fails, the run says so, the comparison is made without that state, and the run is judged without it (`FOR_INFORMATION` in `release_manifest.py`) | as the provider build |
 | patched build | import fixes and community patches, then the same; database `bafu-2026-v1-patched`, marked Modified Data | a patch stops, the result is not valid EcoSpold 1, the audit has an error or a finding |
 | written files | every written file against the EcoSpold 1 schema, and the file set against the run summary | a file is invalid, or the files are not the ones the summary describes |
 | patch run | the table of the patch run, and what each patch matched now and in the previous tagged build | the release is not a known one, a step stopped, or a patch changes nothing |
@@ -56,7 +56,7 @@ process; peak memory is the largest resident size of the step's process tree:
 
 | Step | Seconds | Peak memory | Result |
 |---|---:|---:|---|
-| provider build | 117 | 1.2 GB | 11,947 datasets, no unlinked exchange; audit passed with 3 findings, the strawberry scores of BAFU's release |
+| provider build | 117 | 1.2 GB | 11,947 datasets, no unlinked exchange; audit passed with 3 findings, the strawberry scores of the BAFU release |
 | patched build | 300 | 1.5 GB | 14 import fixes and 11 patches; 11,601 datasets changed; audit passed without a finding |
 | written files | 7 | 0.1 GB | 11,947 files valid EcoSpold 1, and the ones the summary describes |
 | patch run | under 1 | | every patch changed as much as in the earlier run |
@@ -169,12 +169,12 @@ Brightway, openLCA, ILCD and SimaPro, the ecoSpold v1 archive, and `MODIFICATION
 `MODIFICATIONS.json`. Last, it deletes the copy of the files that the first job handed over,
 also when keeping them failed (Manuel Klarmann, 14 November 2026).
 
-The files are Modified Data, and BAFU's Terms of Use ask that whoever receives them accepts
+The files are Modified Data, and the BAFU Terms of Use ask that whoever receives them accepts
 the terms. The site asks for that before it links a file ("Downloads from this site" in
 [Data and terms](terms-of-use.md)). The question is a notice in the page, not a gate: a page
 of a tag on GitHub can't ask, lists the same files, and each downloads there or by its
 address without a question. So the notes of the tag begin with the terms, in the words the
-site's dialog uses, and lead to the site's page of them. The record of changes in the files names who confirmed a problem for BAFU only as
+site's dialog uses, and lead to the site's page of them. The record of changes in the files names who confirmed a problem for FOEN only as
 "BAFU (date)".
 
 The manifest (`scripts/release_build/release_manifest.py`, format
@@ -184,7 +184,7 @@ copy in format 1, unchanged:
 | Field | Content |
 |---|---|
 | `tag`, `built` | the tag; when the patch run finished |
-| `provider_release` | BAFU's release: address, SHA-256 of the archive, fingerprint of the files read, numbers of files, datasets and exchanges, and its id in `site/config.json`, which names the archive's SHA-256 |
+| `provider_release` | The BAFU release: address, SHA-256 of the archive, fingerprint of the files read, numbers of files, datasets and exchanges, and its id in `site/config.json`, which names the archive's SHA-256 |
 | `tool` | `bafu-community-fixes`, its version, the commit it was run at |
 | `options` | schema check, extensions, patches selected or skipped |
 | `import_fixes` | per import fix: id, description, result, datasets and values changed |
@@ -206,11 +206,11 @@ build's audit a finding; the comparison did not pass; an export was not written 
 back differently.
 
 The manifest names the author and the authoriser of a patch, and of a contribution's layer,
-and nobody else. Who reported a finding and who answered for BAFU are in the run summary
+and nobody else. Who reported a finding and who answered for FOEN are in the run summary
 and never reach the manifest.
 
 The run summary itself leaves the machine in a public form. A patch may say which person
-confirmed a problem for BAFU; what a workflow uploads or writes to its job summary says
+confirmed a problem for FOEN; what a workflow uploads or writes to its job summary says
 `BAFU` and the date instead. One function does that
 (`scripts/release_build/public_summary.py`): the build writes `results/run-summary.json`
 through it and holds back a kept file that still names who confirmed otherwise, the pull
@@ -224,11 +224,11 @@ build:
 
 | Workflow | When | What |
 |---|---|---|
-| `full-release.yml` (Proposed patches) | a pull request that touches the patch tool, the build, the export or a layer; on request | the patch run on BAFU's full release for this revision and the base revision, with what the pull request changes and what each patch matched; and the whole path on a made-up release, with the build, export and adapter tests |
-| `release-build.yml` (Build) | a push to `main` that touches the same; once a month; on request; a tag `patched-*` | the command above on BAFU's full release, the job summary, the files of `results/` as an artifact, among them what the run printed; for a tag, the manifest kept under the tag |
+| `full-release.yml` (Proposed patches) | a pull request that touches the patch tool, the build, the export or a layer; on request | the patch run on the full BAFU release for this revision and the base revision, with what the pull request changes and what each patch matched; and the whole path on a made-up release, with the build, export and adapter tests |
+| `release-build.yml` (Build) | a push to `main` that touches the same; once a month; on request; a tag `patched-*` | the command above on the full BAFU release, the job summary, the files of `results/` as an artifact, among them what the run printed; for a tag, the manifest kept under the tag |
 
 Two composite actions hold what both need: `.github/actions/bafu-release` installs the
-patch tool and makes BAFU's release available (the tool's own download folder from the
+patch tool and makes the BAFU release available (the tool's own download folder from the
 Actions cache, the SHA-256 checked by the tool), and `.github/actions/patch-run` runs the
 patch tool strictly and checks the written files. A new patch, a new contribution layer or
 a new import fix needs no change to a workflow.
@@ -273,7 +273,7 @@ that differ by exactly it.
 
 **The same comparison as a chain of states** (`diagnostics.json`, written by
 `scripts/release_build/diagnostics_account.py` in the format of
-[sentier-diagnostics](https://github.com/sentier-dev/sentier-diagnostics)): BAFU's release
+[sentier-diagnostics](https://github.com/sentier-dev/sentier-diagnostics)): the BAFU release
 with the world's factors, then with the countries' factors, then the patched copy. Each value
 of every dataset in every impact category gets one class by that repository's counting rule,
 and each step is held against its claim:
@@ -312,7 +312,7 @@ then `before-after.json` and its page stay as they are.
 chain above has one step for all the fixes together. A reader who wants to know what one patch
 does, or any set of them, needs each fix measured on its own. The file holds:
 
-- **the base**: BAFU's release as it is, the chain's state "before";
+- **the base**: the BAFU release as it is, the chain's state "before";
 - **the import fixes, as one fix** (`import-fixes`): they are applied before any patch, so
   every patch requires them. They are built alone, and on BAFU:2026 v1 they change no score;
 - **each patch**, with what it changes against the import fixes alone. A patch is built alone
@@ -349,7 +349,7 @@ step and line for line, and types no number of its own.
    the site reads.
 2. Push the tag. Protect tags `patched-*` in the repository settings so that only
    maintainers can.
-3. When BAFU publishes a release: its address, checksum and fingerprint in
+3. When FOEN publishes a BAFU release: its address, checksum and fingerprint in
    `download.py`, and the units and compartments it adds in `export_labels.toml`. The run
    stops and names what is missing.
 4. When a tool the build calls moves: its pin in `scripts/release_build/pins.toml`,

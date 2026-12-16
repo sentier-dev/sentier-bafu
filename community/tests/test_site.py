@@ -471,8 +471,8 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(community.status_label("fixed", "BAFU"), "Resolved")
         index = parse(self.out / "index.html").find("main")
         sentences = [squash(n.text()) for n in index.find_all("span", "path-desc")]
-        self.assertEqual(sentences, ["Someone measures it on BAFU's files.", "A second person repeats the measurement.",
-                                     "The finding is reported to BAFU.", "BAFU answers.", "A BAFU release covers the point."])
+        self.assertEqual(sentences, ["Someone measures it on the BAFU files.", "A second person repeats the measurement.",
+                                     "The finding is reported to BAFU.", "If BAFU answers, its answer is recorded.", "A BAFU release covers the point."])
         self.assertEqual(index.find("h2", id="how").text(), "How it works")
 
     def test_no_generated_page_frames_the_path_by_a_release_or_says_what_bafu_will_do(self):
@@ -583,7 +583,7 @@ class SiteTests(unittest.TestCase):
     def test_a_contribution_page_says_what_kind_it_is_in_words(self):
         page = parse(self.out / "contributions/C002.html")
         text = squash(page.find("main").text())
-        self.assertIn("Mapping · stands beside BAFU's numbers", text)
+        self.assertIn("Mapping · stands beside the BAFU numbers", text)
         self.assertNotIn("elementary-flow-crosswalk-and-method-specific-factor-policy", text)
         record = next(c for c in community.load_contributions(DATA) if c["id"] == "C002")
         # Who the work "goes to" is not printed from the record: BAFU decides, nothing is promised.

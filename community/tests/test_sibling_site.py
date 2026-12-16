@@ -291,8 +291,9 @@ class SiblingSite(unittest.TestCase):
 
     def test_a_providers_name_takes_the_article_it_needs(self):
         self.assertEqual((community.with_article("BAFU"), community.with_article("ADEME")), ("A BAFU", "An ADEME"))
-        self.assertIn("An ADEME release covers the point.", self.pages["index.html"])
-        self.assertIn("An ADEME release covers this point", self.pages["about/data.html"])
+        # A release is the database's: "An AGRIBALYSE release", whatever the office is called.
+        self.assertIn("An AGRIBALYSE release covers the point.", self.pages["index.html"])
+        self.assertIn("An AGRIBALYSE release covers this point", self.pages["about/data.html"])
         for name, text in self.pages.items():
             self.assertNotIn("A ADEME", text, name)
 
@@ -422,7 +423,7 @@ class Names(unittest.TestCase):
         self.assertEqual(intake.FINDING_LABEL, own["finding_label"])
         self.assertEqual(sync.FINDING_LABEL, own["finding_label"])
         self.assertTrue(intake.FORM_FILE.endswith(own["finding_form"]))
-        self.assertIn(own["provider"], intake.HEADING_OF["releases"])
+        self.assertIn(own["dataset"], intake.HEADING_OF["releases"])
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "site").mkdir()
             base = {"provider": "X", "repository": "https://github.com/a/b", "site_url": "https://a.github.io/b/"}

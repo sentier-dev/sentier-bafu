@@ -70,7 +70,7 @@
     "https://github.com/sentier-dev/sentier-bafu/issues/8"
   ],
   "next": {
-    "action": "Send to BAFU with the next batch: should the offshore share link to a current offshore wind farm at RER (402599, 396070, 555490) rather than to the onshore one?",
+    "action": "Send to FOEN with the next batch: should the offshore share link to a current offshore wind farm at RER (402599, 396070, 555490) rather than to the onshore one?",
     "role": "maintainer"
   },
   "retained": [

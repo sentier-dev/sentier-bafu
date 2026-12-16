@@ -2,7 +2,7 @@
 
 This file is for people who change this repository: its records, its site or its scripts. To report a finding, repeat a measurement or propose a contribution, start on the site's [Take part](https://sentier-dev.github.io/sentier-bafu/take-part.html) page.
 
-Open an issue or a pull request. For a contribution, name the BAFU release and the exact version of what you propose, and give public evidence, the steps to apply it beside BAFU's release, the results of the checks and the positions of the people involved. Start from the templates in [`community/templates/`](community/templates/). Keep objections on record.
+Open an issue or a pull request. For a contribution, name the BAFU release and the exact version of what you propose, and give public evidence, the steps to apply it beside the BAFU release, the results of the checks and the positions of the people involved. Start from the templates in [`community/templates/`](community/templates/). Keep objections on record.
 
 ## Check a change
 
@@ -46,7 +46,7 @@ uv run --no-project --python 3.12 python scripts/check_integration_receipt.py --
 ```
 
 - `ruff` checks every Python file the project's settings cover: the patch tool, the installer and the scripts.
-- The tests run on a small made-up dataset, in an environment without the installer's dependencies. They need none of BAFU's data.
+- The tests run on a small made-up dataset, in an environment without the installer's dependencies. They need none of the BAFU data.
 - The second `check` runs where the patch tool is installed. It compares `community/patches.json` with the patches as the tool itself lists them. The first one reads the patch files without the tool.
 - The last two lines check the receipt that accounts for every file of the two repositories that were brought together here. The check needs the whole history (`git fetch --unshallow` in a shallow clone).
 
@@ -58,12 +58,12 @@ uv run --no-sync pytest installer-tests
 ```
 
 - `src/bafu_brightway` calls the installer and adds the countries' factors, the second linking, the build's own data pins and a report ([docs/brightway-installer.md](docs/brightway-installer.md)). Its tests are in `installer-tests/` and need the `brightway` extra, so `uv run pytest` alone does not run them. A change to the installer itself is a pull request to sentier-brightway; the pin in `pyproject.toml` then moves.
-- The tests build a made-up data root. They need none of BAFU's data and download nothing.
+- The tests build a made-up data root. They need none of the BAFU data and download nothing.
 - `uv sync --locked` without the extra removes the installer's dependencies again. With the extra installed, the patch tool's commands above run as before.
 
 ### The build, on a made-up release
 
-These tests build a Brightway database and the exports from eight made-up datasets. They need none of BAFU's data. The first command clones [sentier-importers](https://github.com/sentier-dev/sentier-importers) at its pinned version into `output/tools` and downloads 37 MB of pinned flow lists and impact methods. The patch tool and the installer run from the project's environment with the `brightway` extra (`uv sync --locked --extra brightway`, above), and so does the second command. The three variables belong to the first command alone: with them set, the second command would build everything a second time.
+These tests build a Brightway database and the exports from eight made-up datasets. They need none of the BAFU data. The first command clones [sentier-importers](https://github.com/sentier-dev/sentier-importers) at its pinned version into `output/tools` and downloads 37 MB of pinned flow lists and impact methods. The patch tool and the installer run from the project's environment with the `brightway` extra (`uv sync --locked --extra brightway`, above), and so does the second command. The three variables belong to the first command alone: with them set, the second command would build everything a second time.
 
 ```sh
 RELEASE_BUILD_WHOLE_PATH=1 RELEASE_BUILD_TOOLS=output/tools RELEASE_BUILD_PINNED_DATA=output/pinned-data \
@@ -75,9 +75,9 @@ uv run --no-project --python 3.12 python scripts/build_brightway_flows_targets.p
 
 The last command downloads two files of Brightway Flows 1.1.0 from Zenodo (62 MB) and checks that `scripts/release_build/brightway-flows-targets-bafu-2026-v1.csv`, which the build's second way of linking flows reads, is what they give.
 
-### On BAFU's release
+### On the BAFU release
 
-These commands download BAFU's release (about 37 MB) and check it against a known checksum. BAFU's Terms of Use apply to it and to everything built from it: read [docs/terms-of-use.md](docs/terms-of-use.md), and keep `output/` on your machine.
+These commands download the BAFU release (about 37 MB) and check it against a known checksum. The BAFU Terms of Use apply to it and to everything built from it: read [docs/terms-of-use.md](docs/terms-of-use.md), and keep `output/` on your machine.
 
 ```sh
 uv run --no-sync bafu-fixes run latest output/patched --strict --summary output/summary.json
@@ -87,7 +87,7 @@ uv run --no-project --python 3.12 python scripts/build_release.py release latest
 ```
 
 - The first three lines apply the import fixes and every community patch, check the files that were written, and print what each patch changed. A pull request that touches the patch tool runs them for its own version and for the version it starts from.
-- The last line runs everything: a Brightway database of BAFU's release and one of the patched copy, their checks and their comparison, the exports with a read-back of each file, and a manifest. It starts in an empty folder. [docs/release-build.md](docs/release-build.md) describes each step.
+- The last line runs everything: a Brightway database of the BAFU release and one of the patched copy, their checks and their comparison, the exports with a read-back of each file, and a manifest. It starts in an empty folder. [docs/release-build.md](docs/release-build.md) describes each step.
 
 ## Build the site
 
@@ -115,7 +115,7 @@ The first command creates the patch and its test with the next free number. The 
 
 The second command writes [`community/patches.json`](community/patches.json) from the patches in the repository. The site reads the patches from that file. Never edit it by hand: `check` fails while it differs from the patches.
 
-A pull request for a patch holds three files: the patch, its test and `community/patches.json`. Its checks run the patch on BAFU's release and show what it changes there.
+A pull request for a patch holds three files: the patch, its test and `community/patches.json`. Its checks run the patch on the BAFU release and show what it changes there.
 
 The Brightway Flows data in `src/bafu_community_fixes/data/` is rebuilt with its script, not edited (see [its README](src/bafu_community_fixes/data/README.md)).
 
@@ -131,25 +131,25 @@ Records are published: the site shows their text, and the JSON files carry it. N
 4. The title states what was observed. It names no cause, no remedy and no status.
 5. No dataset codes. The record lists the datasets, and the site shows them under the title.
 6. At most two numbers, as plain decimals with a unit.
-7. A question mark only when the finding is a question to BAFU.
+7. A question mark only when the finding is a question to FOEN.
 8. Sentence case, no full stop.
 
 Example, the title of F2: `Refrigerant R134a: HFC, HCFC and CFC emissions exactly 10× the ecoinvent process`.
 
 ### Observation
 
-1. Only the observation. BAFU's answer, the community patch, the history and the next step have their own fields.
-2. Four parts, in this order, in full sentences: what the data says (value, unit, where); what it was compared with; what it affects, if known; the question to BAFU, if there is one.
+1. Only the observation. FOEN's answer, the community patch, the history and the next step have their own fields.
+2. Four parts, in this order, in full sentences: what the data says (value, unit, where); what it was compared with; what it affects, if known; the question to FOEN, if there is one.
 3. One idea per sentence. At most about 120 words. Longer material goes into the notes.
 4. Several datasets: one value per dataset with its location. Do not write values as a slashed row.
 5. Names of datasets and flows in code style, with the dataset code in brackets after the name.
 6. Present tense for the data ("The dataset declares …"), past tense for what was done.
 7. Say what was not measured.
-8. Quote dataset codes, names and single values. Never quote text from BAFU's LCI reports.
+8. Quote dataset codes, names and single values. Never quote text from the LCI reports of the BAFU database.
 
 ### Next step
 
-One or two sentences that start with what happens next, for example: "A second person repeats the measurement on BAFU's release files. Then the finding is reported to BAFU." Name no label and no internal state.
+One or two sentences that start with what happens next, for example: "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN." Name no label and no internal state.
 
 ### Title of a contribution
 
@@ -169,19 +169,19 @@ A noun phrase that names the thing proposed, at most 90 characters. No verb of i
 | Where a finding stands | its **status**, in the words the site shows, such as "Needs a second measurement" |
 | A community change to the files | a **community patch** ("patch 0001") |
 | A preparation that every reader of the files needs | an **import fix** |
-| What BAFU publishes to put something right | a **correction** ("corrected by BAFU") |
+| What FOEN publishes to put something right | a **correction** ("corrected by FOEN") |
 | The whole | **the database** (first mention: the BAFU life-cycle inventory database) |
 | One process in it | a **dataset** |
 | A release | **BAFU:2026 v1** |
 | Repeating a measurement | a **second measurement**; to **repeat the measurement** |
-| Telling BAFU | to **report to BAFU** |
-| What BAFU said | **BAFU's answer** |
+| Telling FOEN | to **report to FOEN** |
+| What FOEN said | **FOEN's answer** |
 
 These words are not used in a record or on the site: stage, triage, ledger, layer, upstream, provider, candidate, and fix or fixed for anything but an import fix.
 
 ### People and sources
 
-- BAFU's answer is summarised, never quoted. It is attributed to BAFU and names no person. Do not mention private correspondence.
+- FOEN's answer is summarised, never quoted. It is attributed to FOEN and names no person. Do not mention private correspondence.
 - A record names a person only as the reporter, as the person who repeated a measurement, or as the author or the authoriser of a community patch.
 - Record text is Markdown. It holds no raw HTML, no image and no heading, and every link is a full `https://` address. `check` refuses anything else.
 
@@ -197,4 +197,4 @@ These rules are stated in this repository today.
 
 ## Data and confidential material
 
-BAFU's data stays under BAFU's Terms of Use: read [docs/terms-of-use.md](docs/terms-of-use.md). Commit no inventory files. Keep restricted exports, generated datasets and confidential notes in local folders that are not committed: `.local/`, `inputs/`, `output/`, `cache/` and `notes/private/` are ignored.
+The BAFU data stays under the BAFU Terms of Use: read [docs/terms-of-use.md](docs/terms-of-use.md). Commit no inventory files. Keep restricted exports, generated datasets and confidential notes in local folders that are not committed: `.local/`, `inputs/`, `output/`, `cache/` and `notes/private/` are ignored.

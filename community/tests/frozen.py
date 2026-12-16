@@ -59,6 +59,8 @@ def copy_repository(target):
     config.pop("stale_after_days", None)
     config.pop("older_numbering_until", None)  # the frozen records follow the numbering they were written under
     config.update({key: frozen[key] for key in RECORD_KEYS})
+    # The office's full name goes with its short name: a frozen provider never takes the repository's.
+    config["provider_full"] = frozen.get("provider_full", frozen["provider"])
     (target / "site/config.json").write_text(json.dumps(config, indent=2) + "\n")
     return target
 

@@ -24,7 +24,7 @@
   "closed": {
     "as": "not-a-defect",
     "date": null,
-    "reason": "Inconsistent modelling or a scope choice? Kept for information until BAFU answers.",
+    "reason": "Inconsistent modelling or a scope choice? Kept for information until FOEN answers.",
     "url": "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/6"
   },
   "related": [],
@@ -32,7 +32,7 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/6"
   ],
   "next": {
-    "action": "Ask BAFU whether the effluent treatment is a scope choice. Until BAFU answers, it stays recorded for information.",
+    "action": "Ask BAFU whether the effluent treatment is a scope choice. Until FOEN answers, it stays recorded for information.",
     "role": "maintainer"
   },
   "retained": [],

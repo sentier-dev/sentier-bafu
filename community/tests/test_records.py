@@ -552,7 +552,8 @@ class CommittedRecordTests(unittest.TestCase):
         for record in self.findings:
             if record["answer"]:
                 self.assertEqual(set(record["answer"]), {"date", "outcome", "summary", "url"}, record["id"])
-                self.assertTrue(record["answer"]["summary"].startswith("BAFU "), record["id"])
+                # The answer is the office's: "FOEN ...", the name `provider` gives (site/config.json).
+                self.assertTrue(record["answer"]["summary"].startswith(records.load_config(ROOT)["provider"] + " "), record["id"])
 
     def test_every_dataset_code_a_record_is_about_is_listed(self):
         index = records.dataset_index(records.load_findings(DATA), records.load_patches(DATA))

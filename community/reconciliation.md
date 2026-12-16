@@ -2,7 +2,7 @@
 
 > **Historical receipt.** It describes the reconciliations of 21 October and 4 November 2026.
 > Since 13 November 2026 each finding is one record in [findings/](findings/README.md). A record holds the
-> dated evidence (report, second measurement, BAFU's answer, correction) and the next action; its status is
+> dated evidence (report, second measurement, FOEN's answer, correction) and the next action; its status is
 > computed from that evidence, and community patches are listed in [patches.json](patches.json).
 > `reconciliation.json` is retired.
 > `python3 scripts/community.py check` validates the records.
@@ -26,15 +26,15 @@ been verified. F17 became `upstream-fixed` on 4 November (below).
 
 | Finding | Before | After | Why |
 |---|---|---|---|
-| F1 strawberries | open | upstream-reported | BAFU confirmed the error and announced a correction for its next release. Patch 0001 applies the amounts BAFU gave until then. |
-| F3 supplier locations | open | upstream-reported | BAFU confirmed and announced a correction. Patch 0002 uses the suppliers' locations for the 25 exchanges until then. |
-| F8 aggregated datasets | informational | handled-in-layer | Patch 0011 flags 40 datasets type 2; all 37 structural candidates are among them (UUID membership checked). A full `--strict` run is recorded in its PR. The question to BAFU is still open. Changed in PR #33. |
-| F11 retired datasets | open | upstream-reported | BAFU explained the convention and announced a "not maintained" category. Patch 0003 flags the 1,289 prefixed datasets; the 57 unprefixed obsolete datasets are not flagged. |
+| F1 strawberries | open | upstream-reported | FOEN confirmed the error and announced a correction for its next release. Patch 0001 applies the amounts FOEN gave until then. |
+| F3 supplier locations | open | upstream-reported | FOEN confirmed and announced a correction. Patch 0002 uses the suppliers' locations for the 25 exchanges until then. |
+| F8 aggregated datasets | informational | handled-in-layer | Patch 0011 flags 40 datasets type 2; all 37 structural candidates are among them (UUID membership checked). A full `--strict` run is recorded in its PR. The question to FOEN is still open. Changed in PR #33. |
+| F11 retired datasets | open | upstream-reported | FOEN explained the convention and announced a "not maintained" category. Patch 0003 flags the 1,289 prefixed datasets; the 57 unprefixed obsolete datasets are not flagged. |
 
-F1, F3 and F11 are `upstream-reported`, not `handled-in-layer`. BAFU has
+F1, F3 and F11 are `upstream-reported`, not `handled-in-layer`. FOEN has
 answered, which closes the question the ledger's `handled-in-layer` keeps open,
 and no contribution record or candidate build exists for patches 0001–0003.
-The patches and BAFU's confirmation are recorded as separate fields.
+The patches and FOEN's confirmation are recorded as separate fields.
 
 ## Preserved unchanged
 
@@ -62,9 +62,9 @@ evidence link in `reconciliation.json` (retired). In short:
 | Next action | Role | Records |
 |---|---|---|
 | Verify the correction in the next BAFU release, then mark it upstream-fixed and retire the patch; for F11, also ask about the 57 unprefixed obsolete datasets | maintainer | F1, F3, F11 |
-| Send to BAFU with the next batch | maintainer | F2, F6, F8, F9, F10, F13, F14, F15, F16 |
+| Send to FOEN with the next batch | maintainer | F2, F6, F8, F9, F10, F13, F14, F15, F16 |
 | Recompute from an independent score run | reviewer | F7 |
-| Re-measure independently, then send to BAFU | reviewer | F19, F21, F29, F30, F31 |
+| Re-measure independently, then send to FOEN | reviewer | F19, F21, F29, F30, F31 |
 | Check the flow crosswalk | flow curator | F5 |
 | Importer parity or pinned LCIA package | importer maintainer | F12, C002 |
 | Run the missing checks | reviewer | C001 |
@@ -74,7 +74,7 @@ evidence link in `reconciliation.json` (retired). In short:
 
 | Finding | Before | After | Why |
 |---|---|---|---|
-| F17 swapped ecotoxicity headers | open | upstream-fixed | BAFU's corrected workbook of 15 July 2026 exchanges the two header labels; compared cell by cell with the June file, every value is identical. We had measured the June file. A tool reading the columns by position keeps the swap ([#35](https://github.com/sentier-dev/sentier-bafu/issues/35#issuecomment-6416361584)). |
+| F17 swapped ecotoxicity headers | open | upstream-fixed | The corrected BAFU workbook of 15 July 2026 exchanges the two header labels; compared cell by cell with the June file, every value is identical. We had measured the June file. A tool reading the columns by position keeps the swap ([#35](https://github.com/sentier-dev/sentier-bafu/issues/35#issuecomment-6416361584)). |
 | F12 flows in two units | informational | informational | Re-counted by name and compartment: 112 flows, including Nm3 and m3 on two gas resources; the first count listed three unit pairs ([#32](https://github.com/sentier-dev/sentier-bafu/issues/32)). |
 | F19 asparagus seedling | — | open | Filed as [#41](https://github.com/sentier-dev/sentier-bafu/issues/41). |
 | F21 gas combustion at 0.5 MJ/MJ | — | open | Filed as [#42](https://github.com/sentier-dev/sentier-bafu/issues/42). |
@@ -101,7 +101,7 @@ eleven patches are accounted for.
 
 ## What this does not establish
 
-It does not verify that any patch reproduces BAFU's intended values, that a
+It does not verify that any patch reproduces the values FOEN intended, that a
 pipeline run applied patches 0001–0003 (only patch 0011's run is cited), or
 that reviewers reached consensus: those fields stay empty until evidence
 exists. The check cannot confirm that the patch list is complete; that rests

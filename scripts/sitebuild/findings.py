@@ -126,7 +126,7 @@ def list_index(site):
         "note": "For the findings list of the site. Tools read api/v1/findings.json instead.",
         "columns": ["number", "title", "concerns", "more", "codes", "releases", "status", "steps", "outcome",
                     "patches", "thread", "thread_url", "comments", "changed", "waiting_since", "kind"],
-        "statuses": [[s["key"], s["label"]] for s in community.statuses(site.provider)],
+        "statuses": [[s["key"], s["label"]] for s in community.statuses(site.provider, site.dataset)],
         "releases": [[r["id"], r["name"]] for r in config["releases"]],
         "kinds": [[key, community.KINDS[key]["label"]] for key in kinds],
         "outcomes": [community.OUTCOMES[key]["label"].lower() for key in outcomes],
@@ -150,7 +150,7 @@ def findings_list(site, up=""):
     total = len(ordered)
     anchors = "".join(f'<span class="status-target" id="stage-{s["key"]}"></span>' for s in community.STATUSES)
     statuses = [("", "All statuses")] + [
-        (s["key"], f'{s["label"]} ({thousands(counts.get(s["key"], 0))})') for s in community.statuses(p)
+        (s["key"], f'{s["label"]} ({thousands(counts.get(s["key"], 0))})') for s in community.statuses(p, site.dataset)
     ]
     controls = (
         '<form class="filter-row" id="controls" role="search" hidden>'
@@ -159,7 +159,7 @@ def findings_list(site, up=""):
         + select("status", "Status", statuses, "field for-status")
         # On a narrow screen the four fields below open with this button; on a wide one they are always there.
         + '<button type="button" class="button more-filters" id="more-filters" aria-expanded="false">More filters</button>'
-        + select("release", f"{esc(p)} release", [("", "All releases")] + [(r["id"], r["name"]) for r in config["releases"]], "field extra")
+        + select("release", f"{esc(site.dataset)} release", [("", "All releases")] + [(r["id"], r["name"]) for r in config["releases"]], "field extra")
         + select("kind", "Kind", [("", "All kinds")] + [(k, v["label"]) for k, v in community.KINDS.items()], "field extra")
         + (select("patch", "Community patch", [("", "With or without"), ("1", "Has a patch")], "field extra")
            if (site.patches or {}).get("patches") else "")
@@ -196,7 +196,7 @@ def findings_list(site, up=""):
         '<noscript><p class="note">Search, filters and sorting need JavaScript. Without it this page shows the '
         f"{min(PAGE, total)} most recently changed of {plural(total, 'finding')}, and a status link above filters those. "
         f'Every finding is in the <a href="{up}ledger.md">findings table</a> and in '
-        f'<a href="{up}api/v1/findings.json">findings.json</a>; the page of each {esc(p)} release lists its findings '
+        f'<a href="{up}api/v1/findings.json">findings.json</a>; the page of each {esc(site.dataset)} release lists its findings '
         f"by status: {release_links}.</p></noscript>"
         f'<script src="{up}assets/list.js" defer></script>'
     )
@@ -248,7 +248,7 @@ def discussion_card(site, f, up):
         where = f'in {ext(url, esc(label.replace("Issue", "issue")))}' if url else "in its discussion"
         card += (
             '<section class="card help" aria-labelledby="repeat"><h2 class="card-label" id="repeat">Can you repeat this measurement?</h2>'
-            f"<p>Measure it on {esc(site.provider)}'s release files and write what you got {where}. "
+            f"<p>Measure it on the {esc(site.dataset)} release files and write what you got {where}. "
             "A different result is as useful as the same one.</p>"
             f'<a class="arrow" href="{up}take-part.html">How to take part</a></section>'
         )
@@ -326,7 +326,7 @@ def finding_page(site, f):
     kind = community.KINDS[f["kind"]]
     facts = (
         f'<div><dt>Concerns</dt><dd>{"<br>".join(concerns)}</dd></div>'
-        + (f"<div><dt>{esc(p)} release</dt><dd>{releases}</dd></div>" if releases else "")
+        + (f"<div><dt>{esc(site.dataset)} release</dt><dd>{releases}</dd></div>" if releases else "")
         + f'<div><dt>Kind</dt><dd>{esc(kind["label"])}</dd></div>'
     )
     retained = "".join(

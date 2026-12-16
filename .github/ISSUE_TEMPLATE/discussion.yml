@@ -1,5 +1,5 @@
 name: Discussion
-description: A question or decision about the data, a method difference, or how a finding is reported to BAFU
+description: A question or decision about the data, a method difference, or how a finding is reported to FOEN
 title: "[Discussion] "
 labels: ["discussion"]
 body:

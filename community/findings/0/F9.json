@@ -33,7 +33,7 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/12"
   ],
   "next": {
-    "action": "Send to BAFU with the next batch: which value, dataset or report, is intended?",
+    "action": "Send to FOEN with the next batch: which value, dataset or report, is intended?",
     "role": "maintainer"
   },
   "retained": [],

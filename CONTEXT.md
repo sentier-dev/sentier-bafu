@@ -1,11 +1,19 @@
 # sentier-bafu
 
 A community space for using and testing the BAFU inventories and for
-reporting evidenced findings to BAFU, which decides what it changes.
+reporting evidenced findings to FOEN, which decides what it changes.
 
 ## Language
 
-**Provider release**: The unchanged dataset distributed by BAFU, identified by
+**BAFU**: The name of the database, in every language: the BAFU database, BAFU:2026 v1,
+the BAFU release, the BAFU data. _Avoid_: BAFU for the office that publishes it.
+
+**FOEN**: The Federal Office for the Environment, the Swiss office that publishes the
+BAFU database and decides what it changes; in English always FOEN. Findings are reported
+to FOEN, FOEN answers, FOEN corrects. _Avoid_: BAFU for the office; saying that FOEN takes
+part in this workspace or has approved it.
+
+**Provider release**: The unchanged dataset distributed by FOEN, identified by
 release and source fingerprint. _Avoid_: calling patched output the original.
 
 **Import fix**: A recorded preparation applied while reading the release. It
@@ -45,7 +53,7 @@ _Avoid_: "Consensus Flows" as the project's name; the project is Brightway Flows
 **Community authorisation**: A named person's recorded approval to include a
 patch in the patched copy. _Avoid_: provider approval, scientific consensus.
 
-**Provider confirmation**: An attributed statement from BAFU about a finding or
+**Provider confirmation**: An attributed statement from FOEN about a finding or
 correction, with its evidence and date. It does not establish release adoption.
 
 **Reviewed consensus**: A revision-specific decision with the required reviews,

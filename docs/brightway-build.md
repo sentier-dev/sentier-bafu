@@ -1,6 +1,6 @@
 # From a release to a Brightway database
 
-This page maps the path from BAFU's release to a Brightway database with the EF 3.1 methods,
+This page maps the path from the BAFU release to a Brightway database with the EF 3.1 methods,
 says where each tool reads and writes, and records what full runs measured on 13 November
 2026. It covers the provider release (BAFU:2026 v1 as BAFU ships it) and the patched copy
 (the same release with the import fixes and community patches of this repository).
@@ -12,24 +12,24 @@ the scores of three datasets differ from the provider build, in every method: th
 datasets that patch 0001 corrects.
 
 **The two databases cannot be taken for one another.** The provider release is installed as
-`bafu-2026`, BAFU's name. A patched copy is installed as `bafu-2026-v1-patched`, and its
+`bafu-2026`, the name of the BAFU release. A patched copy is installed as `bafu-2026-v1-patched`, and its
 metadata carries the label "Modified Data", the patch ids and the import fix ids.
 
 **Which flow links the scores use.** Scores come through sentier-mappings, the route the
 installer takes by default: each BAFU flow is relinked to the EF 3.1 flow the mapping names,
-with the mapping's conversion factor. Each elementary exchange is linked on the flow as BAFU
-declared it. Where a patch corrects a flow's name or compartment, the corrected name becomes
+with the mapping's conversion factor. Each elementary exchange is linked on the flow as the BAFU files
+declare it. Where a patch corrects a flow's name or compartment, the corrected name becomes
 the exchange's label and both are listed beside the data; the link does not change. The
 Brightway Flows identifiers that patch 0010 writes on every elementary exchange are identity
 links. By default they are not used for scores, and they are never joined to a factor table
 keyed by EF 3.1 identifiers: many of them name flows outside EF 3.1. The mapping is taken at
-sentier-mappings `179aab3`, which corrects BAFU's `Chlorine` to air (high population). The
+sentier-mappings `179aab3`, which corrects the BAFU flow `Chlorine` to air (high population). The
 build's pins (`src/bafu_brightway/sources.toml`) name that commit, so `bafu-brightway` run
 on its own and the build read the same mapping. They are this repository's pins: the
 installer has pins of its own, which move with it, and the build does not read those.
 
 **A flow that names a country takes that country's factor in water use** (since 15 November
-2026; in water use only since 2 December 2026). BAFU has 238 elementary flows with a country
+2026; in water use only since 2 December 2026). The BAFU database has 238 elementary flows with a country
 in their name, such as `Water, CH`. The mapping states the country, and the methods hold
 factors of single countries, for water use mostly. The build brings the two together for 182
 of those flows, in water use. In every other method, and for every other flow, the factor
@@ -67,8 +67,8 @@ in the repository's one locked environment with the `brightway` extra. Everythin
 repository's commit: a build from a tree with local changes says so in `build.json`, and
 `--allow-unpinned` is about the checkout of sentier-importers only. Options:
 
-- `build latest OUT` lets the patch tool download and check BAFU's release first.
-- `--published-results FILE` adds the comparison with BAFU's published LCIA results. The
+- `build latest OUT` lets the patch tool download and check the BAFU release first.
+- `--published-results FILE` adds the comparison with the published BAFU LCIA results. The
   workbook is not in this repository; without it, or if the file is missing, the step is
   skipped and says so.
 - `--pinned-data` lets several builds share one copy of the pinned flow terms, methods and
@@ -82,8 +82,8 @@ repository's commit: a build from a tree with local changes says so in `build.js
 - `--labels FILE` gives the audit and the export another table of unit labels and of known
   differences of declared units (default: `scripts/release_build/export_labels.toml`).
 
-The output folder holds BAFU's inventory as EcoSpold files, as tables and as a Brightway
-database. It is under [BAFU's Terms of Use](terms-of-use.md): keep it local (`output/` is
+The output folder holds the BAFU inventory as EcoSpold files, as tables and as a Brightway
+database. It is under [the BAFU Terms of Use](terms-of-use.md): keep it local (`output/` is
 ignored by git). A CI job may keep `audit/audit.json` and the comparison, which hold counts,
 dataset codes, names and single scores. It must not upload the folder.
 
@@ -116,7 +116,7 @@ RELEASE_BUILD_WHOLE_PATH=1 python3 -m unittest discover -s release-build-tests -
 
 On pull requests `.github/workflows/full-release.yml` runs the made-up release and these
 tests. On pushes to `main`, on request and for a tag, `.github/workflows/release-build.yml`
-runs the one command on BAFU's full release, fetched as the patch tool does (checked by
+runs the one command on the full BAFU release, fetched as the patch tool does (checked by
 SHA-256, cached), and writes the result as the job summary. The patched build fails on any
 audit finding. The job uploads the manifest, the run summary, the audits and the
 comparisons, and nothing that holds the inventory. See [The whole path](release-build.md).
@@ -133,7 +133,7 @@ comparisons, and nothing that holds the inventory. See [The whole path](release-
 | 6. install | `bafu-brightway db` | a data root with four folders | three Brightway databases, 25 methods |
 | 7. mark | `scripts/release_build/mark_database.py` | the build's record | what the database was built from, in its metadata |
 | 8. audit | `scripts/release_build/audit_brightway.py` | the Brightway project | `audit.json`, `scores.csv` |
-| 9. published | `bafu-brightway backtest` (with `--published-results`) | the data root, BAFU's workbook | `published-results.json` |
+| 9. published | `bafu-brightway backtest` (with `--published-results`) | the data root, the BAFU workbook | `published-results.json` |
 
 File and line references below are to sentier-importers at `28b28ed`, to sentier-brightway
 at `90d57eb` (its code is the same at the commit this project pins) and to this repository's
@@ -151,7 +151,7 @@ patch tool as merged with #40.
   under the same name (`pipeline.py:234-290`, `xml.py:336-351`).
 - Two things in the output matter to the next tool:
   - elements are written in the namespace `http://www.EcoInvent.org/EcoSpold01`
-    (`xml.py:279-287`); BAFU's files have none;
+    (`xml.py:279-287`); the BAFU files have none;
   - the import fix `renumber-exchanges` gives every exchange that shares a number within its
     dataset a dummy number of 1,000,000,000 or more, and keeps the original in
     `bcf:extensions/bcf:exchange/@originalNumber` (`import_fixes.py:646`, `:683`).
@@ -163,7 +163,7 @@ patch tool as merged with #40.
 
 ### 2. The adapter
 
-sentier-importers reads BAFU's files as BAFU ships them:
+sentier-importers reads the BAFU files as FOEN ships them:
 
 - it looks for `<dataset>` without a namespace
   (`app/sentier_importers/sources/bafu/ecospold.py:196-199`). On the patched copy as
@@ -179,7 +179,7 @@ same input gives the same zip). It changes no amount, unit or location. The copy
 intermediate file, not a release. The receipt lists, per dataset, the import fixes and patches
 recorded on it.
 
-**Elementary flows keep the identity BAFU declared.** The importer derives a flow's
+**Elementary flows keep the identity the BAFU files declare.** The importer derives a flow's
 identifier from its name, compartment, subcompartment and unit, and the mapping to EF 3.1 is
 keyed by that identifier. A patch that corrects one of the four gives the exchange an
 identifier the mapping does not hold. The glossary calls an exchange as originally declared a
@@ -234,9 +234,9 @@ Where BAFU is hard-coded in the installer: the default source `bafu-2026`
 (`constants.py:9`), the mapping folder `bafu-2026-v1__ef-3.1` (`:18`), the methods folder
 `01-ef-3.1` (`:20`) and the citation (`:23-27`). `--source` selects the inventory folder and
 names the databases (`constants.py:36-43`). By default the flow terms are looked up under the
-same source name (`flows.py:85-88`). A patched copy has its own name and the flows of BAFU's
+same source name (`flows.py:85-88`). A patched copy has its own name and the flows of the BAFU
 release, because its exchanges are linked on the declared ones; the build tells the installer
-so (`--flow-terms-of bafu-2026`), and the installer reads BAFU's 2,679 flow terms as they are
+so (`--flow-terms-of bafu-2026`), and the installer reads the 2,679 BAFU flow terms as they are
 pinned. Until 15 November 2026 the build wrote those terms a second time under the patched
 name.
 
@@ -260,24 +260,24 @@ name.
   datapackages (`files.py:111-130`). `scripts/audit_registry.py` in this repository audits
   that export.
 - The installer writes nothing into the database about where its data came from: it
-  installs any source, and what a build did to BAFU's release is the build's to say.
+  installs any source, and what a build did to the BAFU release is the build's to say.
   `mark_database.py` adds the key `release_build` to the metadata of the inventory database
   and of the database of flows without an EF 3.1 flow: the label ("Modified Data" or
-  "Provider release"), BAFU's credit, the fingerprints of the provider release and of the
+  "Provider release"), the BAFU credit, the fingerprints of the provider release and of the
   files that were built, the patch ids and import fix ids, the build's own steps, the tool
-  commits and the data pins. It refuses to put modified data under BAFU's name.
+  commits and the data pins. It refuses to put modified data under the BAFU name.
 
-### What the comparison with BAFU's published results does
+### What the comparison with the published BAFU results does
 
 `bafu-brightway backtest` scores every dataset in the 25 categories from the files export
-with one transposed solve per category (`backtest/scorer.py:145-175`) and compares with BAFU's
+with one transposed solve per category (`backtest/scorer.py:145-175`) and compares with the BAFU
 LCIA results workbook, sheet `BAFU_2026 v1` (`backtest/reference.py:62-120`). Rows are joined
 by dataset name and location (`backtest/compare.py:23`, `:191`); the workbook's
 `RER without CH` is read as `Europe without Switzerland` (`:72`). The patched copy writes
-`EURwoCH` for that location, and its 26 datasets there are joined under BAFU's spelling
+`EURwoCH` for that location, and its 26 datasets there are joined under the BAFU spelling
 (since 15 November 2026; before, they were left out). With `--published-results` the build
 runs it and `published_results.py` writes, per category, how many datasets were compared, the
-share within 1 % and within 5 %, and the median difference. Matching BAFU's published
+share within 1 % and within 5 %, and the median difference. Matching the published BAFU
 results is not a goal; the step shows what a build changes.
 
 ### The audit and the comparison
@@ -295,11 +295,11 @@ exact to about seven digits. The solver is SciPy's SuperLU; UMFPACK is used wher
 installed (it has no binary package, so a CI job would have to build it).
 
 The sample (`scripts/release_build/score_sample.json`) holds 28 dataset codes with broad
-plausible ranges for EF 3.1 climate change. The ranges are general LCA knowledge, not BAFU's
+plausible ranges for EF 3.1 climate change. The ranges are general LCA knowledge, not BAFU
 results. A score outside its range is a finding to look at, not proof of an error.
 
 Errors fail the audit: an unlinked exchange, a score that is not a number, modified data
-under BAFU's name. Findings are for a person to look at: a sample score outside its range, a
+under the BAFU name. Findings are for a person to look at: a sample score outside its range, a
 database that does not say what it was built from, and elementary flows that the pinned flow
 terms don't hold. The last one is how a lost link shows in a single build: such a flow has an
 identity the mapping cannot know.
@@ -389,9 +389,9 @@ changes one entry,
 scores in the three freshwater ecotoxicity methods and in no other: by more than 1 % for 3
 datasets in the total, 20 in the inorganics part and 1,120 in the organics part.
 
-### Against BAFU's published results
+### Against the published BAFU results
 
-Both builds were compared with BAFU's corrected LCIA results workbook (July 2026).
+Both builds were compared with the corrected BAFU LCIA results workbook (July 2026).
 
 | | Provider release | Patched copy |
 |---|---|---|
@@ -406,10 +406,10 @@ In the first three runs the importer derived each flow's identifier from the pat
 attributes. The four flows that patch 0007 renames then had identifiers the mapping does not
 hold: 129 exchanges lost their EF 3.1 flow, 127 of them natural gas and mine gas with a factor
 in Resource use, fossils. That method's score moved for 11,659 of 11,947 datasets
-(`Natural gas, at production`, NO: 37.14 to 0.28 MJ), and the share within 1 % of BAFU's
-published results fell from 97.75 % to 11.56 %. The audit of the patched build reported the
+(`Natural gas, at production`, NO: 37.14 to 0.28 MJ), and the share within 1 % of the published
+BAFU results fell from 97.75 % to 11.56 %. The audit of the patched build reported the
 four flows as a finding. Regenerating the mapping's matched package on the patched copy
-did not repair it: its energy contents and one alias are keyed by BAFU's original names
+did not repair it: its energy contents and one alias are keyed by the original BAFU names
 (`sources/bafu/ef_units.py:160-163`, `matching/aliases.yaml:100` in sentier-importers), so
 the five entries for the old names were dropped and none was added.
 
@@ -438,7 +438,7 @@ release took 126 s and 1,005 MB, most of it the install of the EF 3.1 flows and 
 
 ## Flows that name a country
 
-BAFU's elementary exchanges carry no location. 238 of BAFU's 2,679 elementary flows carry
+The BAFU elementary exchanges carry no location. 238 of the 2,679 BAFU elementary flows carry
 one in their name instead: `Water, CH`, `Water, AT`,
 `Occupation, traffic area, rail network, CH`. The mapping of sentier-mappings links such a
 flow to its EF 3.1 flow and states the country beside it. sentier-methods holds, beside the
@@ -454,14 +454,14 @@ the flow's factor without a location in every other method. With
 country (see "Which methods take a country's factor" below).
 
 A flow that names no country keeps the factor without a location, whatever the location
-of the dataset it is in. Nothing says where such an exchange takes place, and BAFU's own
+of the dataset it is in. Nothing says where such an exchange takes place, and the published BAFU
 results read it the same way: in acidification and terrestrial eutrophication, where the
 methods hold factors of 36 countries, 99.33 % and 99.05 % of the build's scores equal
-BAFU's published ones to 0.01 %.
+the published BAFU ones to 0.01 %.
 
 ### What it changes, measured on 15 November 2026
 
-`scripts/compare_located_factors.py` builds BAFU's release with and without the factors of
+`scripts/compare_located_factors.py` builds the BAFU release with and without the factors of
 countries and scores all 11,947 datasets. "With" means in every method that has one, which
 was the default then. The record is `community/runs/factors-of-countries-2026-11-15.json`.
 
@@ -484,30 +484,30 @@ was the default then. The record is `community/runs/factors-of-countries-2026-11
   land in Switzerland.
 - **No other category moves.**
 
-Against BAFU's corrected results workbook (July 2026), which is not a goal to match and is
+Against the corrected BAFU results workbook (July 2026), which is not a goal to match and is
 a second reading of what such a flow means:
 
 | | Factors without a location only | With the factors of countries |
 |---|---:|---:|
-| Water use within 1 % of BAFU's | 30.94 % | 53.84 % |
+| Water use within 1 % of the published BAFU results | 30.94 % | 53.84 % |
 | Water use within 5 % | 65.45 % | 79.52 % |
 | Water use, median difference | +2.20 % | +0.86 % |
 | Land use within 1 % | 99.09 % | 99.05 % |
 
 Water use comes much closer. Land use moves away for the five datasets: for the two flows
-of rail land, BAFU's results follow the factor without a location.
+of rail land, the BAFU results follow the factor without a location.
 
 ### Which methods take a country's factor
 
 Since 2 December 2026 a flow that names a country takes its country's factor in water use
 only. In every other method it takes the factor without a location. The reason is land use:
-in the measurement above it moves away from BAFU's results for 5 datasets, and the reading
-of the two flows of rail land is to be settled with BAFU first.
+in the measurement above it moves away from the BAFU results for 5 datasets, and the reading
+of the two flows of rail land is to be settled with FOEN first.
 
 sentier-methods also holds factors of single countries in nine other methods: acidification,
 particulate matter, marine and terrestrial eutrophication, freshwater ecotoxicity, human
 toxicity and photochemical ozone formation. By default none of them applies. In the
-measurement above none of the nine had a factor for a flow that BAFU names with a country.
+measurement above none of the nine had a factor for a flow that the BAFU files name with a country.
 
 On the pinned data, 182 flows take their country's factor in water use (4,243 exchanges, 74
 countries); they end on 181 flows of a country. 56 flows name a country that water use has
@@ -542,7 +542,7 @@ statements are kept apart, each taken from where it is made:
 
 | Statement | Taken from | Where it is not stated |
 |---|---|---|
-| Which flow it is | the crosswalk of patch 0010, with the identifier the flow has in Brightway Flows 1.1.0 | the flow stays on BAFU's flow, without a factor |
+| Which flow it is | the crosswalk of patch 0010, with the identifier the flow has in Brightway Flows 1.1.0 | the flow stays on the BAFU flow, without a factor |
 | How an amount converts | the multiplier Brightway Flows 1.1.0 states for the link (192 links; 159 of them Bq to kBq) | two spellings of one unit need none; otherwise the conversion is unknown and the flow is not linked |
 | What the flow costs | the build's own methods (sentier-methods). A flow outside EF 3.1 takes the build's factors of the one flow that Brightway Flows' own implementation of EF 3.1 names as their source, where the two are counted in one unit | the flow has no factor |
 | Which country the flow names | the mapping of sentier-mappings. The links end `Water, CH` and `Water` on one flow and state no country | the flow takes the factor without a location |
@@ -556,12 +556,12 @@ License 1.0, like the crosswalk. The notice that says so is beside it
 the file as `flow-links.csv` with the notice beside it, and the installer copies both into
 `mappings/brightway-flows/` of a files export.
 
-A flow that BAFU keeps in the compartment `economic issues` is an entry of account and no
+A flow that the BAFU files keep in the compartment `economic issues` is an entry of account and no
 exchange with the environment, and is not linked: `Water, embodied in product, CH` and the
 same for ES, KE, MX and PE (13 exchanges). The crosswalk ends them on the water flow, where
 they would take a water use factor. Measured on 20 November 2026 on the twelve datasets that
-these five flows move and that BAFU published a result for: without a factor, all twelve are
-closest to BAFU's published water use (eight within 0.1 %, the largest difference 1.25 %);
+these five flows move and that FOEN published a result for: without a factor, all twelve are
+closest to the published BAFU water use (eight within 0.1 %, the largest difference 1.25 %);
 with the factor without a location the largest difference is 173 %, with the country's own
 factor 5.6 %. The mapping of sentier-mappings does not link them either. The numbers of
 15 November below were measured before this: with it, 2,672 flows and 293,623 exchanges are
@@ -572,13 +572,13 @@ countries, may name a country that nobody states. No country is read from a flow
 the install report names such flows. BAFU:2026 v1 has none once the five above are left
 unlinked.
 
-A flow of EF 3.1 that the pinned flow terms and methods do not hold (38 of BAFU's flows end
+A flow of EF 3.1 that the pinned flow terms and methods do not hold (38 of the BAFU flows end
 on one) gets a node with the name the link gives it. A node of a flow that is reached from
-several of BAFU's flows says where the flow goes as far as those flows agree.
+several of the BAFU flows says where the flow goes as far as those flows agree.
 
 ### What it changes, measured on 15 November 2026
 
-`scripts/compare_flow_linkings.py` builds BAFU's release both ways, on the data the build
+`scripts/compare_flow_linkings.py` builds the BAFU release both ways, on the data the build
 uses (the mapping at `179aab3`), and scores all 11,947 datasets in the 25 categories. The
 record is `community/runs/flow-linking-in-the-build-2026-11-15.json`. A flow "has a factor"
 in a method when the flow it is linked to has one there that is not zero. Both ways give a
@@ -605,7 +605,7 @@ Why the 165 lose a factor:
 
 | Flows | Exchanges | Why |
 |---:|---:|---|
-| 92 | 7,602 | The flow is outside EF 3.1, and Brightway Flows names no flow as the source of factors. BAFU's own land classes are among them. |
+| 92 | 7,602 | The flow is outside EF 3.1, and Brightway Flows names no flow as the source of factors. The BAFU land classes are among them. |
 | 55 | 4,086 | Brightway Flows adopts or restates a factor from another implementation's list. The source it names is a flow of that list, which the build's methods do not hold. |
 | 13 | 1,891 | The link ends on an EF 3.1 flow that has no factor there in the build's methods. |
 | 2 | 111 | Not linked: the conversion is unknown. |
@@ -617,7 +617,7 @@ under "What is missing".
 
 A first run of this measurement, shown on the page for some hours on 15 November, used the
 installer's own pin of the mapping (`5ba4acd`) and gave 166 flows; the entry that differs
-is BAFU's chlorine to air.
+is the BAFU chlorine to air.
 
 ## What is missing
 
@@ -662,13 +662,13 @@ is BAFU's chlorine to air.
    themselves would make the attribution exact.
 6. *(Closed on 15 November 2026.)* The manifest of a files export named the installer's own
    pins even when `--data-root` supplied other data, so the export behind the comparison
-   with BAFU's results misstated the inventory. The installer now records which files it
+   with the BAFU results misstated the inventory. The installer now records which files it
    reads. The manifest names a source's commit only where every file read is a pinned file
    with the pinned SHA-256; for any other source it lists the files read with their SHA-256
    and no commit. For a build that means: flow terms, methods and mapping as pinned, and the
    inventory as the three files the build made.
-7. *(Closed on 15 November 2026.)* 26 datasets of a patched copy were not joined to BAFU's
-   published results, because the comparison did not know `EURwoCH`, the patched copy's
+7. *(Closed on 15 November 2026.)* 26 datasets of a patched copy were not joined to the published
+   BAFU results, because the comparison did not know `EURwoCH`, the patched copy's
    spelling of `Europe without Switzerland`. They are joined now, and the run report counts
    them (`own_location_spellings_joined`).
 8. *(Closed in part on 15 November 2026.)* Only factors without a location were installed.
@@ -678,5 +678,5 @@ is BAFU's chlorine to air.
    place; only EF 3.1 is installed; and uncertainty is carried into the Brightway database
    but not into the files export.
 9. *(Closed.)* The build's workflow has run on GitHub's runners since 13 November 2026, in a
-   fork: fifteen runs on BAFU's full release up to 15 November. In this repository it is not
+   fork: fifteen runs on the full BAFU release up to 15 November. In this repository it is not
    on `main` yet.

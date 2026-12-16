@@ -1,7 +1,7 @@
 # Automation: from a filed issue to a patched copy
 
 This page describes every workflow of the repository, what each may write, and the path of a
-finding from the issue form to BAFU's answer and to a patched copy. It also holds the threat
+finding from the issue form to FOEN's answer and to a patched copy. It also holds the threat
 model of the workflows that read what strangers write, and the checklist for the first run.
 
 **The rule.** No step exists only to keep two copies of a fact in agreement. People do the steps
@@ -15,11 +15,11 @@ when the site is built, or done by a workflow.
 | Accept a second measurement | merge the pull request the intake opened for the comment |
 | Write a community patch | `uv run python scripts/new_patch.py NAME --finding F48`, write the patch, `python3 scripts/patches_snapshot.py`, then a pull request |
 | Authorise a community patch | review the pull request; the patch names the authoriser |
-| Report findings to BAFU | send them; then `python3 scripts/community.py send --batch … F48 F51` |
-| Record BAFU's answer | `python3 scripts/community.py answer F48 --outcome … --summary "…"` |
+| Report findings to FOEN | send them; then `python3 scripts/community.py send --batch … F48 F51` |
+| Record FOEN's answer | `python3 scripts/community.py answer F48 --outcome … --summary "…"` |
 | Tag a patched copy | push a tag `patched-…` on a commit of the default branch (`main`) |
-| Register a new release of BAFU | one entry in `site/config.json`, then `python3 scripts/intake.py form` |
-| Confirm a correction by BAFU | `python3 scripts/community.py fixed F48 --release …` |
+| Register a new BAFU release | one entry in `site/config.json`, then `python3 scripts/intake.py form` |
+| Confirm a correction by FOEN | `python3 scripts/community.py fixed F48 --release …` |
 | Withdraw a finding | `python3 scripts/community.py close F48 --as withdrawn --reason "…"` |
 
 Nobody assigns a number (it is the number of the issue), sets a label, writes a status, copies a
@@ -33,24 +33,24 @@ record changed.
 | 1 | An issue is filed with the finding form. The form sets the labels `bafu-finding` and `needs-triage`. | reporter | the issue |
 | 2 | `intake.yml` reads the form and opens a pull request `intake/F<issue>` that adds one file, `community/findings/<n // 1000>/F<n>.json`. It comments on the issue: "This report is finding F48 … proposed in #…". If the form is incomplete it says what is missing and sets `needs-info`; an edit of the issue runs the intake again. | workflow | a branch, a pull request, one comment |
 | 3 | The checks run on the proposed commit, and their result is reported on it. | workflow | commit statuses |
-| 4 | **A maintainer reads the record and merges it.** Is it a finding? No text pasted from BAFU's reports? Are the dataset numbers right? | **maintainer** | the record on `main` |
+| 4 | **A maintainer reads the record and merges it.** Is it a finding? No text pasted from the reports of the BAFU database? Are the dataset numbers right? | **maintainer** | the record on `main` |
 | 5 | `sync.yml` sees the record: it sets `status: needs a second measurement`, takes `needs-triage` off, and comments once with how to repeat the measurement. `pages.yml` rebuilds the site. | workflow | labels, one comment; the site |
-| 6 | **A second person repeats the measurement** on BAFU's release files and comments, beginning with `/repeated reproduced` or `/repeated not-reproduced`. | **second person** | a comment |
+| 6 | **A second person repeats the measurement** on the BAFU release files and comments, beginning with `/repeated reproduced` or `/repeated not-reproduced`. | **second person** | a comment |
 | 7 | `intake.yml` opens a pull request `repeat/F<n>` that sets `repeated` in the record: who, when, the comment's address, the result. The reporter's own login is refused with a polite comment. | workflow | a branch, a pull request, one comment |
 | 8 | **A maintainer reads the comment and merges.** | **maintainer** | the record |
 | 9 | `sync.yml`: `status: repeated not yet reported`, one comment. | workflow | labels, one comment |
-| 10 | **Someone writes a community patch** if the finding needs one now. The patch names its finding; a second person authorises it in review. `full-release.yml` runs it on BAFU's full release and says what it changes there. The site shows the patch beside the finding. | **author, authoriser** | the patch, its test, and `community/patches.json`, which a script writes from the patches |
-| 11 | **Someone reports the findings to BAFU**, then records it for all of them with one command and one pull request. | **maintainer** | `sent` in each record |
-| 12 | `sync.yml`: `status: reported to BAFU`, one comment. | workflow | labels, one comment |
-| 13 | **Someone records BAFU's answer** in our own words. | **maintainer** | `answer` in the record |
-| 14 | `sync.yml`: `status: answered by BAFU`, one comment that quotes the summary. | workflow | labels, one comment |
-| 15 | **A maintainer pushes a tag** `patched-…`. `release-build.yml` builds the patched copy from BAFU's full release, with its Brightway database, its checks and its exports, and keeps `manifest.json` and the export files the manifest lists under the tag, with BAFU's terms at the top of the tag's notes. A format that is held back is not among them. | **maintainer** | one file under the tag (what GitHub calls a Release) |
-| 16 | BAFU publishes a release. **A maintainer registers it** (section 6). The run on the new release says per patch whether it is still needed. | **maintainer** | one entry in `site/config.json` |
+| 10 | **Someone writes a community patch** if the finding needs one now. The patch names its finding; a second person authorises it in review. `full-release.yml` runs it on the full BAFU release and says what it changes there. The site shows the patch beside the finding. | **author, authoriser** | the patch, its test, and `community/patches.json`, which a script writes from the patches |
+| 11 | **Someone reports the findings to FOEN**, then records it for all of them with one command and one pull request. | **maintainer** | `sent` in each record |
+| 12 | `sync.yml`: `status: reported to FOEN`, one comment. | workflow | labels, one comment |
+| 13 | **Someone records FOEN's answer** in our own words. | **maintainer** | `answer` in the record |
+| 14 | `sync.yml`: `status: answered by FOEN`, one comment that quotes the summary. | workflow | labels, one comment |
+| 15 | **A maintainer pushes a tag** `patched-…`. `release-build.yml` builds the patched copy from the full BAFU release, with its Brightway database, its checks and its exports, and keeps `manifest.json` and the export files the manifest lists under the tag, with the BAFU terms at the top of the tag's notes. A format that is held back is not among them. | **maintainer** | one file under the tag (what GitHub calls a Release) |
+| 16 | FOEN publishes a BAFU release. **A maintainer registers it** (section 6). The run on the new release says per patch whether it is still needed. | **maintainer** | one entry in `site/config.json` |
 | 17 | **A maintainer confirms the correction** with `community.py fixed`. | **maintainer** | `fixed_in` in the record |
 | 18 | `sync.yml`: `status: resolved`, one comment, and the issue is closed. | workflow | labels, one comment, the issue's state |
 
-BAFU decides what it changes. Nothing above promises that it adopts anything: a finding can stay
-"Answered by BAFU" for ever, and a community patch is never a correction by BAFU.
+FOEN decides what it changes. Nothing above promises that it adopts anything: a finding can stay
+"Answered by FOEN" for ever, and a community patch is never a correction by FOEN.
 
 ## 2. The workflows
 
@@ -66,10 +66,10 @@ build and keeps it under a tag.
 | `sync.yml` | push to `main` that changes a record, `site/config.json` or the script; nightly; on request | `contents: read`, `issues: write` | labels, one comment per change of status, the state of finding issues; label definitions |
 | `full-release.yml` | a pull request that touches the patch tool, the build, the exports or a file in `community/layers/`; on request | `contents: read` | the run summaries as an artifact (counts, checksums, dataset numbers) |
 | `release-build.yml` | a push to `main` that touches the same; once a month; on request; a tag `patched-*` | build: `contents: read`. keep (tags only): `contents: write` | the manifest, what the run printed, the audits and the comparisons as an artifact (codes, names, single scores); for a tag, a GitHub Release that holds `manifest.json` |
-| `provider-release.yml` | on request, after a release of BAFU was registered | `contents: write`, `pull-requests: write` | one pull request that sets `fixed_in`. **Specified in section 6, not built** |
+| `provider-release.yml` | on request, after a BAFU release was registered | `contents: write`, `pull-requests: write` | one pull request that sets `fixed_in`. **Specified in section 6, not built** |
 
 The two composite actions hold what both build workflows need: `.github/actions/bafu-release`
-installs the patch tool and makes BAFU's release available to it (the tool's own download folder
+installs the patch tool and makes the BAFU release available to it (the tool's own download folder
 from the Actions cache; the tool checks the SHA-256), and `.github/actions/patch-run` runs the
 patch tool strictly and checks the files it wrote.
 
@@ -87,7 +87,7 @@ lists.
 
 ### checks.yml
 
-Five jobs, none of which writes and none of which needs BAFU's data:
+Five jobs, none of which writes and none of which needs the BAFU data:
 
 - **Records and unit tests**: `community.py check`, the unit tests, the build audit template, the
   tests of the export audit. On Python 3.12, outside the package project.
@@ -196,7 +196,7 @@ the merge that brings this workflow in cannot write to the issues by itself.
 
 | The record says | The issue gets |
 |---|---|
-| a finding with this issue | `bafu-finding` and exactly one of `status: needs a second measurement`, `status: repeated not yet reported`, `status: reported to BAFU`, `status: answered by BAFU`, `status: resolved`, `status: for information`, `status: withdrawn` |
+| a finding with this issue | `bafu-finding` and exactly one of `status: needs a second measurement`, `status: repeated not yet reported`, `status: reported to FOEN`, `status: answered by FOEN`, `status: resolved`, `status: for information`, `status: withdrawn` |
 | … whose status changed | one comment, generated from the record. It carries a hidden marker and is never posted twice |
 | … whose status becomes final (corrected, for information, withdrawn) | closed: "completed" when corrected, "not planned" otherwise |
 | … that a person reopened after it was closed at a final status | left open, and listed "for a person to decide" at every run, without a comment |
@@ -221,7 +221,7 @@ finding. A closed issue whose finding is still on its way is listed "for a perso
 For patches that are proposed. A pull request that touches the patch tool, the build or the
 exports runs two jobs:
 
-- **Patches on BAFU's full release**: the import fixes and every patch, strictly, for the pull
+- **Patches on the full BAFU release**: the import fixes and every patch, strictly, for the pull
   request's revision and for the revision it starts from. The job summary says what the pull
   request changes and what each patch matched now and before. A patch that changed something
   before and changes nothing now fails the job.
@@ -235,8 +235,8 @@ The release, the patched files and the report that quotes the data stay on the r
 
 For patches that are accepted, and for a release. A push to `main` that touches the patch tool or
 the build, a run on request, and a tag `patched-…` on a commit of the default branch (`main`) run one command,
-`python3 scripts/build_release.py release`, on BAFU's full release: a Brightway database of
-BAFU's release and one of the patched copy, their checks and their comparison, the exports of
+`python3 scripts/build_release.py release`, on the full BAFU release: a Brightway database of
+The BAFU release and one of the patched copy, their checks and their comparison, the exports of
 the patched copy with a read-back of each file, every contribution in `community/layers/`
 that names who authorised it built beside the patched copy, and the manifest. [The whole path](release-build.md) describes
 each step and what stops it.
@@ -245,9 +245,9 @@ The command runs inside `scripts/release_build/transcript.py`, which passes ever
 writes the lines, with the time of each, to `transcript.json`. That file is kept beside the
 manifest and beside `run.json`, the run's own account of its steps, also when the run failed,
 and is never edited: a transcript that names who confirmed a
-problem for BAFU is not kept, and the job fails. The site shows it line for line. The build also
+problem for FOEN is not kept, and the job fails. The site shows it line for line. The build also
 runs once a month, so that the record of the last run is never older than the 90 days GitHub
-keeps it, and so that a change at the address of BAFU's release or in a pinned tool is noticed.
+keeps it, and so that a change at the address of the BAFU release or in a pinned tool is noticed.
 
 A build made for a tag is kept by a second job, the only one with a token that can write. The
 build job refuses a tag that is not on the default branch (`main`). The second job receives
@@ -255,10 +255,10 @@ the manifest and the export files. It checks that the manifest is a manifest and
 may be kept, and that the files are exactly those the manifest lists
 (`python3 -I scripts/release_build/release_manifest.py --verify … --release --files …`), and
 keeps the manifest and those files under the tag (as what GitHub calls a Release of the tag),
-with BAFU's terms at the top of its notes. Then it deletes the handed-over copy.
+with the BAFU terms at the top of its notes. Then it deletes the handed-over copy.
 
 Otherwise no inventory leaves the runner: the export files leave it only for a tag. The site
-asks the reader to accept BAFU's terms before it links one. That is a notice, not a gate:
+asks the reader to accept the BAFU terms before it links one. That is a notice, not a gate:
 under the tag on GitHub each file downloads without a question, which is why the notes of the
 tag begin with the terms.
 
@@ -270,7 +270,7 @@ the fields the build adds.
 | Field | Content |
 |---|---|
 | `tag`, `built` | the tag; when the patch run finished |
-| `provider_release` | BAFU's release: its address, the SHA-256 of the archive, the fingerprint of the files read, the number of files, datasets and exchanges, and its id in `site/config.json`, which names the archive's SHA-256 |
+| `provider_release` | The BAFU release: its address, the SHA-256 of the archive, the fingerprint of the files read, the number of files, datasets and exchanges, and its id in `site/config.json`, which names the archive's SHA-256 |
 | `tool` | `bafu-community-fixes`, its version, the commit it was run at |
 | `options` | schema check, extensions, patches selected or skipped |
 | `import_fixes` | per import fix: id, description, result, datasets and values changed |
@@ -281,7 +281,7 @@ the fields the build adds.
 
 It holds no inventory: no table of amounts, no exchange list, no text of a dataset. It names the
 author and the authoriser of each patch, and of a contribution's file in `community/layers/`, and
-nobody else; who reported a finding and who answered for BAFU are left out.
+nobody else; who reported a finding and who answered for FOEN are left out.
 
 A run is not kept under a tag, and `--verify --release` says why, when: the patch run did not complete;
 the files that were read are not a release the tool knows; a step failed; the written files are
@@ -312,8 +312,8 @@ longer than the threshold of their status in its report. Thresholds are days per
 
 in `site/config.json`; without the key these numbers apply. There are no reminder comments.
 
-One list matters more than the others: a finding BAFU confirmed, no correction recorded, and a
-release of BAFU registered after the answer. `community.check_in_release(record, config)` names
+One list matters more than the others: a finding FOEN confirmed, no correction recorded, and a
+BAFU release registered after the answer. `community.check_in_release(record, config)` names
 those releases. It needs the date of a release in `site/config.json` (`"date": "2027-06-30"` in
 the release's entry); a release without a date is never listed.
 
@@ -387,7 +387,7 @@ It is not built, because three pieces are missing in the patch tool:
    archive checksum, fingerprint) that the tool and the site share, and
    `bafu-fixes run --release <id>`.
 2. **A patch that knows where it applies.** A patch names no release. On a release that carries
-   BAFU's correction, a patch with a guard stops the whole run with an error ("expected 126.22,
+   FOEN's correction, a patch with a guard stops the whole run with an error ("expected 126.22,
    found …") and a patch without one passes silently. Needed: `releases=(…)` on a patch, a run
    that skips a patch on a release it does not name, and a guard that reports "corrected value
    found" as a result instead of stopping. The manifest already has the word for it: `not needed`.
@@ -403,7 +403,7 @@ other reported findings again, and records each correction with `community.py fi
 Checked on a developer machine: `actionlint` 1.7.12 with `shellcheck` 0.11.0 on every workflow
 and on the scripts of the composite actions; every `run:` step executed as written, against saved
 event files and a stand-in for the GitHub API and for `gh`; the unit tests; the build on
-BAFU's full release. Not checked, because it needs GitHub:
+the full BAFU release. Not checked, because it needs GitHub:
 
 1. That a pull request opened with the workflow's token starts no workflow (the reason for the
    second and third job of `intake.yml`), and that the commit statuses those jobs set are shown
@@ -421,7 +421,7 @@ BAFU's full release. Not checked, because it needs GitHub:
 7. The repository settings below.
 8. `gh release list`, `gh release download` and `gh release create` with the workflow's token.
 9. A composite action that contains `actions/cache`, the save and the restore of the cache that
-   holds BAFU's release, the path filters, and an artifact passed from the build job to the
+   holds the BAFU release, the path filters, and an artifact passed from the build job to the
    publish job.
 10. The run on Linux: the fingerprints of the files (built from sorted names and bytes), and the
     time and memory of the build on a runner. On a developer's machine the largest step

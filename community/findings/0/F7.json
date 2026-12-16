@@ -27,7 +27,7 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/7"
   ],
   "next": {
-    "action": "Recompute the 33 ecotoxicity rows from an independent score run before sending to BAFU.",
+    "action": "Recompute the 33 ecotoxicity rows from an independent score run before sending to FOEN.",
     "role": "reviewer"
   },
   "retained": [],

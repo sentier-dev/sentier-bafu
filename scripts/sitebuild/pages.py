@@ -75,7 +75,7 @@ def changes_page(site):
     )
     return shell.generated_page(
         site, "What changed", body, "changes.html", current="findings.html",
-        description=f"Every dated step recorded for a finding on {site.provider}'s inventory data, the newest first.",
+        description=f"Every dated step recorded for a finding on the {site.dataset} inventory data, the newest first.",
     )
 
 

@@ -46,6 +46,12 @@ def shell(site, title, body, current, up="", page=None, description=None, head="
     built = f"Built on {day(site.built, long=True)}" + (f" from revision {esc(site.revision)}" if site.revision else "")
     built += "; comment counts as read from GitHub at that time." if site.issues_source else "."
     p = esc(site.provider)
+    # Who publishes the data, and what this site is to them: the office's own position where it
+    # has given one (site/config.json, "position"), else that the site is not theirs.
+    office = site.provider_full[:1].upper() + site.provider_full[1:]
+    owner = (f"{esc(office)} publishes the {esc(site.dataset)} inventory database under its own Terms of Use. "
+             + (esc(site.position_short or site.position) if site.position
+                else f"This site is not run by {p}, and nothing on it implies {p}'s endorsement."))
     canonical = f'<link rel="canonical" href="{esc(c["site_url"] + page)}"><meta property="og:url" content="{esc(c["site_url"] + page)}">' if page else ""
     # A site with an index colour of its own says so on every page: the stylesheet is the same
     # file on every dataset site, and this one rule sets its tokens.
@@ -58,7 +64,7 @@ def shell(site, title, body, current, up="", page=None, description=None, head="
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><div class="wrap masthead-in"><a class="logo" href="https://www.d-d-s.ch/"><img src="{up}assets/dds-logo.svg" alt="Départ de Sentier" width="120" height="56"></a><a class="site-name" href="{up}index.html"><strong>{esc(site.dataset)}</strong><span>Community workspace</span></a><nav class="nav" aria-label="Main navigation">{nav}</nav>{ext(site.repo, "GitHub", "repo ext")}</div></header>
 {notice}<main id="main">{body}</main>
-<footer class="footer"><div class="wrap footer-in"><div class="footer-top"><div class="footer-brand"><strong>{esc(site.dataset)} community workspace</strong><span>A Sentier project by <a href="https://www.d-d-s.ch/projects.html">Départ de Sentier</a></span></div>{SOCIAL}</div><nav class="footer-links" aria-label="Footer">{footer}</nav><div class="footer-fine"><p>This site is not run by {p}, and nothing on it implies {p}'s endorsement. {p} publishes the {esc(site.dataset)} inventory database under its own Terms of Use.</p><p>Départ de Sentier, Dorfsteig 8, 5223 Riniken AG, Switzerland <span class="sep">·</span> <a href="https://www.zefix.ch/en/search/entity/list/firm/1550430">UID CHE-329.638.515</a> <span class="sep">·</span> <a href="https://github.com/Depart-de-Sentier/dds-logo">Logo</a> by Sylvain Prevost</p><p>{built}</p></div></div></footer>
+<footer class="footer"><div class="wrap footer-in"><div class="footer-top"><div class="footer-brand"><strong>{esc(site.dataset)} community workspace</strong><span>A Sentier project by <a href="https://www.d-d-s.ch/projects.html">Départ de Sentier</a></span></div>{SOCIAL}</div><nav class="footer-links" aria-label="Footer">{footer}</nav><div class="footer-fine"><p>{owner}</p><p>Départ de Sentier, Dorfsteig 8, 5223 Riniken AG, Switzerland <span class="sep">·</span> <a href="https://www.zefix.ch/en/search/entity/list/firm/1550430">UID CHE-329.638.515</a> <span class="sep">·</span> <a href="https://github.com/Depart-de-Sentier/dds-logo">Logo</a> by Sylvain Prevost</p><p>{built}</p></div></div></footer>
 {NAV_SCRIPT}
 </body></html>
 '''

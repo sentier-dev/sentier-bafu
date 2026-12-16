@@ -42,7 +42,7 @@
     "https://github.com/sentier-dev/sentier-bafu/issues/8"
   ],
   "next": {
-    "action": "Send to BAFU with the next batch: state the location ENTSO-E explicitly, or document the convention.",
+    "action": "Send to FOEN with the next batch: state the location ENTSO-E explicitly, or document the convention.",
     "role": "maintainer"
   },
   "retained": [

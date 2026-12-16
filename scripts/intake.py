@@ -42,6 +42,8 @@ ROOT = community.ROOT
 # What this repository calls its form and its label, and whose data it is about: site/config.json.
 NAMES = community.load_config()
 PROVIDER = NAMES["provider"]
+# The form names the database, whose releases are what a finding is observed in.
+DATASET = NAMES["dataset"]
 FORM_FILE = f".github/ISSUE_TEMPLATE/{NAMES['finding_form']}"
 FINDING_LABEL = NAMES["finding_label"]
 NEEDS_INFO = "needs-info"
@@ -50,7 +52,7 @@ TITLE_PREFIX = re.compile(r"\A\s*\[finding\]\s*", re.I)
 # The form: (field id, the heading GitHub writes for it, required).
 FORM = (
     ("kind", "What kind of finding is it?", True),
-    ("releases", f"{PROVIDER} release it was observed in", True),
+    ("releases", f"{DATASET} release it was observed in", True),
     ("datasets", "Datasets, one per line", False),
     ("scope", "What else it concerns", False),
     ("observation", "What the data says", True),
@@ -60,7 +62,7 @@ FORM = (
 )
 # The form as it was until November 2026. Issues filed with it stay readable.
 EARLIER_FORM = (
-    ("dataset", f"{PROVIDER} activity code(s), name, geography, unit", True),
+    ("dataset", f"{DATASET} activity code(s), name, geography, unit", True),
     ("release", "Release observed in", True),
     ("where", "Where you looked", True),
     ("measured", "What you measured, and how", True),
@@ -290,7 +292,7 @@ def record_from_issue(issue, config, known=None):
         problems.append("The title is empty. Say in one line what was observed.")
     problems += text_problems("The title", title, LIMITS["title"], one_line=True)
 
-    provider = config["provider"]
+    provider, dataset = config["provider"], config["dataset"]
     if version == 2:
         kind = fields["kind"].split(":", 1)[0].strip().lower()
         if fields["kind"] and kind not in community.KINDS:
@@ -366,7 +368,7 @@ def record_from_issue(issue, config, known=None):
         "related": [],
         "threads": [],
         "next": {
-            "action": f"A second person repeats the measurement on {provider}'s release files. "
+            "action": f"A second person repeats the measurement on the {dataset} release files. "
                       f"Then the finding is reported to {provider}.",
             "role": "reviewer",
         },
@@ -516,10 +518,10 @@ REPLIES = {
         "What happens next:\n\n"
         "1. Once the record is merged, the finding is listed on the [site]({site}) with the status "
         "\"{filed}\".\n"
-        "2. A second person repeats the measurement on {provider}'s release files and comments here, "
+        "2. A second person repeats the measurement on the {dataset} release files and comments here, "
         "beginning with the line `/repeated reproduced` or `/repeated not-reproduced`.\n"
-        "3. Findings are reported to {provider} together. {provider} decides what it changes; its "
-        "answer is recorded here.\n\n"
+        "3. Findings are reported to {provider} together. {provider} decides what it changes; if it "
+        "answers, its answer is recorded here.\n\n"
         "If you edit the issue before the record is merged, the proposed record follows."
     ),
     "reproposed": "The record of **{finding}** is proposed from this issue again in {pull}.",
@@ -533,8 +535,8 @@ PULL_BODY = {
         "Proposes the record of finding {finding} from the form of #{issue}. Written by the intake "
         "workflow; nobody has reviewed it yet.\n\n"
         "Before merging, a maintainer checks:\n\n"
-        "- Is it a finding: a measured observation about {provider}'s data?\n"
-        "- Names, numbers and single values only. No text pasted from {provider}'s reports.\n"
+        "- Is it a finding: a measured observation about the {dataset} data?\n"
+        "- Names, numbers and single values only. No text pasted from the reports of the {dataset} database.\n"
         "- Are the dataset numbers, names and locations right, and does the kind fit?\n\n"
         "{notes}"
         "This pull request adds one file. After the merge the finding is listed with the status "
@@ -551,7 +553,7 @@ PULL_BODY = {
         "Records a second measurement of finding {finding}: {result}, as said in "
         "[this comment]({url}) on #{issue}.\n\n"
         "Before merging, a maintainer reads the comment:\n\n"
-        "- Does it say what was measured, on {provider}'s release files, and what came out?\n"
+        "- Does it say what was measured, on the {dataset} release files, and what came out?\n"
         "- Is it by a second person, not by the reporter under another name?\n\n"
         "This pull request changes one file. After the merge the status of the finding follows "
         "from the record, and so do the labels of #{issue}."
@@ -614,6 +616,7 @@ def plan(event_name, event, root=ROOT):
         form=FORM_URL.format(repository=repository),
         site=config["site_url"],
         provider=provider,
+        dataset=config["dataset"],
         filed=community.status_label("filed", provider),
         first=config["older_numbering_until"] + 1,
         base=base,
