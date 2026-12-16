@@ -28,4 +28,6 @@ hold copies. So a change here reaches every Sentier site.
   is deliberate: the index colour, the three status signals, the one-row masthead with the
   logo at 120 px, the run stage and the footer. The reasons are in `site/README.md`, under
   "Why the frame is as it is". Section 10 of the DdS design system lists it (proposed in
-  Depart-de-Sentier/dds-design#1).
+  Depart-de-Sentier/dds-design#1). Every site is light only: no dark page.
+- `scripts/check_frame.py _site` checks the frame on the built site and runs in CI. If it
+  fails, the frame was lost: put it back. Never loosen the check to make a change pass.

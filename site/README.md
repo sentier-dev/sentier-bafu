@@ -80,7 +80,8 @@ The shared files, which a sibling copies as they are:
 
 | Set | What it is | Who takes it |
 |---|---|---|
-| `site` | Everything above: the records and their checks, the intake, the build, the stylesheet, the walk through a run, the page of a comparison. | A repository whose site is this one, with its own configuration and pages. |
+| `site` | Everything above: the records and their checks, the intake, the build, the frame, the walk through a run, the page of a comparison. | A repository whose site is this one, with its own configuration and pages. |
+| `frame` | The frame alone: `site/style.css`, the index colour worked out and checked (`scripts/sitebuild/theme.py`), the logo, the font, the favicon, and `scripts/check_frame.py`. | A Sentier site with a page builder of its own. Its own rules go in a style sheet of their own, loaded after `style.css`, and never set a rule for the frame. |
 | `before-after` | The comparison of two sets of results alone: the format and the counting, the six classes of a value against what was claimed, the page without a frame, its script and styles, `docs/before-after.md`. | A repository whose site has a frame of its own. |
 | `review` | The review of a change: the index of builds, causes and compared pairs, its page and its script. It brings `before-after` with it. | A repository that builds more than two states and shows one cause at a time. |
 | `run` | The formats of what a run keeps of itself (`scripts/runrecord`), without a page. | A repository that only writes such files. |
@@ -160,6 +161,10 @@ The hue of the colour may not lie between 345 and 60 degrees, where amber and re
 
 **The run's lines stand apart.** The replay is a dark stage in the site's dark colour, and the terminal inside it is darker still (`--stage-well`), so that the lines the run printed read as the run's own. The greys of the stage lean to its colour.
 
+**Light only.** No Sentier site follows a dark setting of the reader's system (`color-scheme: light`, and a `<meta name="color-scheme" content="light">` on every page). The frame, the signals and the index colours are checked against one ground, the beige of the design system, and a dark page would need all of them worked out and checked a second time on every site. Decided on 16 December 2026.
+
+**Checked, not only written down.** `scripts/check_frame.py` reads a built site, the pages and style sheets a reader receives, and fails when the frame is gone: the band, the masthead in one row from 68rem up, the logo at 120 px, a green "good", the terminal darker than the stage, the page light only, the index colour on every page, and no rule for the frame in any style sheet but the shared one. It runs in the checks of every Sentier site and names this section when it fails. `community/tests/test_check_frame.py` plants each of these breaks and expects the check to fail on it.
+
 ## Prose pages
 
 A prose page is a Markdown file named under `documents` in `site/config.json`:
@@ -229,7 +234,7 @@ To say it outright, start the state with `ok:`, `part:` or `todo:`; the prefix i
 
 ## Words
 
-The public word for where a finding stands is **status**, and the site shows it in words. The keys below stay inside the code, the JSON, `data-stage` attributes and the anchors `#stage-<key>`. Texts carry a `{provider}` placeholder for the office and a `{dataset}` placeholder for the database; the names come from `provider` and `dataset` in `site/config.json`.
+The public word for where a finding stands is **status**, and the site shows it in words. The keys below stay inside the code, the JSON, `data-status` attributes and the anchors `#stage-<key>`. Texts carry a `{provider}` placeholder for the office and a `{dataset}` placeholder for the database; the names come from `provider` and `dataset` in `site/config.json`.
 
 | Key | Status shown | Reached when the record has |
 |---|---|---|
