@@ -389,6 +389,10 @@ class IndexColour(unittest.TestCase):
                 # the greys of the dark surface carry text: each reads on what it stands on
                 self.assertGreaterEqual(theme.contrast(made["stage-soft"], made["index-dark"]), 7)
                 self.assertGreaterEqual(theme.contrast(made["stage-quiet"], made["index-dark"]), 4.5)
+                # the time on a tab under the pointer, and the number of a done step
+                tab = theme.mix(theme.WHITE, made["index-dark"], theme.TAB)
+                self.assertGreaterEqual(theme.contrast(made["stage-tab"], tab), 4.5)
+                self.assertGreaterEqual(theme.contrast(made["stage-well"], made["index-soft"]), 4.5)
                 self.assertGreaterEqual(theme.contrast(made["stage-dim"], made["stage-well"]), 4.5)
                 self.assertEqual(theme.read({"index": {"color": colour}}), made)
                 self.assertRegex(theme.rule(made), r"^:root\{--index:#[0-9a-f]{6};.*\}$")
@@ -400,6 +404,8 @@ class IndexColour(unittest.TestCase):
             ({"color": "#3e5c76", "dark": "#3e5c76"}, "the text of the dark surface"),
             ({"color": "#3e5c76", "tint": "#2f465a"}, "dark text on the tint"),
             ({"color": "#3e5c76", "soft": "#33495c"}, "a mark on the dark surface"),
+            # reads as a mark on the dark surface (3.04 to 1), not as the number on it (4.49)
+            ({"color": "#3e5c76", "soft": "#7e92a3"}, "the number of a done step"),
             ({"color": "#f4f4f4"}, "white text on a button"),
             ("#3e5c7", '"#rrggbb"'),
             ({"dark": "#000000"}, '"index" is a colour, or'),
