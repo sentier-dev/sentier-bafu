@@ -1197,5 +1197,15 @@ class BuildRefusalTests(unittest.TestCase):
         self.assertEqual(next(row for row in index["rows"] if row[0] == 2)[1], odd)
 
 
+class RunInFullTest(unittest.TestCase):
+    def test_the_fade_in_of_a_page_does_not_stay_on_main(self):
+        """An animation with a transform that stays on main keeps a fixed element inside main, and
+        a run shown in full no longer fills the window."""
+        css = (ROOT / "site/style.css").read_text(encoding="utf-8")
+        on_main = re.findall(r"^main \{[^}]*animation: ([^;}]+)", css, re.M)
+        self.assertEqual(len(on_main), 1)
+        self.assertNotRegex(on_main[0], r"\b(both|forwards)\b")
+
+
 if __name__ == "__main__":
     unittest.main()
