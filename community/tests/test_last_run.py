@@ -543,6 +543,20 @@ class PageTests(unittest.TestCase):
         self.assertNotIn("No.", text)
         self.assertNotIn("It did not work", text)
 
+    def test_completed_local_stages_show_the_unmet_requirement_in_the_heading(self):
+        record = a_record()
+        record.update(run=None, local={"started": "2026-11-18T12:00:00Z", "seconds": 12})
+        record["summary"].update(status="failed", blocking=["reference target of 99%"])
+        markup, _, text = shown(record)
+        heading = markup.split('<div class="run-top">', 1)[1].split('<p class="run-when">', 1)[0]
+        self.assertIn("All stages completed", heading)
+        self.assertIn("Reference target of 99%", heading)
+        self.assertNotIn("It did not work", text)
+        self.assertNotIn("It worked", text)
+
+        record["summary"]["steps"][-1].update(status="failed", reason="write failed")
+        self.assertIn("It did not work", shown(record)[2])
+
     def test_a_run_without_a_tag_ends_with_its_own_last_step(self):
         """A reader took a seventh step, "not a release" and then "not asked for", for something
         that failed or was left undone. A run that was not made for a tag has the steps the run
@@ -574,6 +588,14 @@ class PageTests(unittest.TestCase):
         words = json.loads((ROOT / "site/run-steps.json").read_text())["steps"]
         self.assertEqual(sorted(set(own) - set(words)), [], "every step of the run has its words")
         self.assertNotIn("tagged", words, "no words for a step that is none")
+
+    def test_the_overall_run_can_fail_after_every_step_completed(self):
+        record = a_record()
+        record["summary"].update(status="failed", blocking=["Acceptance threshold exceeded."])
+        _, _, text = shown(record)
+        self.assertIn("All 6 stages completed. The run recorded an unmet requirement.", text)
+        self.assertIn("Acceptance threshold exceeded.", text)
+        self.assertNotIn("Failed: none", text)
 
     def test_a_run_that_failed_is_shown_as_failed_with_the_step_and_the_reason(self):
         record = a_record(a_manifest(failed="patched build"), conclusion="failure", failed_step="Run the whole path")
@@ -739,6 +761,23 @@ class PageTests(unittest.TestCase):
         unknown = a_record(releases=releases)
         self.assertIsNone(unknown["releases"][0]["assets"][1]["sha256"])
         self.assertEqual(lastrun.offered(unknown), {})
+
+    def test_verified_text_only_follows_the_complete_reviewed_set_of_downloads(self):
+        expected = {f["name"]: f["sha256"] for f in a_record()["summary"]["files"]}
+        releases, _ = self.kept(a_record(), *expected)
+        record = a_record(releases=releases)
+        record["summary"]["tag"] = "patched-2026-v1.1"
+        site = a_site(record)
+        review = {"tag": record["summary"]["tag"], "files": expected, "summary": "Verified formats."}
+        site.config = {"verified_build": review}
+        self.assertIn(review["summary"], lastrun.verified_summary(site))
+        site.last_run = record | {"summary": record["summary"] | {"tag": "another-tag"}}
+        self.assertEqual(lastrun.verified_summary(site), "")
+        site.last_run = record
+        record["releases"][0]["assets"][1]["sha256"] = "f" * 64
+        self.assertEqual(lastrun.verified_summary(site), "")
+        review["files"] = {n: h for n, h in expected.items() if n in lastrun.offered(record)}
+        self.assertEqual(lastrun.verified_summary(site), "")
 
     def test_the_files_table_fits_the_text_and_a_tag_does_not_list_its_files_twice(self):
         record = a_record()
@@ -1311,7 +1350,7 @@ class SiteTests(unittest.TestCase):
             self.assertLess(source.index('data-run'), columns)
             self.assertLess(columns, source.index('aria-label="On this page"'))
             listed = __import__("re").findall(r'<li><a href="#([a-z0-9-]+)">', source.split('class="toc-list"')[1].split("</ul>")[0])
-            self.assertEqual(listed[0], "builds-and-tags")
+            self.assertEqual(listed[:2], ["inventory-checks", "builds-and-tags"])
             self.assertEqual(listed[-1], "the-bafu-release")
             self.assertNotIn("the-last-run", listed)
             self.assertEqual(source.count("<h1"), 1)
@@ -1319,7 +1358,8 @@ class SiteTests(unittest.TestCase):
             old = (out / "patched-release.html").read_text()
             self.assertIn('http-equiv="refresh"', old)
             self.assertIn("patch-and-build.html", old)
-            self.assertIn('aria-current="page">Patch and build</a>', source)
+            self.assertIn('<a href="patch-and-build.html" aria-current="page">Build</a>', source)
+            self.assertIn('<a href="patch-and-build.html" aria-current="page">Overview</a>', source)
             self.assertIn("<title>Patch and build ·", source)
             self.assertIn('data-show-after="build-files"', source.split('aria-label="On this page"')[1])
             # the steps are told from the end, and each keeps its own number
@@ -1388,6 +1428,106 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn("data-show-after", text)
             self.assertIn("The tagged builds were not read from GitHub for this copy of the site.", text)
             self.assertEqual(json.loads((out / "api/v1/last-run.json").read_text())["state"], "not read")
+
+
+class NamedRunTests(unittest.TestCase):
+    """A page that names a run of the workflow, <!-- generated: last-run NAME -->, shows that
+    run: one release of several, say, each keeping its files in an artifact of its own. It is
+    read from its own artifact and shown with ids and a file of its own; the last run stays on
+    its page as it was."""
+
+    def test_a_run_a_page_names_is_read_from_an_artifact_of_its_own(self):
+        self.assertEqual(last_run.of(OTHER_RUN, "4.0"), OTHER_RUN | {"artifact": "link-results-4.0"})
+        for wrong in ("", "../x", "4.0/x", "a b", "<b>", None, "x" * 41):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                last_run.of(OTHER_RUN, wrong)
+        answers = GitHubAnswers([a_run(3)], artifacts=[
+            {"id": 6, "name": "link-results", "expired": False, "size_in_bytes": 400},
+            {"id": 7, "name": "link-results-4.0", "expired": False, "size_in_bytes": 400},
+        ])
+        account = another_account(contents=["The export of 4.0 as shipped."])
+        archive = an_archive(**{"run.json": account, "transcript.json": a_transcript(OTHER_LINES, exit_code=0)})
+        record = last_run.fetch(REPOSITORY, last_run.of(OTHER_RUN, "4.0"), "a-token", transport=answers, fetch=lambda url: archive)
+        self.assertEqual(last_run.shape_errors(record), [])
+        self.assertEqual(record["summary"], account)
+        asked = [url for _, url, _ in answers.requests]
+        self.assertTrue(any(url.endswith("/actions/artifacts/7/zip") for url in asked))
+        self.assertFalse(any(url.endswith("/actions/artifacts/6/zip") for url in asked), "the files of the other run are not read")
+        # the command reads it with --of, and refuses a name that is no artifact's
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "config.json").write_text(json.dumps({"run": OTHER_RUN}))
+            (tmp / "run.json").write_text(json.dumps(account))
+            (tmp / "transcript.json").write_text(json.dumps(a_transcript(OTHER_LINES, exit_code=0)))
+            common = ["--local", "--config", str(tmp / "config.json"), "--summary", str(tmp / "run.json"),
+                      "--transcript", str(tmp / "transcript.json"), "--out", str(tmp / "record.json")]
+            with contextlib_silence():
+                self.assertEqual(last_run.main([*common, "--of", "4.0"]), 0)
+                self.assertEqual(last_run.main([*common, "--of", "../4.0"]), 1)
+
+    @unittest.skipIf(build_site is None, "the site build needs the markdown package")
+    def test_each_page_shows_its_own_run_and_the_site_holds_each_record(self):
+        main_record = a_record()
+        named_record = last_run.local(another_account(), a_transcript(OTHER_LINES, exit_code=0), run=OTHER_RUN, commit="1e67bf0")
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            root = frozen.copy_repository(tmp / "repo")
+            config = json.loads((root / "site/config.json").read_text())
+            config["documents"].append({"title": "Release 4.0", "source": "site/release-4.0.md", "page": "release-4.0.html",
+                                        "description": "The run of release 4.0."})
+            (root / "site/config.json").write_text(json.dumps(config, indent=2) + "\n")
+            (root / "site/release-4.0.md").write_text("# Release 4.0\n\n## Its run\n\n<!-- generated: last-run 4.0 -->\n\nSome text.\n")
+            snapshots = {"main": tmp / "main.json", "4.0": tmp / "named.json"}
+            snapshots["main"].write_text(json.dumps(main_record))
+            snapshots["4.0"].write_text(json.dumps(named_record))
+            out = tmp / "site"
+            with contextlib_silence():
+                build_site.build(out, offline=True, root=root, last_run_snapshot=snapshots["main"],
+                                 named_run_snapshots={"4.0": snapshots["4.0"]})
+                self.assertEqual(__import__("check_site").check(out), 0)
+            named, walk = (out / "release-4.0.html").read_text(), (out / "patch-and-build.html").read_text()
+            # the page that names the run shows it, every line of it, with ids of its own
+            page = Lines()
+            page.feed(named)
+            self.assertEqual([line.rstrip("\n") for line in page.lines], [text for _, text in OTHER_LINES])
+            self.assertIn('data-run="run-4-0-"', named)
+            self.assertIn('id="run-4-0-run-step-1"', named)
+            self.assertIn('id="run-4-0-the-last-run"', named)
+            self.assertNotIn('id="run-step-1"', named)
+            self.assertIn('href="api/v1/last-run-4.0.json"', named)
+            self.assertNotIn('href="api/v1/last-run.json"', named)
+            self.assertEqual(named.count("assets/replay.js"), 1)
+            self.assertIn("Not a run on GitHub.", " ".join(page.text.split()))
+            # the walk through the last run is the last run's, as it was
+            walked = Lines()
+            walked.feed(walk)
+            self.assertEqual([line.rstrip("\n") for line in walked.lines], [text for _, text in LINES])
+            self.assertIn('data-run=""', walk)
+            self.assertNotIn("run-4-0-", walk)
+            # each record is a file of the site of its own
+            self.assertEqual(json.loads((out / "api/v1/last-run-4.0.json").read_text()), named_record)
+            self.assertEqual(json.loads((out / "api/v1/last-run.json").read_text())["transcript"]["lines"], LINES)
+            # built without the record and without GitHub, the page says the run is not shown
+            with contextlib_silence():
+                build_site.build(tmp / "offline", offline=True, root=root, last_run_snapshot=snapshots["main"])
+            text = (tmp / "offline/release-4.0.html").read_text()
+            self.assertIn(lastrun.NOT_SHOWN["not read"], html.unescape(text))
+            self.assertIn('id="run-4-0-the-last-run"', text)
+            self.assertNotIn("replay.js", text)
+            self.assertEqual(json.loads((tmp / "offline/api/v1/last-run-4.0.json").read_text())["state"], "not read")
+            # a record for a run that no page names is a mistake, not something to leave out quietly
+            with self.assertRaises(ValueError), contextlib_silence():
+                build_site.build(tmp / "wrong", offline=True, root=root, named_run_snapshots={"3.9": snapshots["4.0"]})
+
+    @unittest.skipIf(build_site is None, "the site build needs the markdown package")
+    def test_a_site_whose_pages_name_no_run_writes_no_record_of_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with contextlib_silence():
+                build_site.build(Path(tmp) / "site", offline=True, root=DATA)
+            self.assertEqual(sorted(p.name for p in (Path(tmp) / "site/api/v1").glob("last-run*.json")), ["last-run.json"])
+        # a comment of a page that only looks like a block with a word is left as it is
+        self.assertIsNone(build_site.NAMED_RUN.search("<!-- source comparison -->"))
+        self.assertEqual(build_site.MARKER.sub("x", "<!-- end source comparison -->"), "<!-- end source comparison -->")
 
 
 if __name__ == "__main__":

@@ -20,6 +20,11 @@ terms (site/config.json "download"), every such link asks first: it leads to the
 the script (assets/download.js) shows them in a dialog and hands out the file only when the
 reader accepts. Nothing about the click is recorded.
 
+A page can also show a run of the same workflow that it names, <!-- generated: last-run NAME
+-->: one release of several, say, each run keeping its files in an artifact of its own. Such a
+run is shown as the last run is, with ids of its own (`named_ids`), and its record is a file of
+its own (`record_file`).
+
 Nothing here knows a dataset or a tool: a step is what the run names, with the words the
 site's own file has for it. The page adds no step of its own. A step the run says it could not run
 in this place ("not run here") is drawn as open, with the run's reason, and is no failure. A run that did not happen
@@ -27,6 +32,7 @@ on GitHub is shown marked as such.
 """
 
 import datetime
+import hashlib
 import json
 import re
 
@@ -51,7 +57,8 @@ KEPT = {
     "needs a token": "The record the run kept was not read: this copy of the site was built without access to it.",
     "unreadable": "The record the run kept could not be read.",
 }
-VERDICT = {"yes": "It worked", "no": "It did not work", "unknown": "No record of its own"}
+VERDICT = {"yes": "It worked", "no": "It did not work", "blocked": "All stages completed",
+           "unknown": "No record of its own"}
 STOPPED = ("failure", "cancelled", "timed_out", "startup_failure")
 SHOWN_STEPS = ("Set up job", "Complete job")  # GitHub's own two; the rest are the workflow's
 # A run that was made for a tag is kept under that tag. Every sentence about that stands here,
@@ -76,6 +83,18 @@ FINDING = re.compile(r"\b[A-Z]{1,4}[0-9]{1,6}\b")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 TAG_IDS = "tag-"                               # what the ids of the second run on a page begin with
 MARKER = re.compile(r"\[(.+?)\] ")
+RECORD_FILE = "api/v1/last-run.json"
+
+
+def named_ids(name):
+    """What the ids of a run a page names begin with: "run-4-0-" for the run named 4.0."""
+    return "run-" + re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-") + "-"
+
+
+def record_file(name=None):
+    """The file of the site that holds the record of the last run, or of the run named `name`."""
+    return RECORD_FILE if name is None else RECORD_FILE.removesuffix(".json") + f"-{name}.json"
+
 
 
 def moment(iso):
@@ -277,7 +296,7 @@ def run_line(site, record):
 
 
 def worked(record):
-    """(yes | no | unknown, the sentence). On GitHub a run worked when the run says so and
+    """(yes | no | blocked | unknown, the sentence). On GitHub a run worked when the run says so and
     GitHub says so. A step that can't run in this place is no failure."""
     run, account = record.get("run"), record.get("summary")
     if run is None:
@@ -313,6 +332,11 @@ def worked(record):
     if account["status"] == "completed":
         return "no", (f"<strong>No.</strong> The {plural(len(done), 'step')} of the run completed, "
                       f"but GitHub records that the run {ended}{at}.")
+    if steps and len(done) == len(steps):
+        if account.get("blocking") and conclusion == "success":
+            return "blocked", f"All {plural(len(done), 'stage')} completed. The run recorded an unmet requirement."
+        reason = " See what blocked the build below." if account.get("blocking") else ""
+        return "no", f"<strong>No.</strong> All {plural(len(done), 'step')} completed. The overall run failed.{reason}"
     failed = [s for s in wrong if s["status"] == "failed"]
     names = ", ".join(f"<strong>{esc(s['name'])}</strong>" for s in failed) or "none"
     return "no", (f"<strong>No.</strong> {len(done)} of {len(steps)} steps completed. "
@@ -424,14 +448,16 @@ def compared_link(site, record, up, ids):
     comparison, and the step it belongs to (None where the run names none of its steps)."""
     pages = getattr(site, "compared", {}).get(ids) or {}
     data, page = record.get("before_after"), pages.get("compared")
+    if data is None and (destination := page or pages.get("review")):
+        return None, f'<p class="run-compared"><a class="button" href="{up}{esc(destination)}">Compare results</a></p>'
     if data is None or page is None:
         return None, ""
     moved, one, many = data["items"]["moved"], data["items"]["one"], data["items"]["many"]
     said = f"{plural(moved, one, many)} moved" if moved else f"no {one} moved"
     # where the run compared several pairs of builds, the review of them stands beside it
-    review = (
-        f'<a class="button" href="{up}{esc(pages["review"])}">One cause at a time</a>' if pages.get("review") else ""
-    )
+    review = ""
+    if pages.get("review") and not pages["review"].startswith(page + "#"):
+        review = f'<a class="button" href="{up}{esc(pages["review"])}">One cause at a time</a>'
     link = (
         f'<p class="run-compared"><a class="button" href="{up}{esc(page)}">What changed, {esc(one)} by {esc(one)}</a>'
         f'{review}<span>{esc(said)}</span></p>'
@@ -444,7 +470,7 @@ def figure(value):
     return thousands(value) if isinstance(value, int) and not isinstance(value, bool) else str(value)
 
 
-def showcase(site, record, up, title="The last run", ids=""):
+def showcase(site, record, up, title="The last run", ids="", file=RECORD_FILE):
     """The run as a walk through its steps. Without the script it is a page to read: the
     answers, every step with what it does and its numbers, and the whole transcript. The
     script (assets/replay.js) shows one step at a time beside the transcript and replays it."""
@@ -465,9 +491,14 @@ def showcase(site, record, up, title="The last run", ids=""):
     )
     # The stage comes first: one line says which run it is and how it ended, and the three
     # answers stand right below the stage.
+    requirement = ""
+    if kind == "blocked":
+        reasons = [sentence(site, reason, up) for reason in account["blocking"]]
+        label = "Unmet requirement" if len(reasons) == 1 else "Unmet requirements"
+        requirement = f'<div class="run-blocking"><strong>{label}</strong> {listed(reasons)}</div>'
     head = (
         f'<div class="run-top"><h2 class="run-title" id="{ids}the-last-run">{esc(title)}</h2>'
-        f'<p class="run-verdict run-{kind}">{VERDICT[kind]}</p>'
+        f'<p class="run-verdict run-{kind}">{VERDICT[kind]}</p>{requirement}'
         f'<p class="run-when">{run_line(site, record)}</p></div>'
     )
     below = '<dl class="run-answers">' + "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in answers) + "</dl>"
@@ -491,12 +522,14 @@ def showcase(site, record, up, title="The last run", ids=""):
             f'<span class="run-tab-n">{n}</span><span class="run-tab-name">{esc(words["short"])}</span>'
             f'<span class="run-tab-time">{esc(time or step["status"])}</span>{bar}</a></li>'
         )
+        verified = verified_build(site, record) if name == "exports" else None
         shown = "".join(
             f'<div><dt>{esc(one["label"])}</dt><dd>{esc(figure(one["value"]))}</dd></div>' for one in step.get("figures") or ()
+            if not (verified and one["label"] == "read back the same")
         )
         reason = f'<p class="run-reason">{sentence(site, step["reason"], up)}</p>' if step.get("reason") else ""
         more = "".join(f"<li>{inline(site, note, up, files)}</li>" for note in step.get("notes") or ())
-        about = f'<p>{esc(words["text"])}</p>' if words.get("text") else ""
+        about = f'<p>{esc(verified["summary"] if verified else words["text"])}</p>' if verified or words.get("text") else ""
         panels += (
             f'<article class="run-panel" id="{ids}run-step-{n}" data-step="{n - 1}">'
             f'<p class="run-step">Step {n} of {total} · <span class="run-result is-{esc(state)}">{result}</span></p>'
@@ -550,7 +583,7 @@ def showcase(site, record, up, title="The last run", ids=""):
             f'<p class="note run-note">{plural(len(data["lines"]), "line")}, exactly as the run printed them, each with its time since the start. '
             f"{ended}{cut} The replay shortens the waits and changes nothing else. "
             f'SHA-256 of the lines: {short(data["sha256"])}. '
-            f'The same record as a file: <a href="{up}api/v1/last-run.json"><code>api/v1/last-run.json</code></a>.</p>'
+            f'The same record as a file: <a href="{up}{esc(file)}"><code>{esc(file)}</code></a>.</p>'
         )
     return (
         f'<section class="run" data-run="{ids}" aria-labelledby="{ids}the-last-run">{head}{stage}{below}{note}</section>'
@@ -624,11 +657,11 @@ def lower(name):
     return name[:1].lower() + name[1:]
 
 
-def view(site, record, up, title, ids=""):
+def view(site, record, up, title, ids="", file=RECORD_FILE):
     """One run as a part of the page: the walk through it, or what GitHub recorded of it."""
     if record.get("summary") is None:
         return plain(site, record, up, title, ids)
-    return showcase(site, record, up, title, ids)
+    return showcase(site, record, up, title, ids, file)
 
 
 def started(record):
@@ -637,38 +670,42 @@ def started(record):
     return day(str(at)[:10], long=True) if moment(at) else ""
 
 
-def last_run(site, up=""):
-    """The block a prose page asks for with <!-- generated: last-run -->. Where the record
-    also holds the last run that was made for a tag, the page holds both: the work as it
+def last_run(site, up="", run=None):
+    """The block a prose page asks for with <!-- generated: last-run -->, or with
+    <!-- generated: last-run NAME --> for the run named NAME (`site.named_runs`). Where the
+    record also holds the last run that was made for a tag, the page holds both: the work as it
     stands, and the one that others should use. A switch, which the script shows, chooses
     between them; without the script the two stand one after the other."""
-    record = site.last_run
+    record = site.last_run if run is None else site.named_runs[run]
+    base, file = ("", RECORD_FILE) if run is None else (named_ids(run), record_file(run))
     name = lower(named(record))
     if record["state"] != "read":
         return (
-            '<section class="run run-plain" aria-labelledby="the-last-run">'
-            f'<h2 class="run-title" id="the-last-run">The last {esc(name)}</h2>'
+            f'<section class="run run-plain" aria-labelledby="{base}the-last-run">'
+            f'<h2 class="run-title" id="{base}the-last-run">The last {esc(name)}</h2>'
             f'<p class="list-none">{not_shown(record)}</p></section>'
         )
     script = f'<script src="{up}assets/replay.js" defer></script>' if record.get("summary") or (record.get("of_tag") or {}).get("summary") else ""
     of_tag = record.get("of_tag")
     if not of_tag:
-        return view(site, record, up, f"The last {name}") + script
+        title = f"Recorded {name}" if record.get("local") else f"The last {name}"
+        return view(site, record, up, title, base, file) + script
     made = record | of_tag | {"newer": None, "of_tag": None}
     tag = (made.get("summary") or {}).get("tag") or made["run"].get("branch") or ""
     buttons = (
-        ("", f"Latest {name}", started(record)),
-        (TAG_IDS, f"Latest tagged {name}", " · ".join(part for part in (esc(tag), started(made)) if part)),
+        (base, f"Latest {name}", started(record)),
+        (base + TAG_IDS, f"Latest tagged {name}", " · ".join(part for part in (esc(tag), started(made)) if part)),
     )
     switch = '<div class="run-switch" data-run-switch hidden role="group" aria-label="Which run is shown">' + "".join(
-        f'<button type="button" class="run-switch-btn" data-run-view="{ids}" aria-pressed="{"true" if not ids else "false"}">'
+        f'<button type="button" class="run-switch-btn" data-run-view="{ids}" aria-pressed="{"true" if ids == base else "false"}">'
         f"<strong>{esc(label)}</strong><span>{about}</span></button>"
         for ids, label, about in buttons
     ) + "</div>"
     return (
         switch
-        + f'<div class="run-view" data-run-view-of="">{view(site, record, up, f"The last {name}")}</div>'
-        + f'<div class="run-view" data-run-view-of="{TAG_IDS}">{view(site, made, up, f"The last tagged {name}", TAG_IDS)}</div>'
+        + f'<div class="run-view" data-run-view-of="{base}">{view(site, record, up, f"The last {name}", base, file)}</div>'
+        + f'<div class="run-view" data-run-view-of="{base}{TAG_IDS}">'
+        + f'{view(site, made, up, f"The last tagged {name}", base + TAG_IDS, file)}</div>'
         + script
     )
 
@@ -705,6 +742,56 @@ def offered(record):
         for file in (record.get("summary") or {}).get("files") or ()
         if file.get("sha256") in held
     }
+
+
+def verified_build(site, record):
+    """Only use the independent review for the tagged files the visitor can download."""
+    review = getattr(site, "config", {}).get("verified_build")
+    if not review or for_tag(record or {}) != review["tag"]:
+        return None
+    files = {name: f["sha256"] for name, f in offered(record).items()}
+    expected = review["files"]
+    reported = (record.get("summary") or {}).get("files") or []
+    if expected and files == expected and len(reported) == len(expected):
+        return review
+    return None
+
+
+def reviewed_steps(site, pair):
+    """The settings of the reviewed step measurement, when it reproduces exactly this comparison.
+
+    The checksum of the comparison decides, not the tag: a later build without a tag (the
+    scheduled one) that compares to the same numbers has the same steps."""
+    source = (getattr(site, "config", {}).get("verified_build") or {}).get("step_diagnostics")
+    if not source or not pair:
+        return None
+    content = json.dumps(pair, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    return source if hashlib.sha256(content).hexdigest() == source["comparison_sha256"] else None
+
+
+def add_reviewed_steps(site, record):
+    """Attach a reviewed public measurement only to the precise comparison it reproduces."""
+    from last_run import public_diagnostics_errors
+
+    pair = record.get("before_after")
+    source = reviewed_steps(site, pair)
+    if not source:
+        return
+    data = json.loads((site.root / source["snapshot"]).read_bytes())
+    errors = public_diagnostics_errors(data)
+    if errors:
+        raise ValueError("Invalid reviewed step measurements: " + ", ".join(errors))
+    allowed = {row["id"] for row in pair["moved"]}
+    if ({item["id"] for item in data["items"]} != allowed
+            or data["items_count"]["all"] != pair["items"]["compared"]
+            or [i["id"] for i in data["indicators"]] != [i["id"] for i in pair["indicators"]]):
+        raise ValueError("Reviewed step measurements do not cover the published comparison")
+    record["diagnostics"] = data
+
+
+def verified_summary(site):
+    review = verified_build(site, site.last_run)
+    return f'<p class="lead">{esc(review["summary"])}</p>' if review else ""
 
 
 def download(site, url, name, size, label, up=""):
@@ -794,7 +881,8 @@ def packages(site, up=""):
                 f"{TAG['not read']}</p></div>")
     releases = record.get("releases") or []
     rows = package_rows(record)
-    # a file the table below offers is not listed a second time under its tag
+    verified = verified_build(site, record)
+    # a file the table offers is not listed a second time under its tag
     below = {row["url"] for row in rows if row["url"]}
     if releases:
         listed_ = '<ul class="plain releases">'
@@ -807,7 +895,7 @@ def packages(site, up=""):
                 + "".join(f'<br>{download(site, asset["url"], asset["name"], megabytes(asset["size"]), "<code>" + esc(asset["name"]) + "</code>", up) if asset.get("url") else "<code>" + esc(asset["name"]) + "</code>"}'
                           f' <span class="quiet">{megabytes(asset["size"])}</span>'
                           for asset in own)
-                + (f'<br><span class="quiet">{TAG["listed below"].format(files=plural(shared, "file"))}</span>' if shared else "")
+                + (f'<br><span class="quiet">{TAG["listed below"].format(files=plural(shared, "file"))}</span>' if shared and not verified else "")
                 + "</li>"
             )
         listed_ += "</ul>"
@@ -837,6 +925,11 @@ def packages(site, up=""):
             + "".join(f'<th role="columnheader" scope="col">{label}</th>' for label in head)
             + f'</tr></thead><tbody role="rowgroup">{lines}</tbody></table></div>'
         )
+    if verified:
+        formats = ' · '.join(esc(row['label']) for row in rows if row['label'] in verified.get('checked_formats', ()))
+        heading = f'<strong>{formats}</strong><br>' if formats else ''
+        note = f'<p id="verified-downloads">{heading}{esc(verified["downloads"])}</p>'
+        return f'<div class="packages" id="build-files" data-packages>{note}{table}{listed_}</div>'
     return f'<div class="packages" id="build-files" data-packages>{listed_}{table}</div>'
 
 
@@ -884,8 +977,9 @@ def direct_links(site, out):
     """Where the built site holds the plain address of a file it hands out only after the
     question: [(file of the site, address)]. Read from the built files, every page and every
     data file, so that a link written by hand into a page is found too."""
+    records = [site.last_run or {}, *(getattr(site, "named_runs", None) or {}).values()]
     addresses = {
-        asset["url"] for release in (site.last_run or {}).get("releases") or ()
+        asset["url"] for record in records for release in record.get("releases") or ()
         for asset in release.get("assets") or () if asset.get("url") and asked(site, asset)
     }
     found = []
