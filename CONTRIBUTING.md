@@ -1,8 +1,12 @@
 # Contributing
 
-This file is for people who change this repository: its records, its site or its scripts. To report a finding, repeat a measurement or propose a contribution, start on the site's [Take part](https://sentier-dev.github.io/sentier-bafu/take-part.html) page.
+This file is for people who change this repository: its records, its site or its scripts. To report a finding, verify one or propose a contribution, start on the site's [Contribute](https://sentier-dev.github.io/sentier-bafu/take-part.html) page.
 
 Open an issue or a pull request. For a contribution, name the BAFU release and the exact version of what you propose, and give public evidence, the steps to apply it beside the BAFU release, the results of the checks and the positions of the people involved. Start from the templates in [`community/templates/`](community/templates/). Keep objections on record.
+
+The [Sources register](site/sources.md) collects the public material behind a case. Before adding another source, look for an existing report, database or inventory and reuse its identifier. For additional public evidence, add its title, kind, public URL and related case identifiers to `community/sources.json`. The register links each source to every case that cites it.
+
+Use the [case register](site/cases.md) to find the numbered observation. Record the independent measurement and provider response in the finding record, with their dates and public evidence. Carry that finding number into any proposed patch and its checks. The [contribution workflow](community/workflow.md) describes how to record review and authorisation. The [feedback page](site/feedback.md) reads the recorded reporting dates and answers.
 
 ## Check a change
 
@@ -18,7 +22,7 @@ The checks use three environments. All of them need [uv](https://docs.astral.sh/
 
 ```sh
 uv run --no-project --python 3.12 python scripts/community.py check
-uv run --no-project --python 3.12 --with markdown==3.7 --with pyyaml==6.0.2 python -m unittest discover -s community/tests
+uv run --no-project --python 3.12 --with-requirements site/requirements.txt --with pyyaml==6.0.2 python -m unittest discover -s community/tests
 uv run --no-project --python 3.12 python scripts/build_checks.py community/templates/build-audit.json
 uv run --no-project --python 3.12 --with pandas==2.2.3 --with pyarrow==19.0.1 python -m unittest discover -s registry-tests
 uv run --no-project --python 3.12 --with markdown==3.7 python scripts/build_site.py --offline --out _site
@@ -150,7 +154,7 @@ Example, the title of F2: `Refrigerant R134a: HFC, HCFC and CFC emissions exactl
 
 ### Next step
 
-One or two sentences that start with what happens next, for example: "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN." Name no label and no internal state.
+One or two sentences that start with what happens next, for example: "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN." Name no label and no internal state.
 
 ### Title of a contribution
 
@@ -167,14 +171,14 @@ A noun phrase that names the thing proposed, at most 90 characters. No verb of i
 
 | For | Write |
 |---|---|
-| Where a finding stands | its **status**, in the words the site shows, such as "Needs a second measurement" |
+| Where a finding stands | its **status**, in the words the site shows, such as "Awaiting verification" |
 | A community change to the files | a **community patch** ("patch 0001") |
 | A preparation that every reader of the files needs | an **import fix** |
 | What FOEN publishes to put something right | a **correction** ("corrected by FOEN") |
 | The whole | **the database** (first mention: the BAFU life-cycle inventory database) |
 | One process in it | a **dataset** |
 | A release | **BAFU:2026 v1** |
-| Repeating a measurement | a **second measurement**; to **repeat the measurement** |
+| Checking a finding again | a **verification**; to **verify the finding** (not "measurement": an issue in a database is already there) |
 | Telling FOEN | to **report to FOEN** |
 | What FOEN said | **FOEN's answer** |
 
@@ -183,7 +187,7 @@ These words are not used in a record or on the site: stage, triage, ledger, laye
 ### People and sources
 
 - FOEN's answer is summarised, never quoted. It is attributed to FOEN and names no person. Do not mention private correspondence.
-- A record names a person only as the reporter, as the person who repeated a measurement, or as the author or the authoriser of a community patch.
+- A record names a person only as the reporter, as the person who verified a finding, or as the author or the authoriser of a community patch.
 - Record text is Markdown. It holds no raw HTML, no image and no heading, and every link is a full `https://` address. `check` refuses anything else.
 
 ## Work done with an AI agent

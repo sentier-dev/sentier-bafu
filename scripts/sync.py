@@ -134,14 +134,14 @@ def announcement(records, config):
         )
         if key == "filed":
             body = (
-                f"This issue is recorded as a finding. To help, repeat the measurement on the {dataset} "
+                f"This issue is recorded as a finding. To help, verify the issue in the {dataset} "
                 "release files and comment here, beginning with the line `/repeated reproduced` or "
-                "`/repeated not-reproduced`; then say what you measured and got."
+                "`/repeated not-reproduced`; then say what you checked and found."
             )
         elif key == "confirmed":
             block = record["repeated"]
             body = (
-                f"{block['by']} repeated the measurement on {long_date(block['date'])} and reproduced it "
+                f"{block['by']} verified the issue on {long_date(block['date'])} and found the same "
                 f"([comment]({block['url']})). It has not been reported to {provider} yet."
             )
         elif key == "sent":

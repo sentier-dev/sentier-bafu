@@ -20,6 +20,7 @@ says how far from 1 it lies, and on which side. Where the file puts each value i
 class out itself.
 """
 
+import hashlib
 import json
 import math
 
@@ -237,7 +238,7 @@ def verdict(totals, noise, stated=True):
     return f'<p class="ba-verdict is-{kind}"><strong>{text}</strong> {more}{still}</p>'
 
 
-def classes_block(data):
+def classes_block(data, reviewed_verdict=""):
     """The six classes with their counts, and the sentence they add up to."""
     totals = class_totals(data)
     if totals is None:
@@ -250,7 +251,7 @@ def classes_block(data):
     return (
         '<h2 id="classes">What moved, against what was claimed</h2>'
         f"<p>Each value is one {esc(data['items']['one'])} in one {esc(words(data)[0])}.</p>"
-        f"{verdict(totals, data.get('noise'), stated=stated_claims(data))}"
+        f"{reviewed_verdict or verdict(totals, data.get('noise'), stated=stated_claims(data))}"
         f'<dl class="ba-classes">{cards}</dl>'
     )
 
@@ -434,7 +435,7 @@ def name_of(item):
     return esc(item["name"]) + (f' <span class="quiet">{esc(item["place"])}</span>' if item.get("place") else "")
 
 
-def grid(data, word, details=""):
+def grid(data, word, details="", cases=None, external_case=False):
     """The items that moved, one row each, one column per indicator: after ÷ before.
     `details` is the folder, from the page, that holds the breakdowns the items name."""
     listed = data.get("moved") or []
@@ -488,10 +489,14 @@ def grid(data, word, details=""):
     classed = any(item.get("classes") for item in listed)
     keys = ("before", "after", "items", "threshold", "indicators", "groups", "causes", "moved", "reference")
     payload = json.dumps(
-        {key: data.get(key) for key in keys} | {"word": list(word), "kinds": KINDS, "said": SAID, "details": details},
+        {key: data.get(key) for key in keys} | {"word": list(word), "kinds": KINDS, "said": SAID, "details": details, "cases": cases},
         ensure_ascii=False, separators=(",", ":"), allow_nan=False,
     )
     payload = as_data(payload)
+    case_field = ('<label class="field"><span>Review case</span><select data-ba-case>'
+                  '<option value="">All cases</option>' + "".join(
+                      f'<option value="{esc(rid)}">{esc(rid)} · {esc(info["title"])}</option>'
+                      for rid, info in cases.items()) + '</select></label>') if cases and not external_case else ""
     legend = (
         '<p class="ba-legend" aria-hidden="true"><span><span class="ba-key is-below"></span>lower after</span> '
         '<span><span class="ba-key is-above"></span>higher after</span> '
@@ -503,15 +508,18 @@ def grid(data, word, details=""):
     return (
         f'<h2 id="moved">The {esc(many)} that moved</h2>'
         f'<p>Each cell is the result after, divided by the result before, for that {esc(one)} and {esc(word[0])}: '
-        f"1 is no change, 0.5 is half, 2 is double. {shown}</p>"
+        f"1 is no change, 0.5 is half, 2 is double. <span data-ba-listed>{shown}</span></p>"
         '<div class="ba-board" data-before-after>'
         '<div class="ba-controls" hidden><div class="filter-row">'
         '<label class="field grow"><span>Name</span><input type="search" data-ba-filter placeholder="Filter by name" autocomplete="off" spellcheck="false"></label>'
+        + case_field
+        + '<label class="field" data-ba-place-field hidden><span>Geography</span><select data-ba-place><option value="">All places</option></select></label>'
         '<label class="field" data-ba-cause-field hidden><span>Cause</span><select data-ba-cause><option value="">Any</option></select></label>'
         '<label class="field" data-ba-group-field hidden><span>Group</span><select data-ba-group><option value="">All</option></select></label>'
         '<label class="field" data-ba-kind-field hidden><span>Class</span><select data-ba-kind><option value="">Any</option></select></label>'
         '</div><p class="ba-count" data-ba-count role="status" aria-live="polite"></p></div>'
-        f"{legend}"
+        + ('<p data-ba-case-link hidden></p>' if cases and not external_case else "")
+        + f"{legend}"
         f'<div class="table-wrap ba-grid-wrap" role="region" aria-label="After divided by before, per {esc(one)} and {esc(word[0])}" tabindex="0">'
         f'<table class="ba-grid" style="--n:{len(data["indicators"])}"><thead><tr><th scope="col" class="ba-name">{esc(one.capitalize())}</th>{head}</tr></thead>'
         f"<tbody>{rows}</tbody></table></div>"
@@ -548,7 +556,7 @@ def reading(data, word):
     )
 
 
-def body(data, back=None, said=plain, file=None, up="", details=""):
+def body(data, back=None, said=plain, file=None, up="", details="", opening="", diagnostics="", cases=None, reviewed_verdict="", external_case=False):
     """The page of one comparison, without a frame. `back` is `(address, label)` of where
     the reader came from, `said` how a text of the file is shown, `file` the address of the
     comparison as a file, `up` the way from the page to the folder that holds `assets/`,
@@ -579,29 +587,141 @@ def body(data, back=None, said=plain, file=None, up="", details=""):
     as_file = (
         f'<p class="note">The same comparison as a file: <a href="{esc(file)}"><code>{esc(file)}</code></a>.</p>' if file else ""
     )
-    return (
-        f'{crumb}<p class="eyebrow">Before and after</p><h1>{esc(data["title"])}</h1>'
-        f"{variants(data)}{tally}{sides}{setting(data, said)}"
-        + classes_block(data)
+    dataset_table = grid(data, word, details, cases, external_case)
+    build_results = '<h2>Whole-build details</h2>' if external_case else ""
+    measurements = (
+        f"{build_results}{variants(data)}{tally}{'' if external_case else sides}{setting(data, said)}"
+        + classes_block(data, reviewed_verdict)
         + causes_table(data, said)
         + indicators_table(data, said, word)
-        + grid(data, word, details)
+        + ("" if external_case else dataset_table)
         + (f'<h2 id="notes">Notes</h2><ul class="plain">{notes}</ul>' if notes else "")
         + reading(data, word)
         + as_file
         + f'<script src="{up}{SCRIPT}" defer></script>'
     )
+    if diagnostics:
+        measurements = f'<details class="ba-pair"><summary>Before-and-after measurements</summary>{measurements}</details>'
+    if external_case:
+        return f'{opening}{diagnostics}{dataset_table}{measurements}'
+    return f'{crumb}<p class="eyebrow">Before and after</p><h1>{esc(data["title"])}</h1>{opening}{diagnostics}{measurements}'
 
 
-def page(site, data, name, back=None, current=None):
+def measured_on(site, data):
+    """Where the reviewed steps were measured, when the build shown is not the tagged one."""
+    from .lastrun import for_tag, reviewed_steps
+
+    if not reviewed_steps(site, data) or not (record := getattr(site, "last_run", None)):
+        return ""
+    tag = site.config["verified_build"]["tag"]
+    if data != record.get("before_after") or for_tag(record) == tag:
+        return ""
+    return (f'<p class="note">The steps were measured on the build {esc(tag)}. '
+            "The comparison of this build is identical to that one.</p>")
+
+
+def published_scores(site, diagnostics, config):
+    """Load a host-published food or dataset score table only for the exact reviewed chain."""
+    asset = (config or {}).get("public_scores")
+    if not asset or diagnostics.get("audience") != "public" or diagnostics.get("tier") != "items":
+        return {}
+    chain_bytes = json.dumps(diagnostics, sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(chain_bytes).hexdigest() != asset["chain_sha256"]:
+        return {}
+    name = asset["file"]
+    if "/" in name or "\\" in name or not name.endswith(".json"):
+        raise ValueError("The published scores must be a JSON asset beside the other site assets")
+    path = site.root / "site/assets" / name
+    if hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256"]:
+        raise ValueError("The published scores differ from the reviewed table")
+    return {"base": "assets/", "matrix": name, "score_summary": True}
+
+
+def page(site, data, name, back=None, current=None, review_section="", diagnostics=None, case_sets=None):
     """The whole page of one comparison, in the frame of a site the shared build writes: a
     text of the file links the findings it names, as everywhere on such a site."""
     from . import shell
-    from .lastrun import inline
+    from .lastrun import inline, verified_build
 
-    inner = body(data, back, lambda text: inline(site, text, ""), f'api/v1/{name.removesuffix(".html")}.json')
-    framed = f'<div class="wrap page ba-page"><article class="prose wide">{inner}</article></div>'
-    many = data["items"]["many"]
-    described = f'{data["title"]}: which {many} moved, in which {words(data)[1]}, and what caused it.'
-    return shell.shell(site, data["title"], framed, current or name, page=name, description=described,
-                       head=f'<link rel="stylesheet" href="{STYLE}">')
+    title = (data or diagnostics)["title"]
+    head = f'<link rel="stylesheet" href="{STYLE}">'
+    jumps = []
+    config = site.config.get("comparison_page") if name == "before-after.html" and site.config.get("case_review") else None
+    use_selector = config is not None
+    diagnostics_body = ""
+    comparison_note = ""
+    if diagnostics:
+        from importlib.metadata import distribution
+
+        from sentier_diagnostics import page as diagnostics_page
+
+        for asset, source in diagnostics_page.assets().items():
+            site.copy(source, "assets/" + asset)
+        package = distribution("sentier-diagnostics")
+        for notice in package.files or ():
+            if notice.name in ("LICENSE", "NOTICE") and notice.parent.name == "licenses":
+                site.copy(package.locate_file(notice), f"assets/diagnostics-{notice.name}.txt")
+        head += '<link rel="stylesheet" href="assets/diagnostics.css"><script src="assets/diagnostics.js" defer></script>'
+        scope = "Whole-build diagnostics by build step" if use_selector else "Diagnostics by build step"
+        # Native fragment targets bring same-page step links into view while the
+        # diagnostics widget reads the fragment to select the requested step.
+        step_targets = "".join(f'<span id="sd.step={esc(step["id"])}"></span>' for step in diagnostics["steps"])
+        diagnostics_body = f'<section class="ba-diagnostics" aria-labelledby="diagnostics">{step_targets}<h2 id="diagnostics">{scope}</h2>'
+        diagnostics_body += measured_on(site, data)
+        if use_selector:
+            diagnostics_body += '<p><a href="#review-cases" data-pick-cases>Select review cases together</a></p>'
+        options = {"score_summary": True} if config and config.get("score_summary") else {}
+        scores = published_scores(site, diagnostics, config)
+        options.update(scores)
+        if case_sets:
+            from .comparison import step_selector
+            options["score_table_identity"] = "Score table SHA-256"
+            diagnostics_body += ('<button class="button" type="button" data-combine-steps hidden>Combine steps</button>'
+                                 + step_selector(case_sets))
+            head += '<script src="assets/step-sets.js" defer></script>'
+        diagnostics_body += diagnostics_page.body(diagnostics, title=False, **options) + "</section>"
+        if scores and (source := config["public_scores"].get("note")):
+            from . import prose
+            note, _ = prose.render(site, (site.root / source).read_text(encoding="utf-8"), source)
+            comparison_note = f'<section class="comparison-note prose">{note}</section>'
+        jumps.append(("diagnostics", "Build-step diagnostics"))
+    if data:
+        many = data["items"]["many"]
+        jumps.append(("moved", f"Changed {many}"))
+        if data.get("causes"):
+            jumps.append(("causes", "Causes"))
+        jumps.append(("indicators", f"By {words(data)[0]}"))
+    if review_section:
+        jumps.append(("review", "Review individual changes"))
+    opening = ""
+    if site.build_views and len(jumps) > 1:
+        links = "".join(f'<a href="#{anchor}">{esc(label)}</a>' for anchor, label in jumps)
+        opening = f'<nav class="ba-sections" aria-label="Comparison sections">{links}</nav>'
+    described = title
+    if data:
+        described = f'{title}: which {many} moved, in which {words(data)[1]}, and what caused it.'
+        from .cases import comparison_cases
+        cases = comparison_cases(site) if site.config.get("case_review") else None
+        record = getattr(site, "last_run", None) or {}
+        review = verified_build(site, record)
+        verdict_text = ""
+        totals = class_totals(data)
+        if (review and data == record.get("before_after") and totals
+                and totals[before_after.AS_CLAIMED] == review["changed_scores"]
+                and sum(i["moved"] for i in data["indicators"]) == review["changed_scores"]
+                and all(i["unexplained"] == 0 for i in data["indicators"])):
+            verdict_text = f'<p class="ba-verdict">{esc(review["comparison"])}</p>'
+        inner = body(data, back, lambda text: inline(site, text, ""), f'api/v1/{name.removesuffix(".html")}.json',
+                     opening=opening, diagnostics=diagnostics_body, cases=cases, external_case=use_selector, reviewed_verdict=verdict_text)
+    else:
+        crumb = f'<p class="crumb"><a href="{esc(back[0])}">{esc(back[1])}</a></p>' if back else ""
+        inner = opening + diagnostics_body if use_selector else f'{crumb}<h1>{esc(title)}</h1>{opening}{diagnostics_body}'
+    framed = f'<div class="wrap page ba-page"><article class="prose wide">{inner}{review_section}</article></div>'
+    if use_selector:
+        from .comparison import opening as comparison_opening
+        title = "Comparison"
+        head += '<link rel="stylesheet" href="assets/comparison.css"><script src="assets/comparison.js" defer></script>'
+        top = comparison_opening(site, data, diagnostics, back, config, lambda text: inline(site, text, ""), case_sets)
+        framed = (f'<div class="sentier-comparison wrap page">{top}{comparison_note}</div>'
+                  f'<div class="wrap ba-page"><article class="prose wide">{inner}{review_section}</article></div>')
+    return shell.shell(site, title, framed, current or name, page=name, description=described, head=head)
