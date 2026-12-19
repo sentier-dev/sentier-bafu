@@ -100,6 +100,16 @@ class TakingTests(unittest.TestCase):
         self.assertIn("scripts/runrecord/mine.py: not a shared file, in a shared folder", found)
         self.assertIn("docs/before-after.md: missing", found)
 
+    def test_a_windows_checkout_holds_the_same_files(self):
+        shared_files.take(self.source, "HEAD", self.other, ["frame"])
+        sheet, font = self.other / "site/style.css", self.other / "site/assets/nunito-latin.woff2"
+        sheet.write_bytes(sheet.read_bytes().replace(b"\n", b"\r\n"))  # git's core.autocrlf
+        self.assertEqual(shared_files.problems(self.other), [])
+        sheet.write_bytes(sheet.read_bytes() + b".card { color: red; }\r\n")
+        font.write_bytes(font.read_bytes() + b"\r\n")
+        self.assertEqual([line.split(":")[0] for line in shared_files.problems(self.other)],
+                         ["site/assets/nunito-latin.woff2", "site/style.css"])
+
     def test_a_newer_commit_brings_the_change_and_removes_what_is_shared_no_more(self):
         shared_files.take(self.source, self.commit, self.other, ["before-after"])
         # the source improves the page's script, and stops sharing the styles as a file

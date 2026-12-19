@@ -53,7 +53,7 @@ def finding_row(site, f, up="", extra=""):
     rid = esc(f["id"])
     releases = community.release_names(f, site.records_config) if f["releases"] else ""
     return (
-        f'<li class="record" data-stage="{esc(f["stage"])}">'
+        f'<li class="record" data-status="{esc(f["stage"])}">'
         f'<span class="record-id">{rid}</span>'
         f'<div class="record-main"><a class="record-title" href="{up}findings/{rid}.html" dir="auto">{esc(f["title"])}</a>'
         f'<p class="record-meta"><span class="meta-what">{esc(shorten(concerns_text(site, f)))}</span>'

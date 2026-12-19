@@ -81,6 +81,8 @@ jobs:
         run: uv run --no-project --python 3.12 --with markdown==3.7 python scripts/build_site.py --offline --out _site
       - name: Check links, assets and published file types
         run: uv run --no-project --python 3.12 python scripts/check_site.py _site
+      - name: Check the frame every Sentier site shares
+        run: python3 scripts/check_frame.py _site
 
   lifecycle:
     # A new record, a second measurement, an answer, a correction, a new patch: each is one

@@ -51,9 +51,9 @@ def kind_words(site, c):
 def state_cell(c):
     label = esc(c["status"].capitalize())
     if c["status"] not in status.CONTRIBUTION_STATES:
-        return f'<div class="record-stage off"><span class="stage-label">{label}</span><span class="stage-sub">{status.OFF}</span></div>'
-    return (f'<div class="record-stage"><span class="stage-label">{label}</span>'
-            f'<span class="stage-sub">{status.contribution_meter(c["status"])}</span></div>')
+        return f'<div class="record-status off"><span class="status-label">{label}</span><span class="status-sub">{status.OFF}</span></div>'
+    return (f'<div class="record-status"><span class="status-label">{label}</span>'
+            f'<span class="status-sub">{status.contribution_meter(c["status"])}</span></div>')
 
 
 def contribution_row(site, c, up=""):
@@ -62,7 +62,7 @@ def contribution_row(site, c, up=""):
     approvals = len(c["approvals"])
     issue = ext(f'{site.repo}/issues/{int(c["issue"])}', f'Issue #{int(c["issue"])}') if c.get("issue") else ""
     return (
-        f'<li class="record" data-stage="{esc(c["status"])}">'
+        f'<li class="record" data-status="{esc(c["status"])}">'
         f'<span class="record-id">{cid}</span>'
         f'<div class="record-main"><a class="record-title" href="{up}contributions/{cid}.html" dir="auto">{esc(c["title"])}</a>'
         f'<p class="record-meta"><span class="meta-what">{esc(label)} · {esc(group)}</span></p></div>'

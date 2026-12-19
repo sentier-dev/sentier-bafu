@@ -128,15 +128,15 @@ def status_cell(site, f):
     """A row's status: the words, the meter, and what stands beside the status (answer, patch)."""
     label = esc(site.label(f["stage"]))
     if f["closed"]:
-        return (f'<div class="record-stage off"><span class="stage-label">{label}</span>'
-                f'<span class="stage-sub">{OFF}<span class="tag">off the path</span></span></div>')
+        return (f'<div class="record-status off"><span class="status-label">{label}</span>'
+                f'<span class="status-sub">{OFF}<span class="tag">off the path</span></span></div>')
     tags = ""
     if f["answer"]:
         tags += f'<span class="tag">{esc(community.OUTCOMES[f["answer"]["outcome"]]["label"].lower())}</span>'
     tags += "".join(f'<span class="tag">patch {esc(x["id"])}</span>' for x in f["patches"])
     return (
-        f'<div class="record-stage{" help" if f["stage"] == "filed" else ""}"><span class="stage-label">{label}</span>'
-        f'<span class="stage-sub">{meter(s["state"] for s in f["steps"])}{tags}</span></div>'
+        f'<div class="record-status{" help" if f["stage"] == "filed" else ""}"><span class="status-label">{label}</span>'
+        f'<span class="status-sub">{meter(s["state"] for s in f["steps"])}{tags}</span></div>'
     )
 
 

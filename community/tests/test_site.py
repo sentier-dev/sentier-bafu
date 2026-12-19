@@ -409,8 +409,8 @@ class SiteTests(unittest.TestCase):
         by_id = {f["id"]: f for f in self.findings}
         for row in rows:
             rid = row.find("span", "record-id").text()
-            self.assertIn(row.find("span", "stage-label").text(), labels)
-            self.assertEqual(row.attrs["data-stage"], community.stage(by_id[rid]))
+            self.assertIn(row.find("span", "status-label").text(), labels)
+            self.assertEqual(row.attrs["data-status"], community.stage(by_id[rid]))
         for f in self.findings:
             page = parse(self.out / f"findings/{f['id']}.html")
             line = squash(page.find("p", "stage-line").text())
