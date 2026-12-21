@@ -1,0 +1,214 @@
+{
+  "schema": 2,
+  "id": "F68",
+  "issue": 68,
+  "title": "20 production and 16 supply mixes fall short of 1 kWh, by up to 29.87% in Iceland",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 610859,
+      "name": "Electricity, production mix",
+      "location": "IS"
+    },
+    {
+      "code": 278507,
+      "name": "Electricity, production mix",
+      "location": "NZ"
+    },
+    {
+      "code": 168473,
+      "name": "Electricity, production mix",
+      "location": "PH"
+    },
+    {
+      "code": 322068,
+      "name": "Electricity, production mix",
+      "location": "ID"
+    },
+    {
+      "code": 543798,
+      "name": "Electricity, production mix",
+      "location": "TR"
+    },
+    {
+      "code": 296000,
+      "name": "Electricity, production mix",
+      "location": "IT"
+    },
+    {
+      "code": 617335,
+      "name": "Electricity, production mix",
+      "location": "MX"
+    },
+    {
+      "code": 551123,
+      "name": "Electricity, production mix",
+      "location": "CL"
+    },
+    {
+      "code": 559556,
+      "name": "Electricity, production mix",
+      "location": "US"
+    },
+    {
+      "code": 310930,
+      "name": "Electricity, production mix",
+      "location": "PT"
+    },
+    {
+      "code": 221845,
+      "name": "Electricity, production mix",
+      "location": "JP"
+    },
+    {
+      "code": 305193,
+      "name": "Electricity, production mix",
+      "location": "ET"
+    },
+    {
+      "code": 505114,
+      "name": "Electricity, production mix",
+      "location": "HR"
+    },
+    {
+      "code": 431465,
+      "name": "Electricity, production mix",
+      "location": "RU"
+    },
+    {
+      "code": 433082,
+      "name": "Electricity, production mix",
+      "location": "DE"
+    },
+    {
+      "code": 278026,
+      "name": "Electricity, production mix",
+      "location": "HU"
+    },
+    {
+      "code": 284521,
+      "name": "Electricity, production mix",
+      "location": "FR"
+    },
+    {
+      "code": 563332,
+      "name": "Electricity, production mix",
+      "location": "TW"
+    },
+    {
+      "code": 321272,
+      "name": "Electricity, production mix",
+      "location": "CN"
+    },
+    {
+      "code": 567009,
+      "name": "Electricity, production mix",
+      "location": "TH"
+    },
+    {
+      "code": 278334,
+      "name": "Electricity mix",
+      "location": "IS"
+    },
+    {
+      "code": 415653,
+      "name": "Electricity mix",
+      "location": "NZ"
+    },
+    {
+      "code": 447491,
+      "name": "Electricity mix",
+      "location": "PH"
+    },
+    {
+      "code": 266979,
+      "name": "Electricity mix",
+      "location": "ID"
+    },
+    {
+      "code": 465323,
+      "name": "Electricity mix",
+      "location": "TR"
+    },
+    {
+      "code": 442637,
+      "name": "Electricity mix",
+      "location": "MX"
+    },
+    {
+      "code": 201617,
+      "name": "Electricity mix",
+      "location": "CL"
+    },
+    {
+      "code": 161160,
+      "name": "Electricity mix",
+      "location": "US"
+    },
+    {
+      "code": 423107,
+      "name": "Electricity mix",
+      "location": "JP"
+    },
+    {
+      "code": 471473,
+      "name": "Electricity mix",
+      "location": "HR"
+    },
+    {
+      "code": 530603,
+      "name": "Electricity mix",
+      "location": "ET"
+    },
+    {
+      "code": 744858,
+      "name": "Electricity mix",
+      "location": "BG"
+    },
+    {
+      "code": 745055,
+      "name": "Electricity mix",
+      "location": "RU"
+    },
+    {
+      "code": 744457,
+      "name": "Electricity mix",
+      "location": "TW"
+    },
+    {
+      "code": 744888,
+      "name": "Electricity mix",
+      "location": "CN"
+    },
+    {
+      "code": 311983,
+      "name": "Electricity mix",
+      "location": "TH"
+    }
+  ],
+  "scope": "Electricity, production mix and Electricity mix, 1 kWh output. The shortfalls occur in the original XML before any database import.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Iceland 610859 and 278334 each sum to 0.701303 kWh. New Zealand 278507 and 415653 sum to 0.823786 kWh. Philippine production 168473 sums to 0.906516 kWh. [Oberschelp (2025), Electricity mixes in the UVEK database (v2025)](https://www.bafu.admin.ch/dam/de/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf) shows geothermal generation in Figure 4, while Table 6 lists no default geothermal supplier. No explicit geothermal electricity supplier appears in these mixes. Could the technology mapping have left some shares without an exchange?",
+  "exposure": "Grid datasets 552846 and 308503 directly use the Icelandic mixes. If the entire Icelandic gap were supplied by a technology with an illustrative intensity of 50 g CO₂e/kWh, the added burden would be 0.298697 × 50 = 14.93 g CO₂e per kWh of mix, holding other inputs fixed. This is a sensitivity only.",
+  "method": "The [original BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) was checked against [Sentier’s SHA-256](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Select the two exact names and kWh reference unit, 81 datasets each. Subtract the sum of all inputGroup kWh amounts, including imports, from 1. Count positive residuals above 0.000001 kWh. In IS, NZ, PH, ID, TR and MX, the production gap multiplied by (1 − import share) closely matches the supply gap. Italy 296000 sums to 0.979353 kWh, yet supply 177537 sums to 1 including 0.168688 kWh of imports. Production uses 2023 and supply uses 2021–2023 averages. A direct rescaling rule cannot be assumed.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-21",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/68"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please compare the unrounded generation shares with the technology mapping and check how each supply mix was built. Geothermal omission is a hypothesis. Small gaps and differences across years need separate checks. Please avoid automatically rescaling the remaining suppliers.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
