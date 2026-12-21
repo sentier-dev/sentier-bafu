@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F69",
+  "issue": 69,
+  "title": "Lorry 532236 reports 0.328 km of noise per tkm while payload and fuel both imply 0.740 km",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 532236,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2002, EURO-III, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 276618,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2002, EURO-III, long haul",
+      "location": "RER"
+    }
+  ],
+  "scope": "Noise, road, lorry, average (59883) in 72 European diesel freight datasets, compared with Swiss vehicles of the same specification. Reference unit 1 tkm.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "All 72 RER diesel lorry datasets with a specified EURO standard have exactly the same “Noise, road, lorry, average” amount as the Swiss dataset with the same name. The values are in km per tonne-kilometre.\n\nFor 532236 (RER, 18 t diesel, EURO-III, regional delivery), the stated 1,352 kg payload implies 1,000 / 1,352 = 0.739645 vehicle-km/tkm. Assuming a diesel lower heating value of 42.74 MJ/kg, the distance estimated from fuel is 0.131 kg/tkm × 42,740 kJ/kg ÷ 7,571 kJ/km = 0.739525 km/tkm. The noise exchange is 0.328 km/tkm, 55.7% below the payload estimate.\n\nThe long-haul counterpart 276618 also uses 0.328 km/tkm. That agrees with its stated 3,050 kg payload (0.327869 km/tkm). Its fuel-based estimate is 0.250756 km/tkm, so the fuel calculation cannot serve as ground truth in every case.\n\nDoes the noise method intentionally use a standard distance by weight class across countries and duty cycles?",
+  "exposure": "The discrepancy matters for methods characterising this noise flow. Changing this flow alone would leave combustion CO₂ unchanged. No LCIA scores were recalculated for this comparison.",
+  "method": "The [original BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) was checked against [Sentier’s SHA-256](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Select RER records beginning with `Transport, freight, lorry, diesel,` that include `EURO-` and have unit tkm. Match each to CH by exact name. Check that flow 59883 is in km, then compare the two amounts. Exclude fleet averages.\n\nIn 64 of the 72 RER records, `abs(noise_km / (diesel_kg × 42740 / energy_kJ_per_km) − 1) > 0.05`. This is a screening count. The uncertainty about fuel and payload prevents treating all 64 as errors. [Sentier issue 32](https://github.com/sentier-dev/sentier-bafu/issues/32) addresses mixed units. All pairs here use km.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-21",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/69"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please document the distance basis if the values are standardised. If the flow represents actual vehicle distance, please reconcile it with the payload and fuel inputs, starting with regional delivery 532236.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
