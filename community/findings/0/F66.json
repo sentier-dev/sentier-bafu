@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F66",
+  "issue": 66,
+  "title": "496468 reports 42.4 g biogenic CO and 0.0106 g biogenic CO₂ per MJ of heat",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 496468,
+      "name": "Heat, biomethane, at diffusion absorption heat pump 15kW",
+      "location": "CH"
+    },
+    {
+      "code": 224292,
+      "name": "Heat, natural gas, at diffusion absorption heat pump 15kW",
+      "location": "CH"
+    }
+  ],
+  "scope": "Swiss 15 kW diffusion absorption heat pump. Dataset 224292 is a comparison.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "496468 assigns 0.0424 kg to biogenic carbon monoxide (81433) and 0.0000106 kg to biogenic carbon dioxide (80535). The natural-gas counterpart 224292 has the exact reverse amounts for fossil CO and CO₂. Both take 0.75758 MJ fuel per MJ heat. The biomethane result implies 18.17 g of carbon in CO alone. For comparison, methane at 50 MJ/kg would supply about 11.36 g of carbon in that fuel input.",
+  "exposure": "Exchanging the amounts would reduce direct biogenic CO by a factor of 4,000 and increase direct biogenic CO₂ by the same factor. The result depends on how a method characterises the two flows.",
+  "method": "The [original BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) was checked against [Sentier’s SHA-256](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Compare the two carbon flows by name and number, preserving their biogenic or fossil origin. For the indicative carbon check, use 42.4 × 12/28 and (0.75758 / 50) × 1,000 × 12/16 in grams. This approximation assumes methane as the fuel and omits other carbon inputs. Read exchange mean values directly, excluding the reference output (outputGroup 0).",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-21",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/66"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please check the original row assignment. If transposed, retain the biogenic flow identities and assign 0.0000106 kg to CO and 0.0424 kg to CO₂. The obsolete supplier links in [catalogue #50](https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/50) are a separate question.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
