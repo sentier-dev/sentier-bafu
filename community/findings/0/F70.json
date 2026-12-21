@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "id": "F70",
+  "issue": 70,
+  "title": "Four groundwater heat pumps draw 1.0502–1.0561 MJ of electricity plus environmental energy per MJ of heat",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 449698,
+      "name": "Heat, at groundwater heat pump, brine-water, 15kW, CH electr., in old building",
+      "location": "CH"
+    },
+    {
+      "code": 174430,
+      "name": "Heat, at groundwater heat pump, brine-water, 15kW, cert. elec., in old building",
+      "location": "CH"
+    },
+    {
+      "code": 585615,
+      "name": "Heat, at groundwater heat pump, brine-water, 50kW, CH electr., in old building",
+      "location": "CH"
+    },
+    {
+      "code": 271308,
+      "name": "Heat, at groundwater heat pump, brine-water, 50kW, cert. elec., in old building",
+      "location": "CH"
+    }
+  ],
+  "scope": "Old buildings in Switzerland, both grid and certified electricity. The check uses a common boundary for the seasonal performance factor (SPF) and heat output.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "At 15 kW the SPF is 3.2 and electricity is 0.086806 kWh/MJ. The geothermal input is 0.74359 MJ/MJ versus 0.68750 from 1 − 1/3.2. At 50 kW the SPF is 3.4 and electricity is 0.081699 kWh/MJ. The geothermal input is 0.75610 MJ/MJ versus 0.70588 from 1 − 1/3.4. Both electricity options give the same residual at each capacity.",
+  "exposure": "The discrepancy affects environmental energy accounting. Electricity agrees with the stated SPFs. A change limited to the resource flow would leave electricity demand unchanged.",
+  "method": "The [original BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) was checked against [Sentier’s SHA-256](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Read the SPF and sum low-voltage electricity in kWh per MJ. Calculate 3.6 × electricity + ‘Energy, geothermal, converted’ (81957) − 1. Residuals are +0.0560916 and +0.0502164 MJ/MJ. New-building checks 220531 and 520013 close within 0.000003 MJ/MJ. The old-building geothermal inputs imply SPFs near 3.9 and 4.1.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-21",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/70"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please check whether auxiliary loads or losses use different boundaries. If the SPF and useful heat share a boundary, review the geothermal inputs against 1 − 1/SPF.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
