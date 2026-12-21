@@ -1,0 +1,84 @@
+{
+  "schema": 2,
+  "id": "F73",
+  "issue": 73,
+  "title": "Ten motorbike and scooter inventories charge one vehicle per 25,000 km despite a 30,000 km lifetime",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 615326,
+      "name": "Transport, Motorbike, gasoline, 4-11kW, EURO-3, 2006",
+      "location": "CH"
+    },
+    {
+      "code": 531991,
+      "name": "Transport, Motorbike, gasoline, 4-11kW, EURO-4, 2016",
+      "location": "CH"
+    },
+    {
+      "code": 157906,
+      "name": "Transport, Motorbike, gasoline, 4-11kW, EURO-5, 2020",
+      "location": "CH"
+    },
+    {
+      "code": 386624,
+      "name": "Transport, Motorbike, electric, 4-11kW, LFP battery, 2020",
+      "location": "CH"
+    },
+    {
+      "code": 196917,
+      "name": "Transport, Motorbike, electric, 4-11kW, LFP battery, 2020, label-certified electricity",
+      "location": "CH"
+    },
+    {
+      "code": 202467,
+      "name": "Transport, Motorbike, electric, 4-11kW, NCA battery, 2020",
+      "location": "CH"
+    },
+    {
+      "code": 426725,
+      "name": "Transport, Motorbike, electric, 4-11kW, NCA battery, 2020, label-certified electricity",
+      "location": "CH"
+    },
+    {
+      "code": 292291,
+      "name": "Transport, Motorbike, electric, 4-11kW, NMC battery, 2020",
+      "location": "CH"
+    },
+    {
+      "code": 567390,
+      "name": "Transport, Motorbike, electric, 4-11kW, NMC battery, 2020, label-certified electricity",
+      "location": "CH"
+    },
+    {
+      "code": 175420,
+      "name": "Transport, Scooter, gasoline, 4-11kW, EURO-3, 2006",
+      "location": "CH"
+    }
+  ],
+  "scope": "Swiss 4–11 kW vehicles, per vehicle-km. Nine motorbike services and one gasoline scooter service.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Each service and its vehicle production supplier state a 30,000 km life. Each service purchases 0.000040 vehicles/km, implying 25,000 km. At the stated lifetime the amount would be 1/30,000 = 0.0000333333 vehicles/km. The current manufacturing input is 20% higher. For comparison, scooter 211012 uses 0.0000333 vehicles/km for 30,000 km.",
+  "exposure": "Fleet averages 422351 and 451952 directly reference affected services. Using the stated life reduces the existing vehicle manufacturing contribution by 16.7%. The percentage change to the full transport result depends on the manufacturing share.",
+  "method": "The [original BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) was checked against [Sentier’s SHA-256](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Match the vehicle production input in pieces to its supplier number. Compare the lifetime fields of both records with the reciprocal input. Exclude maintenance, battery replacement and fleet averages. For example, 175420 buys 396962 and 386624 buys 468912. Both give 30,000 × 0.000040 = 1.2 vehicles. Reference units are vehicle-km, so passenger occupancy does not enter.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-21",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/73"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please check whether a shorter service life or a 20% replacement allowance was intentional. If so, document the distinction. Otherwise align the production amounts with the lifetime. Maintenance has its own basis and should be checked separately.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
