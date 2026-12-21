@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F71",
+  "issue": 71,
+  "title": "Two 10 kW heat pump inventories include both horizontal and vertical collector quantities",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 580038,
+      "name": "Heat pump 10 kW production for ground source heat pump system",
+      "location": "CH"
+    },
+    {
+      "code": 359884,
+      "name": "Heat pump 10 kW production for water source heat pump system",
+      "location": "CH"
+    }
+  ],
+  "scope": "Ground-source and water-source heat pump production, per system produced. XML location CH. The cited study models UK systems.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Ground-source 580038 includes 301.2 + 183.1 = 484.3 kg of HDPE and 167 + 100.2 = 267.2 kg of ethylene glycol. Water-source 359884 includes 301.2 + 194.9 = 496.1 kg HDPE, 167 + 106.9 = 273.9 kg glycol and 34 + 8.5 = 42.5 kg cast iron. [Greening and Azapagic (2012), Table 2, p. 209](https://doi.org/10.1016/j.energy.2012.01.028) identify the paired quantities as horizontal and vertical configurations. The XML describes a choice of loop design.",
+  "exposure": "Heat datasets 228502 and 230028 use 580038. Datasets 506782 and 572080 use 359884. Choosing one design would remove 183.1–301.2 kg HDPE from the ground system or 194.9–301.2 kg from the water system, plus associated processing. These are material sensitivities.",
+  "method": "The [original BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) was checked against [Sentier’s SHA-256](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Keep individual exchanges before summing by supplier. Inspect HDPE 599376, extrusion 419531, glycol 186477 and cast iron 506433. The pipe extrusion quantities also match both HDPE entries. For a weighted average of the two designs, HDPE would be at most 301.2 kg for either system.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-21",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/71"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please establish whether a hybrid installation was intended. Otherwise separate the designs or use documented shares. Reconcile installation and end-of-life inventories for the same design, including treatments 266108 and 330004.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
