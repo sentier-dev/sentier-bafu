@@ -19,12 +19,17 @@
   },
   "repeated": null,
   "sent": null,
-  "answer": null,
+  "answer": {
+    "date": "2026-10-22",
+    "outcome": "explained",
+    "summary": "FOEN said that the difference comes from how its modelling of construction changed over the years. Harmonising the concrete datasets is not a priority for now.",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/84"
+  },
   "fixed_in": null,
   "closed": {
     "as": "not-a-defect",
     "date": null,
-    "reason": "Inconsistent modelling or a scope choice? Kept for information until FOEN answers.",
+    "reason": "FOEN explained the difference: its modelling of construction changed over the years. Kept for information.",
     "url": "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/6"
   },
   "related": [],
@@ -32,7 +37,7 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/6"
   ],
   "next": {
-    "action": "Ask BAFU whether the effluent treatment is a scope choice. Until FOEN answers, it stays recorded for information.",
+    "action": "Nothing to do for now. Look again when FOEN harmonises the concrete datasets.",
     "role": "maintainer"
   },
   "retained": [],

@@ -198,7 +198,12 @@
     "date": "2026-12-21",
     "url": "https://github.com/sentier-dev/sentier-bafu/issues/68"
   },
-  "repeated": null,
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/68#issuecomment-7949249748",
+    "result": "reproduced"
+  },
   "sent": null,
   "answer": null,
   "fixed_in": null,
@@ -206,8 +211,8 @@
   "related": [],
   "threads": [],
   "next": {
-    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
-    "role": "reviewer"
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
   },
   "retained": [],
   "notes": "Please compare the unrounded generation shares with the technology mapping and check how each supply mix was built. Geothermal omission is a hypothesis. Small gaps and differences across years need separate checks. Please avoid automatically rescaling the remaining suppliers.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
