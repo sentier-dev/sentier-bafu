@@ -120,9 +120,10 @@ beside them. Keep the folder together when passing it on.
 ## Labels: units and compartments
 
 The step gives the writers the labels of a declared table,
-`scripts/release_build/export_labels.toml`. A label is a name. No amount is multiplied,
-divided or dropped because of the table, and the manifest says so
-(`labels.amounts_converted: 0`).
+`scripts/release_build/export_labels.toml`. A label is a name, and no amount changes
+because of one. The ILCD file converts an amount in one case only, an input whose declared
+unit is another quantity than its supplier's (below). The manifest counts these
+(`labels.amounts_converted`).
 
 **Units.** One row per unit of the BAFU files (20 strings, two of them, `p` and `unit`, for
 one thing), with what the Brightway build writes and what each format is given:
@@ -139,12 +140,24 @@ one thing), with what the Brightway build writes and what each format is given:
 A unit that the table does not have and the JSON-LD writer does not know fails the openLCA
 and ILCD formats; the other formats are still written.
 
-**An input whose declared unit is another quantity than its supplier's** is written with
-the amount the database holds, in the supplier's unit, with the declared unit in the
-exchange's comment, and is listed in the manifest with the finding it belongs to. BAFU:2026
-v1 has one: `Electricity, from natural gas` (FI) declares 0.0156738 kWh of a dataset whose
-unit is MJ (finding F13). It is not converted and not dropped. 40 more inputs declare `m3`
-for a dataset in `Nm3`: the same quantity by the table, counted in the manifest.
+**An input whose declared unit is another quantity than its supplier's** carries the
+declared amount and unit in the exchange's comment and is listed in the manifest with the
+finding it belongs to. BAFU:2026 v1 has one: `Electricity, from natural gas` (FI) declares
+0.0156738 kWh of a dataset whose unit is MJ (finding F13). The formats write it differently:
+
+| Format | Written | What a program computes with |
+|---|---|---|
+| openLCA | 0.0156738 kWh, as declared | 0.0564 MJ: openLCA converts it (× 3.6) |
+| ILCD | 0.0564 MJ, the unit of the flow | 0.0564 MJ |
+| Brightway, SimaPro | 0.0156738, in the supplier's unit | 0.0156738 |
+
+So for this dataset, and for those that buy it, the openLCA and ILCD files give a higher
+result than the Brightway database of the same build. FOEN's results workbook converts it
+too. By finding F13 the label MJ is the error and 0.0156738 is right. The difference goes
+away when the unit of the supplier is corrected.
+
+40 more inputs declare `m3` for a dataset in `Nm3`: the same quantity by the table, counted
+in the manifest.
 
 **Compartments.** The elementary flows of the build carry the three-level compartments of
 the EF 3.1 flow list (`Emissions / Emissions to water / Emissions to fresh water`) or, for

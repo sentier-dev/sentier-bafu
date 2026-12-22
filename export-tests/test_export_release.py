@@ -812,7 +812,7 @@ def test_declared_unit_is_preserved_in_openlca_and_reconciled_to_ilcd_native_uni
             }
         ],
     }
-    # openLCA: the amount the database holds, in the supplier's unit, and a note beside it.
+    # openLCA: the amount the database holds, in the declared unit, and a note beside it.
     flow_id, process_id = step.olca_ids(step.NAMESPACE)
     archive = step.read_openlca(path(out, manifest, "openlca"))
     supply = archive["processes"][process_id((INVENTORY, "supply"))]
@@ -831,7 +831,7 @@ def test_declared_unit_is_preserved_in_openlca_and_reconciled_to_ilcd_native_uni
         restored[-1]["metadata"]["provenance"]["declared_units_of_another_quantity"][0]["finding"]
         == "F99"
     )
-    # Scores from the files equal Brightway's: nothing was converted on the way.
+    # SimaPro scores like Brightway. openLCA converts the declared unit, so its score differs.
     nodes = step.all_nodes(databases)
     name, _ = project(synthetic.with_a_declared_unit_of_another_quantity)
     expected = recompute.brightway(name, INVENTORY, CLIMATE)

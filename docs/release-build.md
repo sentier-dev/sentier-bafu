@@ -141,15 +141,17 @@ The last one is `Electricity, from natural gas` (FI), which takes 0.0156738 of
 dataset as it is. A tool that converts declared units would use 0.0564 (× 3.6). This is
 finding F13: the supplier is modelled per kWh and labelled MJ.
 
-Nothing converts that amount silently and nothing drops it:
+No step converts that amount silently and none drops it:
 
 - the **audit** lists every input whose declared unit is not its supplier's unit, sorted
   by the declared table (`scripts/release_build/export_labels.toml`) into the same quantity
   under another label, and another quantity. For the second kind it reads from the
   technosphere matrix the amount Brightway uses, and names the finding the input belongs
   to. One without a recorded finding is a finding of the audit, which fails a patched build;
-- the **export** writes the amount the database holds, in the supplier's unit, with the
-  declared unit in the exchange's comment, and lists the input in its manifest;
+- the **export** writes it to Brightway and SimaPro as the database holds it, to openLCA in
+  the declared unit and to ILCD converted to the flow's unit ([exports.md](exports.md) says
+  what that does to the results). Those files and SimaPro's carry the declared amount and
+  unit in the exchange's comment, and the export lists the input in its manifest;
 - the **manifest** carries the list (`declared_units`).
 
 When a patch corrects such an input or its supplier, the recorded difference no longer
