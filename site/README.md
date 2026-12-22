@@ -151,13 +151,13 @@ The stylesheet reads the colour from four tokens (`--index`, `--index-dark`, `--
 | the dark colour on the tint | 4.5 to 1 |
 | the soft colour on the dark colour (marks, never text) | 3 to 1 |
 
-The hue of the colour may not lie between 345 and 60 degrees, where amber and red-brown are: a reader would take the site's colour for a status. A grey passes, whatever its hue.
+The hue of the colour may not lie between 345 and 60 degrees, where amber and red-brown are, or between 90 and 170 degrees, where the green of "good" is: a reader would take the site's colour for a status. A grey passes, whatever its hue.
 
 ### Why the frame is as it is
 
 **One frame, every site.** Every Sentier site is built from the same files (`site/shared-sets.json`); today the BAFU and the AGRIBALYSE sites take them, and a new site takes them with `scripts/shared_files.py` rather than editing its own copy. A change to a shared file changes every site that takes it. It is made here, in a pull request with its test, and each sibling takes it in a pull request of its own (`scripts/shared_files.py`). A restyle of one copy is a restyle of all of them.
 
-**An index colour for each site.** Readers move between the sites, and the sites look alike on purpose. The index colour is the one thing that tells them which dataset they are on (above). It is outside the brand palette on purpose, and the build checks its contrast and its hue instead of leaving them to the eye. A site that sets none is in the brand's green.
+**An index colour for each site.** Readers move between the sites, and the sites look alike on purpose. The index colour is the one thing that tells them which dataset they are on (above). It is outside the brand palette on purpose, and the build checks its contrast and its hue instead of leaving them to the eye. Every Sentier site sets one, and `scripts/check_frame.py` fails for a site that sets none. The style sheet's own value, the brand's green, is also the green of "good", so a status would not stand out on such a site.
 
 **Three signals, the same on every site.** Amber for waiting, red-brown for failed, green for good. They carry a status and nothing else, they always come with words, and the index colour may never look like one of them. The tint of "good" stays green: a beige one would no longer read as good.
 

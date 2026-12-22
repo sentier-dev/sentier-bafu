@@ -49,7 +49,6 @@ WHY = (
 FRAME = re.compile(
     r"\.(?:masthead(?:-in)?|logo|site-name|has-index|nav|repo|footer(?:-[a-z]+)?)(?![\w-])"
 )
-GREEN = (90.0, 170.0)  # the hue of "good", in degrees
 WELL = 1.25  # the terminal against the stage around it, as a contrast ratio
 NARROW = 68.0  # rem: below this the masthead may take a second row
 
@@ -176,7 +175,8 @@ def check_shared(css, theme):
         wrong.append('the tint of "good" is not a colour (--good-tint)')
     else:
         degrees, strength = theme.hue(tint.lower())
-        if not (GREEN[0] <= degrees <= GREEN[1]) or strength < 0.05:
+        low, high = theme.GOOD_HUES
+        if not (low <= degrees <= high) or strength < 0.05:
             wrong.append(
                 f'the tint of "good" is {tint}, hue {degrees:.0f} degrees: it is not green, '
                 'and "good" must read as good'

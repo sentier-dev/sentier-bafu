@@ -103,6 +103,14 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory _site
 
 The build refuses to write anything while a record is invalid. `--offline` builds from the records alone; without it the build also reads the comment counts of the issues from GitHub. [site/README.md](site/README.md) describes the build.
 
+## Change a shared file
+
+The files listed in [`site/shared-sets.json`](site/shared-sets.json) are the frame and the code of every Sentier site. This repository is their source, and the other sites hold copies. So a change here reaches every Sentier site.
+
+- Change these files only in a pull request, never by a push to `main`, and ask the maintainer of the site to review it.
+- The other sites take the change with `python3 scripts/shared_files.py take`. Nobody edits a copy.
+- [site/README.md](site/README.md#why-the-frame-is-as-it-is) says why the frame is as it is, and which colours a site may set.
+
 ## Add or change a record
 
 - **A finding** is one file in [`community/findings/`](community/findings/README.md). A pull request that adds a finding adds that one file. Evidence is added with the commands `repeat`, `send`, `answer`, `fixed` and `close` of `scripts/community.py`; that README shows each of them. Nobody writes a status: it is computed from the evidence.
