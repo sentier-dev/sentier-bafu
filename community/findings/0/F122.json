@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F122",
+  "issue": 122,
+  "title": "Swiss organic green beans 433145 emit 0.000032308 kg water to air where irrigation implies 32.308 kg",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 433145,
+      "name": "Green beans organic, at farm",
+      "location": "CH"
+    }
+  ],
+  "scope": "Per kg of Swiss organic green beans.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The inventory buys 0.046154 m³ of sprinkler irrigation and returns 0.012892 m³ to water. Recorded evaporation is 3.2308E-05 kg. A 70% evaporation share implies a value one million times as large.",
+  "exposure": "The air flow would increase by about 32.3 kg/kg beans. The LCIA effect depends on whether the method characterises evaporation explicitly.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Compare Figure 30 of [Kägi et al. (2021), Life cycle assessment of tomatoes and green beans](https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf) with the Swiss integrated-production inventory 610107. Applying the same 70% evaporation share to 300 m³/ha and 6,500 kg/ha gives 300 / 6,500 × 1,000 × 0.70 = 32.308 kg/kg. The reconstructed balance leaves about 0.954 kg per kg for water retained in the product.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/122"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/122#issuecomment-7958301935",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check the direction of the m³-to-kg conversion and whether water embodied in the beans should be included separately.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
