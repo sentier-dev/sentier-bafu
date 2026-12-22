@@ -62,44 +62,31 @@ The BAFU terms at the top of the tag's notes. The site asks the reader to accept
 before it links a file. That question is a notice in the page, not a gate: the tag's page on
 GitHub lists the same files, and each downloads there, or by its address, without a question.
 A build without a tag keeps no export file. A format that is held back (`HELD_BACK` in
-`scripts/export_release.py`: today openLCA and ILCD, see below) is written and read back in
-every build and is not among the files a tag keeps.
+`scripts/export_release.py`: today none, see below) is written and read back in every build
+and is not among the files a tag keeps.
 
-## Formats that are held back
+## The direction of an exchange, and formats that are held back
 
-Two formats are written and read back in every build and are not among its files: openLCA
-and ILCD (`HELD_BACK` in `scripts/export_release.py`, each with its reason). Their files are
-set aside in `held-back/`, the manifest lists them under `held_back` and not under `files`,
-and a tag does not keep them.
+Brightway has one exchange type for emissions and for resources, and neither that type nor
+the sign of an amount says whether a flow enters or leaves a dataset. The inventory states
+it. The installer's step here keeps it on every exchange as `source_direction`
+(`bafu_brightway.build`), `scripts/release_build/interchange_rows.py` writes it into the
+openLCA and ILCD files, and the read-back of both compares every exchange with it: flow,
+amount, unit, supplier and direction. An inventory without the directions stops the export.
 
-- **openLCA.** The read-back compares the direction of every elementary exchange: an input
-  for a flow taken from nature (a flow whose declared section is "Resources"), an output for
-  every other. The writer marks every elementary exchange as an input, emissions too, so the
-  read-back finds a difference in every dataset that emits something. The file is the
-  database in every other respect the read-back compares.
-- **ILCD.** The read-back counts the datasets and searches each for the credit and the label.
-  It compares no exchange, so the manifest says `"counted"` for it, never `true`. Its writer
-  takes the direction of an exchange from the sign of its amount.
-
-The corrections are proposed upstream: for openLCA in
-[bw-interchange-export!15](https://gitlab.com/eos-lci/bw-interchange-export/-/merge_requests/15),
-for ILCD in [bw-ilcd-bridge!5](https://gitlab.com/eos-lci/bw-ilcd-bridge/-/merge_requests/5)
-(`HELD_BACK_FIX`). The reason a build records for a held-back format names that change and
-the version of the writer it ran (`held_reason`), and the notes of a tag print it, so a
-reader of a tag sees why a format is missing and what would bring it back.
-
-The list is strict. A format on it whose read-back compares every exchange and finds no
-difference fails the step, with the words to take it off the list. So when the writers are
-corrected and their pinned version moves, the build says so. A format that is held back
-fails no run by its differences: it is not offered.
+No format is held back today. The list is `HELD_BACK` in `scripts/export_release.py`: a
+format on it is written and read back in every build, its file is set aside in `held-back/`,
+the manifest lists it under `held_back` with the reason and not under `files`, and a tag does
+not keep it. The list is strict. A format on it whose read-back compares every exchange and
+finds no difference fails the step, with the words to take it off the list.
 
 ## What it writes
 
 | File | For | Read with |
 |---|---|---|
 | `<name>.bw2package` | Brightway | `bw2io.BW2Package.import_file(path)` |
-| `held-back/<name>-openlca.zip` | openLCA | its JSON-LD import. Held back: see below |
-| `held-back/<name>-ilcd.zip` | ILCD readers | written by the same call; counted, not compared. Held back |
+| `<name>-openlca.zip` | openLCA | its JSON-LD import |
+| `<name>-ilcd.zip` | ILCD readers | written by the same call |
 | `<name>-simapro.csv` | SimaPro | its CSV import |
 | `<name>-ecospold1.zip` | readers of ecoSpold v1, the BAFU format | an EcoSpold 1 import; `bafu-fixes` reads the files too |
 | `MODIFICATIONS.md`, `MODIFICATIONS.json` | everyone | the record of modifications |
@@ -133,9 +120,10 @@ beside them. Keep the folder together when passing it on.
 ## Labels: units and compartments
 
 The step gives the writers the labels of a declared table,
-`scripts/release_build/export_labels.toml`. A label is a name. No amount is multiplied,
-divided or dropped because of the table, and the manifest says so
-(`labels.amounts_converted: 0`).
+`scripts/release_build/export_labels.toml`. A label is a name, and no amount changes
+because of one. The ILCD file converts an amount in one case only, an input whose declared
+unit is another quantity than its supplier's (below). The manifest counts these
+(`labels.amounts_converted`).
 
 **Units.** One row per unit of the BAFU files (20 strings, two of them, `p` and `unit`, for
 one thing), with what the Brightway build writes and what each format is given:
@@ -152,12 +140,24 @@ one thing), with what the Brightway build writes and what each format is given:
 A unit that the table does not have and the JSON-LD writer does not know fails the openLCA
 and ILCD formats; the other formats are still written.
 
-**An input whose declared unit is another quantity than its supplier's** is written with
-the amount the database holds, in the supplier's unit, with the declared unit in the
-exchange's comment, and is listed in the manifest with the finding it belongs to. BAFU:2026
-v1 has one: `Electricity, from natural gas` (FI) declares 0.0156738 kWh of a dataset whose
-unit is MJ (finding F13). It is not converted and not dropped. 40 more inputs declare `m3`
-for a dataset in `Nm3`: the same quantity by the table, counted in the manifest.
+**An input whose declared unit is another quantity than its supplier's** carries the
+declared amount and unit in the exchange's comment and is listed in the manifest with the
+finding it belongs to. BAFU:2026 v1 has one: `Electricity, from natural gas` (FI) declares
+0.0156738 kWh of a dataset whose unit is MJ (finding F13). The formats write it differently:
+
+| Format | Written | What a program computes with |
+|---|---|---|
+| openLCA | 0.0156738 kWh, as declared | 0.0564 MJ: openLCA converts it (× 3.6) |
+| ILCD | 0.0564 MJ, the unit of the flow | 0.0564 MJ |
+| Brightway, SimaPro | 0.0156738, in the supplier's unit | 0.0156738 |
+
+So for this dataset, and for those that buy it, the openLCA and ILCD files give a higher
+result than the Brightway database of the same build. FOEN's results workbook converts it
+too. By finding F13 the label MJ is the error and 0.0156738 is right. The difference goes
+away when the unit of the supplier is corrected.
+
+40 more inputs declare `m3` for a dataset in `Nm3`: the same quantity by the table, counted
+in the manifest.
 
 **Compartments.** The elementary flows of the build carry the three-level compartments of
 the EF 3.1 flow list (`Emissions / Emissions to water / Emissions to fresh water`) or, for
@@ -237,8 +237,8 @@ datasets, 420,063 exchanges, 1,927 elementary flows in use):
 | File | Size | Read back |
 |---|---:|---|
 | `bafu-2026-v1-patched.bw2package` | 16.1 MB | every node of the three databases equal to the database; credit and label in the metadata |
-| `bafu-2026-v1-patched-openlca.zip` | 48.3 MB | 11,947 processes and 13,874 flows; every exchange with its flow, unit, provider and amount; credit and label in every process. In that run the direction of an exchange was not yet compared; since 20 November 2026 it is, and the file is held back |
-| `bafu-2026-v1-patched-ilcd.zip` | 54.8 MB | 11,947 process datasets counted; the credit and the label searched in each. Not compared exchange by exchange; held back |
+| `bafu-2026-v1-patched-openlca.zip` | 48.3 MB | 11,947 processes and 13,874 flows; every exchange with its flow, unit, provider and amount; credit and label in every process. In that run the direction of an exchange was not yet compared; it is now |
+| `bafu-2026-v1-patched-ilcd.zip` | 54.8 MB | 11,947 process datasets counted; the credit and the label searched in each. Now every exchange is compared too |
 | `bafu-2026-v1-patched-simapro.csv` | 50.9 MB | 11,947 processes; 114,291 input rows, each resolving to one product; 293,747 elementary rows with section, name, subcompartment, unit and amount |
 | `bafu-2026-v1-patched-ecospold1.zip` | 46.8 MB | 11,947 files, one for every dataset of the database; each valid EcoSpold 1, with the label and the credit; with those taken off, each equal to the file the patch run wrote (267 MB in all, fingerprint `f08a6b23…0978`) |
 | `MODIFICATIONS.json`, `MODIFICATIONS.md` | 4.3 MB, 19 kB | |
@@ -259,8 +259,6 @@ Read these before relying on a file. Each is pinned by a test in `export-tests/`
   subcompartments. They do not merge with EF 3.1 or with a tool's reference flows.
 - **Units and flow properties are the file's own**, with minted ids. Imported into an
   openLCA database that has reference data, they sit beside it.
-- **Every elementary exchange is written as an input** in the JSON-LD, emissions too. The
-  read-back finds it, and the openLCA file is held back for it (see above).
 - **An activity with a second product** is written as an allocated co-product, where
   Brightway credits the second product against its other producer. Scores differ. The
   BAFU:2026 v1 files have none: every dataset has one reference product and no co-product.

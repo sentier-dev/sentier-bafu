@@ -564,47 +564,37 @@ class WholePath(unittest.TestCase):
             {kind: check["passed"] for kind, check in manifest["checks"].items()},
             {
                 "brightway": True,
-                # The JSON-LD writer marks emissions as inputs; the read-back says so.
-                "openlca": False,
+                "openlca": True,
                 "ilcd": True,
                 "simapro": True,
                 "ecospold1": True,
             },
         )
-        # The two formats that are held back are set aside and are not among the files.
-        self.assertEqual(
-            {kind: entry["status"] for kind, entry in manifest["formats"].items()},
-            {
-                "brightway": "completed",
-                "openlca": "held back",
-                "ilcd": "held back",
-                "simapro": "completed",
-                "ecospold1": "completed",
-            },
-        )
-        self.assertEqual(sorted(manifest["held_back"]), ["ilcd", "openlca"])
-        self.assertTrue(
-            all("wrong direction" in line for line in manifest["checks"]["openlca"]["problems"])
-        )
-        self.assertFalse({"openlca", "ilcd"} & set(manifest["files"]))
-        held = self.out / "exports" / "patched" / "held-back"
-        self.assertEqual(
-            sorted(path.name for path in held.iterdir()),
-            sorted(entry["name"] for entry in manifest["held_back"].values()),
-        )
+        # Both openLCA files state every direction as the inventory does, so none is held back.
+        self.assertEqual({entry["status"] for entry in manifest["formats"].values()}, {"completed"})
+        self.assertEqual(manifest["held_back"], {})
+        self.assertFalse((self.out / "exports" / "patched" / "held-back").exists())
         self.assertEqual(manifest["label"], "Modified Data")
         self.assertEqual(manifest["counts"]["activities"], 8)
         self.assertEqual(manifest["counts"]["datasets_matched_to_the_record"], 8)
-        self.assertEqual(manifest["labels"]["amounts_converted"], 0)
+        # The tomato process declares 0.5 kWh of heat. ILCD expresses it in its supplier's MJ.
+        self.assertEqual(manifest["labels"]["amounts_converted"], 1)
+        self.assertEqual(manifest["openlca"]["ilcd_native_unit_conversions"], 1)
         (row,) = manifest["declared_units"]["another_quantity_written_as_built"]
         self.assertEqual(
-            (row["dataset"], row["finding"], row["amount_as_built"]), ("syn-tomatoes", "F900", 0.5)
+            (row["dataset"], row["supplier"], row["finding"]), ("syn-tomatoes", "syn-old", "F900")
+        )
+        self.assertEqual(
+            (row["amount_as_built"], row["declared_unit"], row["supplier_unit"]),
+            (0.5, "kilowatt hour", "megajoule"),
         )
         names = {entry["name"] for entry in manifest["files"].values()}
         self.assertEqual(
             names,
             {
                 "bafu-2026-v1-patched.bw2package",
+                "bafu-2026-v1-patched-openlca.zip",
+                "bafu-2026-v1-patched-ilcd.zip",
                 "bafu-2026-v1-patched-simapro.csv",
                 "bafu-2026-v1-patched-ecospold1.zip",
                 "MODIFICATIONS.json",
@@ -748,17 +738,14 @@ class WholePath(unittest.TestCase):
             exports["read_back_matches"],
             {
                 "brightway": True,
-                "openlca": False,
-                "ilcd": "counted",
+                "openlca": True,
+                "ilcd": True,
                 "simapro": True,
                 "ecospold1": True,
             },
         )
-        self.assertEqual(sorted(exports["held_back"]), ["ilcd", "openlca"])
-        self.assertGreater(exports["held_back"]["openlca"]["differences"], 0)
-        self.assertEqual(exports["held_back"]["ilcd"]["differences"], 0)
-        self.assertFalse({"openlca", "ilcd"} & {entry["kind"] for entry in exports["files"]})
-        self.assertEqual(manifest["status"], "completed", "a held-back format fails no run")
+        self.assertEqual(exports["held_back"], {})
+        self.assertLessEqual({"openlca", "ilcd"}, {entry["kind"] for entry in exports["files"]})
         self.assertIs(exports["published"], False)
         listed = {entry["name"]: entry["sha256"] for entry in exports["files"]}
         sums = (self.out / "exports" / "patched" / "SHA256SUMS").read_text().splitlines()

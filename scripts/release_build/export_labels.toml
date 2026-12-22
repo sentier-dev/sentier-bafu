@@ -3,7 +3,8 @@
 #
 # A row changes a LABEL only. No amount is multiplied, divided or dropped because of this
 # file: `per_reference` is written here so that two labels can be compared (is `kWh` the
-# same amount as `MJ`? no), never to convert. The export step (scripts/export_release.py)
+# same amount as `MJ`? no), never to convert. The ILCD file converts the inputs listed at
+# the end of this file, with the factors of its own writer. The export step (scripts/export_release.py)
 # and the audit (scripts/release_build/audit_brightway.py) both read this file, and a test
 # exports one dataset per unit and reads the label back from every format.
 #
@@ -289,8 +290,9 @@ simapro = "Economic issues"
 # Technosphere inputs whose declared unit is another quantity or magnitude than the unit of
 # the dataset that supplies them. The Brightway build links an input to its supplier by the
 # supplier's number and uses the amount as written, whatever the two unit labels say. The
-# audit lists every such input and the export writes it as built, with the declared unit
-# beside it. Each one belongs to a finding; one without a row here is a finding of the audit.
+# audit lists every such input. The export writes it as built to Brightway and SimaPro, in the
+# declared unit to openLCA, and converted to the flow's unit to ILCD. Each one belongs to a
+# finding; one without a row here is a finding of the audit.
 #   supplier        the supplying dataset: its number in BAFU's release and its code (the
 #                   part of its file name after `process_`)
 #   declared        the unit the input declares, in the Brightway spelling
