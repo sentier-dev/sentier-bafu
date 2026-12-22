@@ -21,7 +21,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import community  # noqa: E402
@@ -29,14 +29,16 @@ import github_api  # noqa: E402
 import last_run  # noqa: E402
 import triage  # noqa: E402
 from sitebuild import review as sitebuild_review  # noqa: E402
-from sitebuild import beforeafter, contributions, data, findings, lastrun, overview, pages, prose, shell, status, theme  # noqa: E402
+from sitebuild import beforeafter, cases, contributions, data, findings, lastrun, overview, pages, prose, quality, shell, status, theme  # noqa: E402
 from sitebuild.text import esc, plural  # noqa: E402,F401
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORD_PAGES = {"community/findings": "findings", "community/contributions": "contributions"}
 RECORD_FILE = re.compile(r"community/(findings|contributions)/(?:[^/]+/)*([FC][0-9]+)\.json")
-# <!-- findings-list --> or <!-- generated: findings-list -->, alone in a paragraph or not.
-MARKER = re.compile(r"<p>\s*<!--\s*(?:generated:\s*)?([a-z][a-z-]*)\s*-->\s*</p>|<!--\s*(?:generated:\s*)?([a-z][a-z-]*)\s*-->")
+# <!-- findings-list --> or <!-- generated: findings-list -->, alone in a paragraph or not. A
+# block may take one word after its name: <!-- generated: last-run 4.0 -->.
+_MARK = r"<!--\s*(?:generated:\s*)?([a-z][a-z-]*)(?:\s+([A-Za-z0-9][A-Za-z0-9._-]*))?\s*-->"
+MARKER = re.compile(rf"<p>\s*{_MARK}\s*</p>|{_MARK}")
 COUNT = re.compile(r"<!--\s*(?:generated:\s*)?count:([a-z:-]+)\s*-->")
 # A block that opens its page: what precedes it and the block itself stand above the page's two
 # columns, over the full width; "On this page" begins below it.
@@ -44,6 +46,8 @@ OPENING = {"last-run"}
 # The blocks that show a release build. A site none of whose pages asks for one reads no run.
 RUN_BLOCKS = re.compile(r"<!--\s*(?:generated:\s*)?(?:last-run|build-files)\s*-->")
 WALK_BLOCK = re.compile(r"<!--\s*(?:generated:\s*)?last-run\s*-->")
+# A run of the same workflow that a page names (last_run.of): one release of several, say.
+NAMED_RUN = re.compile(r"<!--\s*(?:generated:\s*)?last-run\s+([A-Za-z0-9][A-Za-z0-9._-]*)\s*-->")
 OPENING_END = "<!-- end of the opening -->"
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
@@ -69,7 +73,8 @@ def build_date():
 class Site:
     def __init__(self, out, source_repository=None, source_ref=None, preview_url=None,
                  issues_snapshot=None, offline=False, require_issues=False, root=ROOT,
-                 last_run_snapshot=None, built_by=None):
+                 last_run_snapshot=None, built_by=None, inventory_archive=None, measure_inventory=False,
+                 named_run_snapshots=None):
         self.out = Path(out)
         self.root = Path(root)
         # A record that `community.py check` refuses must not be built into a page either.
@@ -150,6 +155,28 @@ class Site:
                 raise ValueError('a page shows the last run, and site/config.json has no "run" that says which workflow')
             self.run_reader = last_run
             self.last_run = last_run.load(self.built_by, self.run, last_run_snapshot, offline)
+            if self.last_run:
+                for record in (self.last_run, self.last_run.get("of_tag")):
+                    if record and not record.get("diagnostics"):
+                        lastrun.add_reviewed_steps(self, record)
+        # The runs a page names, <!-- generated: last-run NAME -->: runs of the same workflow
+        # that keep their files in an artifact of their own (last_run.of), read as the last run is.
+        named = sorted({
+            name for doc in self.docs for source in [doc["source"], *doc.get("also", [])]
+            if (self.root / source).is_file() for name in NAMED_RUN.findall((self.root / source).read_text())
+        })
+        snapshots = dict(named_run_snapshots or {})
+        if set(snapshots) - set(named):
+            raise ValueError("a record is given for a run that no page names: " + ", ".join(sorted(set(snapshots) - set(named))))
+        if named and self.run is None:
+            raise ValueError('a page shows a run, and site/config.json has no "run" that says which workflow')
+        self.named_runs = {
+            name: last_run.load(self.built_by, last_run.of(self.run, name), snapshots.get(name), offline) for name in named
+        }
+        if named:
+            self.run_reader = last_run
+        self.quality = quality.measure(self, inventory_archive, measure_inventory and not offline) if self.config.get("inventory_quality") else None
+        self.build_views, self.build_sections = shell.build_views(self)
         self.built = build_date()
         self.revision = revision(self.root)
         self.written = set()
@@ -190,8 +217,18 @@ class Site:
 
     # ------------------------------------------------------------------ helpers
 
+    def finding_submission(self, dataset=None):
+        """Use this project's public intake, or prefill its GitHub issue template."""
+        override = self.config.get("finding_submission_url")
+        if override:
+            if urlsplit(override).scheme != "https" or not urlsplit(override).hostname:
+                raise ValueError("finding_submission_url must be a public HTTPS address")
+            return override
+        url = f"{self.repo}/issues/new?template={self.finding_form}"
+        return f"{url}&dataset={quote(dataset)}" if dataset else url
+
     def label(self, stage):
-        return community.status_label(stage, self.provider)
+        return status.display_label(stage, self.provider)
 
     def release_name(self, rid):
         names = {r["id"]: r["name"] for r in self.records_config["releases"]}
@@ -313,6 +350,12 @@ class Site:
         """What a prose page can ask for with a marker, <!-- name -->; listed in site/README.md.
         (function, takes the full width of the page)."""
         return {
+            "source-register": (lambda: cases.source_list(self), True),
+            "inventory-quality": (lambda: quality.detail(self), True),
+            "inventory-quality-summary": (lambda: quality.overview(self), False),
+            "build-case-register": (lambda: cases.build_register(self), False),
+            "case-datasets": (lambda: cases.dataset_list(self), True),
+            "case-register": (lambda: cases.case_list(self), True),
             "findings-list": (lambda: findings.findings_list(self, up), True),
             "contributions-list": (lambda: contributions.contributions_list(self, up), True),
             "feedback-lists": (lambda: pages.feedback_lists(self, up), True),
@@ -323,6 +366,7 @@ class Site:
             "patch-table": (lambda: pages.patch_table(self, up), False),
             "last-run": (lambda: lastrun.last_run(self, up), False),
             "build-files": (lambda: lastrun.packages(self, up), False),
+            "verified-build-summary": (lambda: lastrun.verified_summary(self), False),
             "data-files": (lambda: pages.data_files(self, up), False),
             "lookup": (lambda: shell.lookup(self, up), False),
         }
@@ -360,7 +404,12 @@ class Site:
 
         def block(match):
             nonlocal wide
-            name = match.group(1) or match.group(2)
+            name, word = match.group(1, 2) if match.group(1) else match.group(3, 4)
+            if word is not None:  # only the last run takes a word: the name of a run of its workflow
+                if name != "last-run" or word not in self.named_runs:
+                    return match.group(0)
+                used.add(name)
+                return lastrun.last_run(self, up, word) + OPENING_END
             if name not in blocks:
                 return match.group(0)
             make, full = blocks[name]
@@ -392,17 +441,17 @@ class Site:
     def comparison_pages(self):
         """A page for what each run of the record compared, before and after (`before-after.json`
         of the run), and, where the run reviewed several pairs of builds, the page of that review
-        with a page for each pair: `{ids of the run on the page: {"compared", "review"}}`. They are
-        in no navigation: the step of the walk through the run leads to them, and they lead back."""
+        with access to each pair. The build step and the optional build navigation use
+        the resulting addresses."""
         record, found = self.last_run, {}
         if not record or record.get("state") != "read":
             return found
         back = self.walk_page
-        taken = {doc["page"] for doc in self.docs}
+        taken = {"index.html", *(doc["page"] for doc in self.docs)}
 
         def free(name):
             # a page of a run's comparison never stands in the place of a page of the site
-            if name in taken or name in self.pages:
+            if name in taken or self.out / name in self.written:
                 raise ValueError(f"What the run compared would be written over the page {name}")
             return name
 
@@ -414,23 +463,46 @@ class Site:
             where = (f"{back}#{ids}run-step-{step}" if step else back) if back else None
             label = f"Step {step} of the {lastrun.lower(lastrun.named(record))}" if step else "The run"
             walk = (where, label) if where else None
-            if data is not None:
-                name = free(f"{ids}before-after.html")
-                self.page(name, beforeafter.page(self, data, name, walk, current=back))
-                self.write_json(f"api/v1/{ids}before-after.json", data)
-                pages["compared"] = name
-            if index is None:
-                continue
-            # The pages of a review keep the names its index gives them, behind the run's ids.
-            named = {page: f"{ids}{page}" for page in run.get("pairs") or {}}
-            named["before-after.html"] = pages.get("compared")
-            shown = index | {"pairs": [pair | {"page": named.get(pair.get("page"))} for pair in index["pairs"]]}
-            name = free(f"{ids}review.html")
-            self.page(name, sitebuild_review.page(self, shown, name, walk, current=back))
-            self.write_json(f"api/v1/{ids}review.json", shown)
-            pages["review"] = name
+            diagnostics = run.get("diagnostics") if self.build_views else None
+            comparison = free(f"{ids}before-after.html") if data is not None or diagnostics is not None else None
+            embedded = ""
+            if index is not None:
+                named = {page: f"{ids}{page}" for page in run.get("pairs") or {}}
+                named["before-after.html"] = comparison
+                shown = index | {"pairs": [pair | {"page": named.get(pair.get("page"))} for pair in index["pairs"]]}
+                review_page = free(f"{ids}review.html")
+                review_json = f"api/v1/{ids}review.json"
+                self.write_json(review_json, shown)
+                if comparison and self.build_views:
+                    embedded = sitebuild_review.body(shown, said=lambda text: lastrun.inline(self, text, ""),
+                                                     file=review_json, embedded=True)
+                    self.write(review_page, shell.redirect(self, comparison, "the comparison review",
+                                                           fragments={"": "#review", "#notes": "#review-notes"}))
+                    pages["review"] = comparison + "#review"
+                elif self.build_views:
+                    primary = free(f"{ids}before-after.html")
+                    self.page(primary, sitebuild_review.page(self, shown, primary, walk, current=back,
+                                                             file=review_json))
+                    self.write(review_page, shell.redirect(self, primary, "the comparison review"))
+                    pages["review"] = primary
+                else:
+                    self.page(review_page, sitebuild_review.page(self, shown, review_page, walk, current=back))
+                    pages["review"] = review_page
+            if comparison:
+                from sitebuild.comparison import measured_sets
+                case_sets = measured_sets(self, run, data, diagnostics) if comparison == "before-after.html" else None
+                if case_sets:
+                    self.write_json("api/v1/case-comparisons.json", case_sets)
+                self.page(comparison, beforeafter.page(self, data, comparison, walk, current=back,
+                                                       review_section=embedded, diagnostics=diagnostics, case_sets=case_sets))
+                if data is not None:
+                    self.write_json(f"api/v1/{ids}before-after.json", data)
+                if diagnostics:
+                    self.write(free(f"{ids}diagnostics.html"), shell.redirect(self, comparison, "build-step diagnostics",
+                                                                              fragments={"": "#diagnostics"}))
+                pages["compared"] = comparison
             for page, pair in (run.get("pairs") or {}).items():
-                self.page(free(named[page]), beforeafter.page(self, pair, named[page], (name, "The review"), current=back))
+                self.page(free(named[page]), beforeafter.page(self, pair, named[page], (pages["review"], "The review"), current=back))
                 self.write_json(f"api/v1/{named[page].removesuffix('.html')}.json", pair)
         return found
 
@@ -446,13 +518,15 @@ class Site:
         self.copy(self.root / "site/style.css", "style.css")
         (out / ".nojekyll").touch()
 
-        self.page("index.html", self.overview())
-        # The pages of what a run compared come first: the walk through the run leads to them.
+        # The overview and the walk through the run link to the comparison when it exists.
         self.compared = self.comparison_pages()
+        self.page("index.html", self.overview())
         for doc in self.docs:
             self.page(doc["page"], self.document(doc))
         for f in self.triage["findings"]:
             self.page(f'findings/{f["id"]}.html', self.finding_page(f), f["changed"])
+        if self.config.get("case_review"):
+            cases.write(self)
         self.write_json("findings/index.json", findings.list_index(self), one_per_line="rows")
         for c in self.contributions:
             self.page(f'contributions/{c["id"]}.html', self.contribution_page(c))
@@ -478,15 +552,19 @@ class Site:
         # GitHub Pages serves 404.html for any missing address, so its links start at the root.
         self.write("404.html", shell.not_found(self))
         data.write_data(self)
+        if self.quality:
+            self.write_json("api/v1/inventory-quality.json", self.quality)
         if self.last_run is not None:
-            self.write_json("api/v1/last-run.json", lastrun.public_record(self.last_run, self))
+            self.write_json(lastrun.record_file(), lastrun.public_record(self.last_run, self))
+        for name, record in self.named_runs.items():
+            self.write_json(lastrun.record_file(name), lastrun.public_record(record, self))
         self.write("sitemap.xml", pages.sitemap(self))
 
         for page, source in self.site_links.items():
             if not (out / page).is_file() or (out / page) not in self.written:
                 raise ValueError(f"{source} links to {page}, which the site does not have")
         # A file handed out only after the question is never reachable from the site without it.
-        if self.last_run is not None and (found := lastrun.direct_links(self, out)):
+        if (self.last_run is not None or self.named_runs) and (found := lastrun.direct_links(self, out)):
             raise ValueError(
                 "The built site leads to a file around the question that hands it out: "
                 + "; ".join(f"{page}: {address}" for page, address in found[:5])
@@ -501,6 +579,8 @@ class Site:
         print(f"Built {self.dataset}: {len(self.pages)} pages in {out}")
         if self.last_run is not None:
             print(self.run_reader.said(self.last_run))
+        for name, record in self.named_runs.items():
+            print(f"{name}: {self.run_reader.said(record)}")
         # For maintainers, in the build log only: a public page does not name labels.
         differences = self.triage["label_differences"]
         if differences:
@@ -516,9 +596,18 @@ class Site:
 
 
 def build(out, source_repository=None, source_ref=None, preview_url=None, issues_snapshot=None,
-          offline=False, require_issues=False, root=ROOT, last_run_snapshot=None, built_by=None):
+          offline=False, require_issues=False, root=ROOT, last_run_snapshot=None, built_by=None, inventory_archive=None, measure_inventory=False,
+          named_run_snapshots=None):
     Site(out, source_repository, source_ref, preview_url, issues_snapshot, offline, require_issues, root,
-         last_run_snapshot, built_by).build()
+         last_run_snapshot, built_by, inventory_archive, measure_inventory, named_run_snapshots).build()
+
+
+def named_snapshot(value):
+    """NAME=FILE, as --last-run-of takes it: (name, path)."""
+    name, sep, path = value.partition("=")
+    if not sep or not last_run.RUN_NAME.fullmatch(name) or not path:
+        raise argparse.ArgumentTypeError("give NAME=FILE, as 4.0=record.json")
+    return name, Path(path)
 
 
 if __name__ == "__main__":
@@ -531,9 +620,16 @@ if __name__ == "__main__":
     parser.add_argument("--offline", action="store_true", help="Do not read issues from GitHub")
     parser.add_argument("--require-issues", action="store_true", help="Fail when GitHub cannot be read")
     parser.add_argument("--last-run", type=Path, help="Record of the last build (JSON) instead of reading GitHub")
+    parser.add_argument("--last-run-of", type=named_snapshot, action="append", default=[], metavar="NAME=FILE",
+                        help="Record of the run a page names with <!-- generated: last-run NAME --> (JSON) "
+                             "instead of reading GitHub; repeatable")
+    parser.add_argument("--inventory-archive", type=Path, help="Assess these exact ecoSpold export bytes against the run digest")
+    parser.add_argument("--measure-inventory", action="store_true", help="Assess the matching tagged ecoSpold export for this build")
     parser.add_argument("--built-by", metavar="OWNER/NAME",
                         help="The repository whose workflow builds this copy: its builds are shown, "
                              "and a copy built by another repository than the site's own says so on every page")
     args = parser.parse_args()
     build(args.out, args.source_repository, args.source_ref, args.preview_url, args.issues,
-          args.offline, args.require_issues, last_run_snapshot=args.last_run, built_by=args.built_by)
+          args.offline, args.require_issues, last_run_snapshot=args.last_run, built_by=args.built_by,
+          inventory_archive=args.inventory_archive, measure_inventory=args.measure_inventory,
+          named_run_snapshots=dict(args.last_run_of))

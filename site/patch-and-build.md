@@ -2,6 +2,14 @@
 
 Every change that is proposed here is applied to a copy of the BAFU release, checked and built on GitHub, where anyone can follow it. This is the last build, as it happened.
 
+<!-- generated: verified-build-summary -->
+
+## Inventory checks
+
+<!-- generated: inventory-quality-summary -->
+
+<!-- generated: build-case-register -->
+
 <!-- generated: last-run -->
 
 ## Builds and tags
@@ -50,7 +58,7 @@ Everything is written to the folder `output/release-run`. That folder holds the 
 
 ## What works today
 
-**Works:** the import fixes and the community patches can be applied to the files of BAFU:2026 v1. The result is a patched copy of the release in the BAFU file format (ecoSpold v1), with a report of what each step changed. From that copy, one command of this repository builds a Brightway database, checks it, compares it with a database of the BAFU release, and writes files for Brightway, openLCA, ILCD and SimaPro, and the patched copy again as ecoSpold v1. Each file is read back. The files for Brightway, openLCA and SimaPro are compared with the database exchange by exchange. In the ILCD file the datasets are counted. The ecoSpold v1 files are compared with the files the patches were applied to: nothing differs but the label and the credit.
+**Works:** the import fixes and the community patches can be applied to the files of BAFU:2026 v1. The result is a patched copy of the release in the BAFU file format (ecoSpold v1), with a report of what each step changed. From that copy, one command of this repository builds a Brightway database, checks it, compares it with a database of the BAFU release, and writes files for Brightway, openLCA, ILCD and SimaPro, and the patched copy again as ecoSpold v1. Each file is read back. The ecoSpold v1 files are compared with the files the patches were applied to: nothing differs but the label and the credit.
 
 **Downloads:** from a tagged build, after a question that asks you to accept the BAFU Terms of Use. **Not checked yet:** no file has been opened in openLCA or in SimaPro; the checks read the files with separate programs.
 
@@ -58,7 +66,7 @@ The steps, from the files that an LCA tool can open back to the BAFU files:
 
 | Step | What happens | State |
 |---|---|---|
-| 7. Exports | Files for Brightway, openLCA, ILCD and SimaPro are written, and the patched copy again as ecoSpold v1, with the BAFU credit, the label *Modified Data* and the list of changes. Each file is read back. | Works for Brightway, SimaPro and ecoSpold v1, on your own machine and in the checks of this repository. The openLCA and ILCD files are written and held back: the openLCA file marks emissions as inputs, and the ILCD file is only counted, not compared. A tagged build keeps the other files, and this page asks you to accept the BAFU terms before it links one. |
+| 7. Exports | Files for Brightway, openLCA, ILCD and SimaPro are written, and the patched copy again as ecoSpold v1, with the BAFU credit, the label *Modified Data* and the list of changes. Each file is read back. | Works on your own machine and in the checks of this repository. A tagged build keeps the files, and this page asks you to accept the BAFU terms before it links one. |
 | 6. Checks | Each database is checked: the datasets and exchanges are counted, every input must be linked to its supplier, and every score is computed. The two databases are then compared, and each difference is traced to an import fix or a patch. | Works |
 | 5. Brightway database | Two Brightway databases are built, with the EF 3.1 impact methods: one of the BAFU release and one of the patched copy. | Works |
 | 4. Elementary flows | The BAFU elementary flows are linked to the flows that the impact methods use. The Brightway build does this with the Sentier mappings. Patch 0010 does it with links to Brightway Flows, and the build can follow those links too. A flow that names a country, such as *Water, CH*, takes the factor of that country in water use. | Two ways exist, and the build can use either. Measured on the BAFU release, the links of patch 0010 reach more flows (2,677 of 2,679, against 2,566), but 165 flows lose a factor, which moves the scores of most datasets in particulate matter, freshwater eutrophication, ecotoxicity and land use, nearly all of them downwards. The Sentier mappings stay the build's linking until those flows have factors. |

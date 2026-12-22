@@ -14,6 +14,7 @@ import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,7 +39,7 @@ except ModuleNotFoundError:
 try:
     import build_site
     from sitebuild import findings as findings_pages
-    from sitebuild import prose
+    from sitebuild import prose, status as site_status
 except ModuleNotFoundError:  # the markdown package is a site-build dependency only
     build_site = None
 spec = importlib.util.spec_from_file_location("check_site", ROOT / "scripts/check_site.py")
@@ -358,7 +359,7 @@ class SiteTests(unittest.TestCase):
                 page = self.out / f"datasets/{d['code']}.html"
                 self.assertTrue(page.is_file(), (f["id"], d["code"]))
                 links = {a.attrs.get("href") for a in parse(page).find_all("a")}
-                self.assertIn(f"../findings/{f['id']}.html", links, (f["id"], d["code"]))
+                self.assertIn(f"../cases/{f['id']}.html", links, (f["id"], d["code"]))
         # A dataset a finding only names (not its subject) is found too: F13 relabels 316743.
         self.assertIn("316743", (self.out / "datasets/316743.html").read_text())
 
@@ -366,7 +367,7 @@ class SiteTests(unittest.TestCase):
         for release in self.config["releases"]:
             page = parse(self.out / f"releases/{release['id']}.html")
             listed = {a.attrs["href"] for a in page.find_all("a", "record-title")}
-            expected = {f"../findings/{f['id']}.html" for f in self.findings if release["id"] in f["releases"]}
+            expected = {f"../cases/{f['id']}.html" for f in self.findings if release["id"] in f["releases"]}
             self.assertEqual(listed, expected, release["id"])
             self.assertIn(release["name"], page.find("h1").text())
 
@@ -402,7 +403,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn(202096, codes[19])   # an affected consumer
 
     def test_status_is_shown_in_words_never_as_a_key(self):
-        labels = {s["label"] for s in community.statuses("BAFU")}
+        labels = {site_status.display_label(s["key"], "BAFU") for s in community.STATUSES}
         listing = parse(self.out / "findings.html").find("ul", id="list")
         rows = listing.find_all("li", "record")
         self.assertTrue(rows)
@@ -414,7 +415,7 @@ class SiteTests(unittest.TestCase):
         for f in self.findings:
             page = parse(self.out / f"findings/{f['id']}.html")
             line = squash(page.find("p", "stage-line").text())
-            self.assertTrue(line.startswith(community.status_label(community.stage(f), "BAFU") + "."), f["id"])
+            self.assertTrue(line.startswith(site_status.display_label(community.stage(f), "BAFU") + "."), f["id"])
             self.assertNotIn("not-a-defect", page.find("main").text(), f["id"])
 
     def test_a_tracker_never_shows_a_step_as_done_without_evidence(self):
@@ -442,24 +443,27 @@ class SiteTests(unittest.TestCase):
             number = int(box.find("strong").text().replace(",", ""))
             href = box.attrs.get("href", "")
             if href:
-                shown[href.split("#stage-")[1]] = number
+                target = urlsplit(href)
+                self.assertEqual(target.path, "cases.html")
+                shown[parse_qs(target.query)["stage"][0]] = number
             else:
                 self.assertEqual(number, 0)
-        self.assertEqual(shown, {k: v for k, v in counts.items() if k in community.OPEN_STAGES or k == "fixed"})
+        self.assertEqual(shown, {site_status.display_label(k, "BAFU"): v for k, v in counts.items()
+                                 if k in community.OPEN_STAGES or k == "fixed"})
 
     def test_the_overview_claims_nothing_the_records_do_not_show(self):
         text = squash(parse(self.out / "index.html").find("main").text())
         for claim in ("repeated by a second person", "Every finding has", "each with evidence and named reviewers",
                       "apply the corrections", "Together", "next release", "promise", " will "):
             self.assertNotIn(claim, text)
-        self.assertIn("check each other's measurements and report the findings to BAFU", text)
-        self.assertIn("report the findings to BAFU. BAFU decides what it changes.", text)
+        self.assertIn("verify each other's findings and report them to BAFU", text)
+        self.assertIn("report them to BAFU. BAFU decides what it changes.", text)
         # Each thing is said once.
         self.assertEqual(text.count("BAFU decides what it changes"), 1)
         self.assertEqual(text.count("A different result is as useful as the same one"), 1)
 
     def test_the_path_has_the_same_five_steps_wherever_it_appears(self):
-        steps = ["Measured", "Repeated", "Reported to BAFU", "Answered by BAFU", "Resolved"]
+        steps = ["Identify", "Verify", "Reported to BAFU", "Answered by BAFU", "Resolved"]
 
         def names(page, cls):
             return [squash(n.children[0] if isinstance(n.children[0], str) else n.text())
@@ -471,8 +475,9 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(community.status_label("fixed", "BAFU"), "Resolved")
         index = parse(self.out / "index.html").find("main")
         sentences = [squash(n.text()) for n in index.find_all("span", "path-desc")]
-        self.assertEqual(sentences, ["Someone measures it on the BAFU files.", "A second person repeats the measurement.",
-                                     "The finding is reported to BAFU.", "If BAFU answers, its answer is recorded.", "A BAFU release covers the point."])
+        self.assertEqual(sentences, ["Record what you found in the original files.", "Someone else checks the finding on the same release.",
+                                     "The finding is reported to BAFU.", "If BAFU answers, its answer is recorded.",
+                                     "A BAFU release or file corrects the finding."])
         self.assertEqual(index.find("h2", id="how").text(), "How it works")
 
     def test_no_generated_page_frames_the_path_by_a_release_or_says_what_bafu_will_do(self):
@@ -570,8 +575,8 @@ class SiteTests(unittest.TestCase):
         self.assertEqual([a.attrs["href"] for a in primary], [f"{REPO}/issues/8"])
         # A finding that waits for a second measurement asks for one.
         waiting = parse(self.out / "findings/F19.html").find("main").text()
-        self.assertIn("Can you repeat this measurement?", waiting)
-        self.assertNotIn("Can you repeat this measurement?", page.find("main").text())
+        self.assertIn("Verify this finding", waiting)
+        self.assertNotIn("Verify this finding", page.find("main").text())
 
     def test_bafus_answer_is_set_apart_and_marked_as_a_summary(self):
         answer = parse(self.out / "findings/F1.html").find("section", "answer")
@@ -685,12 +690,22 @@ class SiteTests(unittest.TestCase):
         expected = {base + p.relative_to(self.out).as_posix() for p in self.real_pages()}
         self.assertEqual(listed, expected)
 
+    def test_project_can_choose_its_finding_intake(self):
+        from sitebuild import overview, pages
+        site = build_site.Site(self.out, root=DATA, offline=True)
+        self.assertIn("&dataset=example%20dataset", site.finding_submission("example dataset"))
+        site.config["finding_submission_url"] = "https://example.org/intake?kind=finding"
+        self.assertIn('href="https://example.org/intake?kind=finding"', overview.ways(site))
+        code, entry = next(iter(site.datasets.items()))
+        self.assertIn('href="https://example.org/intake?kind=finding"', pages.dataset_page(site, code, entry))
+
     def test_every_old_address_leads_to_a_page(self):
         old = {"import.html", "contribute.html", "testing.html", "terms.html", "application.html", "hackathon.html",
                "mapping-review.html", "consensus.html"}
         self.assertTrue(old <= set(self.config["redirects"]))
         for source, target in self.config["redirects"].items():
             page = parse(self.out / source)
+            self.assertIn(" + location.search + location.hash", (self.out / source).read_text())
             refresh = page.find("meta", http_equiv="refresh").attrs["content"]
             url = refresh.split("url=", 1)[1]
             landing = (self.out / source).parent / url
@@ -712,7 +727,7 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(local)
         for address in local:
             self.assertTrue(address.startswith(prefix), address)
-        self.assertEqual(page.find("form").attrs["action"], prefix + "findings.html")
+        self.assertEqual(page.find("form").attrs["action"], prefix + "cases.html")
         self.assertEqual(page.find("input").attrs["name"], "q")
 
     # ---- prose pages
@@ -772,8 +787,8 @@ class SiteTests(unittest.TestCase):
             # The status vocabulary names every status with the sentence that explains it.
             (root / "site/data.md").write_text("# X\n\n<!-- generated: status-vocabulary -->\n")
             words = parse(site.document(next(d for d in site.docs if d["source"] == "site/data.md"))).find("dl", "vocabulary")
-            self.assertEqual([squash(dt.text()) for dt in words.find_all("dt")], [x["label"] for x in community.statuses("BAFU")])
-            self.assertEqual([squash(dd.text()) for dd in words.find_all("dd")], [x["description"] for x in community.statuses("BAFU")])
+            self.assertEqual([squash(dt.text()) for dt in words.find_all("dt")], [site.label(x["key"]) for x in community.STATUSES])
+            self.assertEqual([squash(dd.text()) for dd in words.find_all("dd")], [site_status.description(x["key"], "BAFU") for x in community.STATUSES])
             (root / "site/data.md").write_text("# X\n\n<!-- count:no-such-number -->\n")
             with self.assertRaises(ValueError):
                 site.document(next(d for d in site.docs if d["source"] == "site/data.md"))
@@ -1069,7 +1084,7 @@ class ScaleTests(unittest.TestCase):
             self.assertLess((self.out / name).stat().st_size, 600_000, name)
         release = parse(self.out / "releases/2026-v1.html")
         more = [a.attrs["href"] for a in release.find_all("a", "arrow")]
-        self.assertIn("../findings.html?release=2026-v1#stage-filed", more)
+        self.assertIn("../cases.html?q=release-2026-v1&stage=Awaiting+verification", more)
         tally = {a.attrs["href"]: int(a.find("strong").text().replace(",", "")) for a in release.find("ul", "tally").find_all("a")}
         observed = [f for f in self.findings if "2026-v1" in f["releases"]]
         self.assertEqual(tally["#status-filed"], sum(community.stage(f) == "filed" for f in observed))

@@ -292,8 +292,8 @@ class SiblingSite(unittest.TestCase):
     def test_a_providers_name_takes_the_article_it_needs(self):
         self.assertEqual((community.with_article("BAFU"), community.with_article("ADEME")), ("A BAFU", "An ADEME"))
         # A release is the database's: "An AGRIBALYSE release", whatever the office is called.
-        self.assertIn("An AGRIBALYSE release covers the point.", self.pages["index.html"])
-        self.assertIn("An AGRIBALYSE release covers this point", self.pages["about/data.html"])
+        self.assertIn("An AGRIBALYSE release or file corrects the finding.", self.pages["index.html"])
+        self.assertIn("The record identifies the published AGRIBALYSE release or file", self.pages["about/data.html"])
         for name, text in self.pages.items():
             self.assertNotIn("A ADEME", text, name)
 
