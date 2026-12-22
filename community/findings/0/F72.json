@@ -1,0 +1,69 @@
+{
+  "schema": 2,
+  "id": "F72",
+  "issue": 72,
+  "title": "Four ground- and water-source heat inventories use air-source treatment 364654",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 228502,
+      "name": "Heat, residential, by transfer of geothermal heat using ground source heat pump using electricity from grid",
+      "location": "CH"
+    },
+    {
+      "code": 230028,
+      "name": "Heat, residential, by transfer of geothermal heat using ground source heat pump using electricity from Solar PV (CH)",
+      "location": "CH"
+    },
+    {
+      "code": 506782,
+      "name": "Heat, residential, by transfer of geothermal heat using water source heat pump using electricity from grid",
+      "location": "CH"
+    },
+    {
+      "code": 572080,
+      "name": "Heat, residential, by transfer of geothermal heat using water source heat pump using electricity from Solar PV (CH)",
+      "location": "CH"
+    },
+    {
+      "code": 364654,
+      "name": "Treatment of heat pump 10 kW production for air source heat pump system",
+      "location": "CH"
+    },
+    {
+      "code": 266108,
+      "name": "Treatment of heat pump 10 kW production for ground source heat pump system",
+      "location": "CH"
+    },
+    {
+      "code": 330004,
+      "name": "Treatment of heat pump 10 kW production for water source heat pump system",
+      "location": "CH"
+    }
+  ],
+  "scope": "Residential heat in Switzerland, 1 MJ delivered, with grid or solar PV electricity.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "228502 and 230028 buy ground-source equipment 580038. 506782 and 572080 buy water-source equipment 359884. All four buy treatment of an air-source system (364654) at 6.614 × 10⁻⁷ units per MJ, equal to the equipment count. Ground treatment 266108 and water treatment 330004 exist but have no direct consumers by exchange number.",
+  "exposure": "With the current treatment inventories, relinking alone would add (585.3 − 0.5) × 6.614 × 10⁻⁷ = 0.387 g of polyethylene disposal per MJ of ground-source heat, or 0.395 g/MJ for water-source heat. These are conditional quantities.",
+  "method": "The [original BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) was checked against [Sentier’s SHA-256](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Read the production and treatment exchange numbers, names and amounts side by side. Reverse-search all technosphere inputs for the three treatment numbers. Compare polyethylene incineration (275730) per unit. The air, ground and water treatments specify 0.5, 585.3 and 597.1 kg respectively. The two air-source heat datasets 302687 and 513556 also use 364654.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-21",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/72"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please verify whether the collector was intentionally excluded at end of life. If the full system is treated, match production and treatment technology. Check the [collector design](https://github.com/sentier-dev/sentier-bafu/issues/71) first, since the ground and water treatments may also include both designs. A direct relink could overstate disposal.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
