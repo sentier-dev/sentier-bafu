@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F131",
+  "issue": 131,
+  "title": "Swiss district heat 548977 buys 0.081363 kWh of wood cogeneration electricity in place of heat",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 548977,
+      "name": "District heat, at consumer, swiss average, economic allocation",
+      "location": "CH"
+    },
+    {
+      "code": 383846,
+      "name": "District heat, at consumer, swiss average, allocation exergy",
+      "location": "CH"
+    }
+  ],
+  "scope": "1 MJ of district heat delivered to a Swiss consumer.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The economic mix buys 0.081363 kWh of wood cogeneration electricity from 598783. The exergy mix has 0.081363 MJ of wood cogeneration heat instead. The wood-specific economic inventory 602254 identifies heat supplier 567895.",
+  "exposure": "Substituting the heat supplier with the same numerical quantity lowers estimated GWP100 from 26.22 to 22.13 g CO₂-eq/MJ and Ecological Scarcity from 55.92 to 40.05 UBP/MJ.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Sum the heat purchases in 548977, excluding the separate district heat transport service. They total 1.028417 MJ. Adding 0.081363 MJ gives 1.109780 MJ, matching 383846. [Kägi et al. (2021), Figure 81](https://www.bafu.admin.ch/dam/fr/sd-web/nvfAUu7H1nBr/life-cycle-inventories-of-heating.pdf#page=91) supports about 0.0814 MJ of wood heat per MJ delivered.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/131"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please check the product link in 548977. The evidence supports replacing 598783 with 567895 and changing the unit to MJ while retaining 0.081363. This is a supplier selection issue, so converting the electricity amount by 3.6 would not reproduce the documented heat share.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
