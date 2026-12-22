@@ -25,6 +25,6 @@ A status says how far a finding has come on its way to FOEN. Each finding's page
 
 - **What counts as a finding.** Something observed in files that FOEN published, in a way that a second person can check. A mapping, a model, a rebuilt inventory or a method variant is a [contribution](contributions.md), not a finding.
 - **What is quoted.** Dataset codes, names and single values. Text from the LCI reports of the BAFU database is not reproduced (the BAFU Terms of Use, clause 4; see [data and terms](../docs/terms-of-use.md)).
-- **Numbers.** A finding keeps its number. From F48 on, the number of a finding is the number of its GitHub issue. Lower numbers follow an older numbering shared with lci-bafu-catalog, a separate public project that imports the same release. Some findings were first discussed there, and their pages link to that discussion.
+- **Numbers.** A finding keeps its number. From F48 on, the number of a finding is the number of its GitHub issue. Lower numbers follow an older numbering shared with lci-bafu-catalog, a separate public project that imports the same release. Some findings were first discussed there, and their pages link to that discussion. Since 22 December 2026 all findings are discussed here.
 
 Found something in the data, or want to verify one? [Take part](take-part.md) explains how.
