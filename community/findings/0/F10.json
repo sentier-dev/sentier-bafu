@@ -25,7 +25,12 @@
   },
   "repeated": null,
   "sent": null,
-  "answer": null,
+  "answer": {
+    "date": "2026-10-12",
+    "outcome": "explained",
+    "summary": "FOEN said that the dataset is left empty because the database cuts off the burdens of end-of-life treatment there, as it does for composting.",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/3#issuecomment-7949224085"
+  },
   "fixed_in": null,
   "closed": null,
   "related": [
@@ -35,7 +40,7 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/11"
   ],
   "next": {
-    "action": "Ask BAFU for the missing cumulative flows or the dataset's retirement.",
+    "action": "Suggest to FOEN, with the next batch, that 196588 gives this reason in its comment, as 509472 does.",
     "role": "maintainer"
   },
   "retained": [

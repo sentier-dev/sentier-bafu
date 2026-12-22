@@ -28,7 +28,12 @@
     "date": "2026-12-21",
     "url": "https://github.com/sentier-dev/sentier-bafu/issues/66"
   },
-  "repeated": null,
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/66#issuecomment-7949248637",
+    "result": "reproduced"
+  },
   "sent": null,
   "answer": null,
   "fixed_in": null,
@@ -36,8 +41,8 @@
   "related": [],
   "threads": [],
   "next": {
-    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
-    "role": "reviewer"
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
   },
   "retained": [],
   "notes": "Please check the original row assignment. If transposed, retain the biogenic flow identities and assign 0.0000106 kg to CO and 0.0424 kg to CO₂. The obsolete supplier links in [catalogue #50](https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/50) are a separate question.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."

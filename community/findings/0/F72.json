@@ -53,7 +53,12 @@
     "date": "2026-12-21",
     "url": "https://github.com/sentier-dev/sentier-bafu/issues/72"
   },
-  "repeated": null,
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/72#issuecomment-7949252015",
+    "result": "reproduced"
+  },
   "sent": null,
   "answer": null,
   "fixed_in": null,
@@ -61,8 +66,8 @@
   "related": [],
   "threads": [],
   "next": {
-    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
-    "role": "reviewer"
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
   },
   "retained": [],
   "notes": "Please verify whether the collector was intentionally excluded at end of life. If the full system is treated, match production and treatment technology. Check the [collector design](https://github.com/sentier-dev/sentier-bafu/issues/71) first, since the ground and water treatments may also include both designs. A direct relink could overstate disposal.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."

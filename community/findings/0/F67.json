@@ -28,7 +28,12 @@
     "date": "2026-12-21",
     "url": "https://github.com/sentier-dev/sentier-bafu/issues/67"
   },
-  "repeated": null,
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/67#issuecomment-7949249220",
+    "result": "reproduced"
+  },
   "sent": null,
   "answer": null,
   "fixed_in": null,
@@ -36,8 +41,8 @@
   "related": [],
   "threads": [],
   "next": {
-    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
-    "role": "reviewer"
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
   },
   "retained": [],
   "notes": "Please trace the original NOₓ factor and its unit before changing 262422. This concerns direct NOₓ in an industrial furnace. [Sentier #42](https://github.com/sentier-dev/sentier-bafu/issues/42) concerns gas purchases by different processes.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."

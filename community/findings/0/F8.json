@@ -26,7 +26,12 @@
   },
   "repeated": null,
   "sent": null,
-  "answer": null,
+  "answer": {
+    "date": "2026-10-12",
+    "outcome": "confirmed",
+    "summary": "FOEN said it will change the 37 datasets that are aggregated but not flagged.",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/3#issuecomment-7949224085"
+  },
   "fixed_in": null,
   "closed": null,
   "related": [
@@ -36,7 +41,7 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/11"
   ],
   "next": {
-    "action": "Ask BAFU whether these 40 should be flagged type 2 in the release; the patch records this as a community convention, not schema compliance.",
+    "action": "Check the type of the 37 in the next BAFU release. Ask FOEN with the next batch about the three datasets that patch 0011 flags as well.",
     "role": "maintainer"
   },
   "retained": [

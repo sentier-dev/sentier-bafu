@@ -25,7 +25,12 @@
   },
   "repeated": null,
   "sent": null,
-  "answer": null,
+  "answer": {
+    "date": "2026-10-22",
+    "outcome": "confirmed",
+    "summary": "FOEN said it will update the value to follow the report, in its next release.",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/9#issuecomment-7949224638"
+  },
   "fixed_in": null,
   "closed": null,
   "related": [],
@@ -33,7 +38,7 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/12"
   ],
   "next": {
-    "action": "Send to FOEN with the next batch: which value, dataset or report, is intended?",
+    "action": "Check the value in the next BAFU release. Send FOEN the second dataset with the same gap, 528086, with the next batch.",
     "role": "maintainer"
   },
   "retained": [],

@@ -26,7 +26,12 @@
   },
   "repeated": null,
   "sent": null,
-  "answer": null,
+  "answer": {
+    "date": "2026-10-22",
+    "outcome": "confirmed",
+    "summary": "FOEN said that the dataset comes from old ecoinvent v2 data and that the emissions seem too high by about a factor of 10. It can't correct them without more precise open data.",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/7#issuecomment-7949223593"
+  },
   "fixed_in": null,
   "closed": null,
   "related": [],
@@ -34,8 +39,8 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/2"
   ],
   "next": {
-    "action": "Ask BAFU whether the factor of 10 is a documented process difference or a unit slip.",
-    "role": "maintainer"
+    "action": "Find an open source for the emissions of R134a production, by substance. FOEN needs one to correct the dataset.",
+    "role": "data user"
   },
   "retained": [],
   "notes": ""

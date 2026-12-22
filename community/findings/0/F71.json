@@ -28,7 +28,12 @@
     "date": "2026-12-21",
     "url": "https://github.com/sentier-dev/sentier-bafu/issues/71"
   },
-  "repeated": null,
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/71#issuecomment-7949251437",
+    "result": "reproduced"
+  },
   "sent": null,
   "answer": null,
   "fixed_in": null,
@@ -36,8 +41,8 @@
   "related": [],
   "threads": [],
   "next": {
-    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
-    "role": "reviewer"
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
   },
   "retained": [],
   "notes": "Please establish whether a hybrid installation was intended. Otherwise separate the designs or use documented shares. Reconcile installation and end-of-life inventories for the same design, including treatments 266108 and 330004.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
