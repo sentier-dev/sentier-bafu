@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F117",
+  "issue": 117,
+  "title": "Asphalt footpath 420397 uses the complete municipal road layer structure",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 420397,
+      "name": "Footpath, asphalt pavement, complete pavement structure",
+      "location": "CH"
+    },
+    {
+      "code": 167827,
+      "name": "Municipal road, asphalt pavement, complete pavement structure",
+      "location": "CH"
+    }
+  ],
+  "scope": "1 m² of Swiss pavement over 80 years.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The footpath buys the same municipal road layers in the same amounts as 167827. It uses four 30 mm surface layers, two 90 mm base layers and one 800 mm foundation. The separate footpath designs use 25, 55 and 500 mm respectively.",
+  "exposure": "Changing just the three links gives an estimated 67.91 instead of 91.95 kg CO₂-eq/m², about 26% lower. This leaves the separate disposal question in #116 unchanged.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Compare layer supplier IDs and amounts for 420397 and 167827. Footpath suppliers 820778, 321987 and 584296 have lifetimes of 20, 40 and 80 years, giving the same 4:2:1 counts over 80 years. None has a direct buyer in the release. See also the [FOEN infrastructure study](https://www.bafu.admin.ch/dam/de/sd-web/fm1Hh9vy4TVE/grundlagen-fuer-referenz-und-zielwerte-fuer-graue-emissionen-von-infrastrukturbauten.pdf).",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/117"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please check whether the footpath should use its dedicated surface, base and foundation suppliers with the existing replacement counts.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
