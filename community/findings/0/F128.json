@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "id": "F128",
+  "issue": 128,
+  "title": "Spanish tomatoes 371178 discharge 3,258 litres per kg on about 18.65 litres of water supply",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 371178,
+      "name": "Tomatoes conventional, hors-sol, at greenhouse",
+      "location": "ES"
+    }
+  ],
+  "scope": "Water balance and geographic mapping per kg of Spanish greenhouse tomatoes.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The inventory takes 0.015484 m³ of natural water labelled EG and 3.162 kg of desalinated water. It emits 16.559 kg to air, retains 0.95054 kg in the product labelled CH and discharges 3.2581 m³ to water. The Spanish production location conflicts with the EG and CH flow labels.",
+  "exposure": "Published EF 3.1 water use is about −251.60 m³ world-eq/kg. A sensitivity using the residual discharge and Spanish withdrawal characterisation gives about +1.15 m³ world-eq/kg. This estimate assumes the listed flows capture all relevant water movements.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). At 1,000 kg/m³, the residual is 15.484 + 3.162 − 16.559 − 0.95054 = 1.13646 litres/kg versus 3,258.1 litres recorded. Compare Tables 6 and 8 and Figure 32 of [Kägi et al. (2021), Life cycle assessment of tomatoes and green beans](https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf). The large discharge and Egyptian withdrawal already appear in the source figure.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/128"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please verify the source calculation for discharge and the two regional flow assignments. Check any additional water inputs or losses before treating the residual as a replacement value.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
