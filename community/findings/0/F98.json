@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "F98",
+  "issue": 98,
+  "title": "1,080 transport services are marked as infrastructure, and the flag is written `True`",
+  "kind": "defect",
+  "datasets": [],
+  "scope": "1,080 transport datasets per km, tkm and person-km; 1,754 datasets and 22,612 exchanges with the value `True` or `False`",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "`infrastructureProcess` is true for 595 transport datasets per km, 372 per tkm and 113 per person-km: lorries, cars, buses, a coach, two-wheelers and two trams in use. These are services, not infrastructure. Rail freight, for example, is marked false. The exchanges that buy these datasets mostly disagree with the flag: 6,035 of 6,607 say false.\n\nThe same group of files writes the value with a capital letter. 1,754 datasets say `True`, none says `False`, and 22,612 exchanges say `True` or `False`. The ecoSpold schema defines the attribute as an XML boolean, which allows `true`, `false`, `1` and `0`.",
+  "exposure": "Software that can leave out infrastructure would leave out whole vehicle trips. A strict reader rejects `True` and `False` or misreads them. Results do not change where software links by dataset number. Software that links by name, location, unit and this flag finds no supplier for the 6,035 rows.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I counted the attribute as written on datasets and exchanges, and compared the flag of each supplier with the flag on the rows that buy it.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/98"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "The files deviate from the schema in other points too, for example in the format of some dates.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

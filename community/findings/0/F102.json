@@ -1,0 +1,94 @@
+{
+  "schema": 2,
+  "id": "F102",
+  "issue": 102,
+  "title": "Pumped storage power in Austria, Germany, France and Italy books its evaporated water under Switzerland",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 576878,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, 2020",
+      "location": "AT"
+    },
+    {
+      "code": 338885,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, summer 2018",
+      "location": "AT"
+    },
+    {
+      "code": 599284,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, winter 2018",
+      "location": "AT"
+    },
+    {
+      "code": 280588,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, 2020",
+      "location": "DE"
+    },
+    {
+      "code": 447855,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, summer 2018",
+      "location": "DE"
+    },
+    {
+      "code": 180778,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, winter 2018",
+      "location": "DE"
+    },
+    {
+      "code": 510738,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, 2020",
+      "location": "FR"
+    },
+    {
+      "code": 370896,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, summer 2018",
+      "location": "FR"
+    },
+    {
+      "code": 551727,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, winter 2018",
+      "location": "FR"
+    },
+    {
+      "code": 223999,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, 2020",
+      "location": "IT"
+    },
+    {
+      "code": 313296,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, summer 2018",
+      "location": "IT"
+    },
+    {
+      "code": 191997,
+      "name": "Electricity, hydropower, at pumped storage plant, ENTSO, winter 2018",
+      "location": "IT"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Twelve datasets `Electricity, hydropower, at pumped storage plant, ENTSO, …` for AT, DE, FR and IT report 1.752 kg of evaporated water per kWh as `Water, CH`. The three Swiss datasets have the same row, and apart from the electricity for pumping every other amount is the same too. So the Swiss inventory seems to be copied, and the country of the water stayed.\n\nThe datasets `Electricity, hydropower, at pumped storage power plant` for AT, FR and IT give the same 1.752 kg under their own country.",
+  "exposure": "It matters for methods with factors per country, such as water scarcity. It does not change the GWP.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I looked for datasets of one country whose country-specific water flows all name another country.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/102"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

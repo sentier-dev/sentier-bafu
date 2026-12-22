@@ -1,0 +1,47 @@
+{
+  "schema": 2,
+  "id": "F22",
+  "issue": 87,
+  "title": "Heat from natural gas in Luxembourg (271499) buys a fifth of its heat from itself",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 271499,
+      "name": "Heat, from natural gas",
+      "location": "LU"
+    },
+    {
+      "code": 284631,
+      "name": "Heat, natural gas, at heat plant",
+      "location": "LU",
+      "role": "named"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "271499 `Heat, from natural gas` (LU) takes 0.7998 MJ from the CHP plant 542426 and 0.2002 MJ from itself. Of the 33 other datasets with this name, 26 buy from `Heat, natural gas, at heat plant`, and none buys from itself. A heat plant for Luxembourg exists, 284631, and no dataset buys it. The comments give a heat production of about 250 TJ for the heat plant and 1,000 TJ for the CHP plant. These are the two shares, 20 % and 80 %. So the 0.2002 MJ were probably meant for 284631.",
+  "exposure": "The loop cancels out, so the dataset scores exactly like its CHP input: 0.05860 kg CO₂-eq per MJ. With the heat plant in place of the loop it would be 0.06337. The published value is 7.5 % below that. No other dataset uses 271499.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I listed the suppliers of all 34 datasets with this name. GWP values come from FOEN's LCIA results workbook for the same version.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/87"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [
+    "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/37"
+  ],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "First recorded in [lci-bafu-catalog #37](https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/37).\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

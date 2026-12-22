@@ -1,0 +1,64 @@
+{
+  "schema": 2,
+  "id": "F100",
+  "issue": 100,
+  "title": "Six datasets have the same number for electricity in kWh and waste heat in MJ",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 446631,
+      "name": "Enamelling",
+      "location": "RER"
+    },
+    {
+      "code": 418378,
+      "name": "Small hydropower plant",
+      "location": "CH"
+    },
+    {
+      "code": 175259,
+      "name": "Small hydropower plant",
+      "location": "RER"
+    },
+    {
+      "code": 619605,
+      "name": "Small hydropower plant, in waterworks infrastructure",
+      "location": "CH"
+    },
+    {
+      "code": 250626,
+      "name": "Small hydropower plant, in waterworks infrastructure",
+      "location": "RER"
+    },
+    {
+      "code": 200962,
+      "name": "xxx Wood wool, u=20%, at plant",
+      "location": "RER"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Where a dataset reports the waste heat of its electricity, the amount in MJ is normally 3.6 times the electricity in kWh. 1,802 datasets do this, to within 0.02 MJ per kWh. In six the two numbers are equal, so one of them lacks the factor 3.6:\n\n- 446631 enamelling: 14.4\n- 418378 and 175259 small hydropower plant: 1,018.5\n- 619605 and 250626 small hydropower plant in waterworks: 767.0\n- 200962 wood wool, marked `xxx`: 0.0592\n\nThe reports for the hydropower plants (Flury 2012) and for enamelling (Classen 2009) print the same pairs, so the slip is older than the files. For enamelling, 14.4 is 4 × 3.6, so there the electricity may be the number in MJ.",
+  "exposure": "If the waste heat is wrong, only the energy balance changes. If the electricity is wrong, it is 3.6 times too high, and the GWP is too high as well.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I compared `Heat, waste` with the sum of the electricity inputs in every dataset.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/100"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

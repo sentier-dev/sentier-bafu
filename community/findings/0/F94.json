@@ -1,0 +1,137 @@
+{
+  "schema": 2,
+  "id": "F94",
+  "issue": 94,
+  "title": "Results workbook 2026: radionuclides given in Bq are scored as kBq, 1,000 times too high",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 152658,
+      "name": "Render carrier board, cement bound, at plant",
+      "location": "DE"
+    },
+    {
+      "code": 239521,
+      "name": "Cellular glass aggregate, at regional storage",
+      "location": "CH"
+    },
+    {
+      "code": 253007,
+      "name": "Cross-laminted timber, PUR-bonded, packed, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 256996,
+      "name": "Rock wool, Flumroc, packed, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 263270,
+      "name": "Cellular glass aggregate Misapor, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 282704,
+      "name": "Disposal, rock wool, Flumroc, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 336807,
+      "name": "Gypsum plaster board, at plant",
+      "location": "DE"
+    },
+    {
+      "code": 346565,
+      "name": "Gypsum fibre board, at plant",
+      "location": "DE"
+    },
+    {
+      "code": 389238,
+      "name": "Production, washing machine, V-ZUG",
+      "location": "CH"
+    },
+    {
+      "code": 433790,
+      "name": "Gypsum plaster, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 436895,
+      "name": "Cellulose fibres (injected) (isofloc 2012)",
+      "location": "CH"
+    },
+    {
+      "code": 462055,
+      "name": "Gypsum block, at plant",
+      "location": "DE"
+    },
+    {
+      "code": 485670,
+      "name": "Gypsum lime plaster, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 507007,
+      "name": "Cross-laminted timber, PUR-bonded, packed, at plant, with resource correction",
+      "location": "CH"
+    },
+    {
+      "code": 532408,
+      "name": "Basalt, Flumroc, at mine",
+      "location": "CH"
+    },
+    {
+      "code": 543899,
+      "name": "Briquette, Flumroc, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 549422,
+      "name": "Rock wool, Flumroc, import, at plant",
+      "location": "RER"
+    },
+    {
+      "code": 589018,
+      "name": "Washing machine",
+      "location": "CH"
+    },
+    {
+      "code": 595002,
+      "name": "Rock wool, Flumroc, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 612587,
+      "name": "Washing machine, at retailer",
+      "location": "CH"
+    }
+  ],
+  "scope": "LCIA results workbook of BAFU:2026 v1, columns for radioactive substances",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Twenty datasets give their radionuclide emissions in Bq. All other datasets with radionuclides use kBq (F12). In the 2026 workbook the column `Radioactive substances into water` is 1,000 times the value of the 2025 workbook for all twenty. `Radioactive substances into air` is 982 to 991 times the 2025 value. The inventories of 19 of the twenty are the same in both years. For 389238 only the reference unit changed (F27).\n\nThe 2026 workbook is the one that is off. Per kg of uranium emitted, the twenty score a median of 1.1 × 10⁹ UBP in the water column, and 74 other aggregated datasets score 1.3 × 10⁶.\n\nCellular glass aggregate 263270 goes from 392 to 6,730 UBP per kg in total. Cross-laminated timber 253007 goes from 278,264 to 2,754,419 UBP per m³.",
+  "exposure": "The total UBP of these twenty rises by a factor of 1.03 to 17. Datasets that buy from them rise too: 20 more rows of the workbook are 57 to 1,000 times higher in the water column. The EF 3.1 column for ionising radiation seems to have the same problem. The 2025 workbook does not have it, but per kg of uranium the twenty score 1,000 times as much as the 74 others. GWP is not affected.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I compared the 2026 workbook with the workbook of BAFU:2025, dataset by dataset, and the inventories of both years.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/94"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F12",
+    "F27"
+  ],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "The two units themselves are F12 ([#32](https://github.com/sentier-dev/sentier-bafu/issues/32)). Giving the twenty datasets in kBq would remove the cause.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

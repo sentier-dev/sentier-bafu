@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "id": "F96",
+  "issue": 96,
+  "title": "Kerosene at refinery 523018 returns 1.95 times as much water as it takes in",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 523018,
+      "name": "Kerosene, at refinery",
+      "location": "RER"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "523018 (RER) takes in 0.01428 m³ of water per kg of kerosene. It returns 13.57 kg as `Water` in two rows with the comment `Balance of input water`, which is 95 % of the intake. It then returns another 0.014299 m³ as `Water, RER` to river. Together that is 0.0279 m³. The refinery report of 2018 lists only one water discharge.\n\nIn the BAFU:2025 files, eleven refinery products for RER carried the second row with the same amount. In 2026 ten of them no longer have it. Kerosene still does. The change log of 2026 v1 does not list any of them.",
+  "exposure": "EF 3.1 water use is −0.565 m³ world eq per kg for kerosene, against +0.049 for diesel 419819 from the same refinery. Seven datasets buy 523018, among them `Kerosene, at regional storage` for CH and for RER.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I compared the water rows of the refinery products for RER in the files of both years. Water use values come from FOEN's LCIA results workbook 2026.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/96"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Suggested correction: remove the `Water, RER` row, as in the other ten products.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

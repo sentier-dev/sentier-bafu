@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "id": "F97",
+  "issue": 97,
+  "title": "Heat from natural gas 368918 burns too little gas, because two heating values are mixed",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 368918,
+      "name": "Heat, natural gas, at boiler condensing modulating 50kW (proj. 388)",
+      "location": "CH"
+    },
+    {
+      "code": 429539,
+      "name": "Natural gas, burned in boiler condensing modulating 50kW (proj. 388)",
+      "location": "CH",
+      "role": "named"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "429539 `Natural gas, burned in boiler condensing modulating 50kW (proj. 210)` is expressed per MJ of upper heating value. Its reference amount is 1.11 MJ for the gas of 1 MJ at the lower heating value. FOEN's report on primary energy factors of 2022 (Ramseier, Tab. 4.2) documents this factor.\n\nThe heat dataset 368918 states an efficiency of 109.5 % on the lower heating value and buys 0.91324 MJ of 429539. That is 1 ÷ 1.095, so it is an amount at the lower heating value. As it stands, 368918 burns only 0.823 MJ of gas per MJ of heat, an efficiency of 121.5 %. The limit for natural gas is about 111 %.",
+  "exposure": "368918 scores 0.0627 kg CO₂-eq per MJ and 181099 scores 0.0698, so the result is 10 % too low. No dataset buys 368918.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I compared 368918 with its counterpart without a project number, 181099. It buys the same 0.91324 MJ from a dataset with the reference amount 1. GWP values come from FOEN's LCIA results workbook for the same version.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/97"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Suggested correction: buy 1.0137 MJ of 429539, which is 0.91324 × 1.11. Nine other datasets for burned fuel have a reference amount of 1.03 to 1.11 MJ for the same documented reason, and no dataset buys them.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

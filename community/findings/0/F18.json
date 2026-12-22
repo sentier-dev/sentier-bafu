@@ -1,0 +1,563 @@
+{
+  "schema": 2,
+  "id": "F18",
+  "issue": 85,
+  "title": "105 of 144 diesel lorry datasets state the payload and lifetime of the other region in their comment",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 137591,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2010, EURO-V, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 148545,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2020, EURO-VI, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 164726,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2006, EURO-IV, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 165144,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2002, EURO-III, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 167763,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2006, EURO-IV, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 186380,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2002, EURO-III, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 198235,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2020, EURO-VI, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 198345,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2006, EURO-IV, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 208191,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2002, EURO-III, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 208633,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2020, EURO-VI, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 209888,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2006, EURO-IV, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 213510,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2002, EURO-III, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 213879,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2020, EURO-VI, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 214290,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2010, EURO-V, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 218798,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2006, EURO-IV, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 220975,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2010, EURO-V, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 227474,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2002, EURO-III, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 228518,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2020, EURO-VI, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 233124,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2006, EURO-IV, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 233709,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2020, EURO-VI, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 237982,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2002, EURO-III, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 238462,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2020, EURO-VI, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 242036,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2010, EURO-V, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 247200,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2002, EURO-III, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 249365,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2020, EURO-VI, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 250452,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2006, EURO-IV, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 254670,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2002, EURO-III, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 254854,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 256070,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2010, EURO-V, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 265943,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2020, EURO-VI, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 269794,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2002, EURO-III, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 276618,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2002, EURO-III, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 276779,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2010, EURO-V, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 281091,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2020, EURO-VI, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 286467,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2010, EURO-V, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 288426,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2002, EURO-III, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 292681,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2002, EURO-III, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 293454,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2006, EURO-IV, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 294870,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2020, EURO-VI, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 295466,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2002, EURO-III, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 296095,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2006, EURO-IV, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 297267,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2020, EURO-VI, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 301941,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2006, EURO-IV, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 302968,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2002, EURO-III, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 303401,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2006, EURO-IV, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 304807,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2002, EURO-III, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 307349,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2006, EURO-IV, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 309203,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2002, EURO-III, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 313625,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2020, EURO-VI, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 316597,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2020, EURO-VI, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 321496,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2020, EURO-VI, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 324867,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2020, EURO-VI, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 327854,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2006, EURO-IV, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 328004,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2010, EURO-V, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 329935,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2002, EURO-III, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 330194,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2020, EURO-VI, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 330912,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2020, EURO-VI, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 331967,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2006, EURO-IV, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 351531,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2020, EURO-VI, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 355806,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2002, EURO-III, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 359241,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2006, EURO-IV, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 376807,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2010, EURO-V, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 386036,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2002, EURO-III, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 391237,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2010, EURO-V, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 398215,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2010, EURO-V, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 398950,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2020, EURO-VI, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 399514,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2010, EURO-V, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 400838,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2002, EURO-III, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 401521,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2010, EURO-V, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 401789,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2006, EURO-IV, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 421002,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2010, EURO-V, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 426361,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2020, EURO-VI, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 429824,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2010, EURO-V, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 442827,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2010, EURO-V, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 445268,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2002, EURO-III, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 446270,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2010, EURO-V, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 461108,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2010, EURO-V, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 463468,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2010, EURO-V, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 466237,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2002, EURO-III, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 466846,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2010, EURO-V, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 467199,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 470675,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2020, EURO-VI, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 492336,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2010, EURO-V, urban delivery",
+      "location": "CH"
+    },
+    {
+      "code": 494010,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2020, EURO-VI, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 506948,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2006, EURO-IV, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 516199,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2002, EURO-III, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 546072,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2002, EURO-III, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 551152,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2010, EURO-V, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 556858,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2020, EURO-VI, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 564333,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2002, EURO-III, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 566310,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2010, EURO-V, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 577140,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2006, EURO-IV, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 577788,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2020, EURO-VI, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 584298,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2010, EURO-V, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 584674,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2020, EURO-VI, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 586258,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2006, EURO-IV, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 587372,
+      "name": "Transport, freight, lorry, diesel, 40t gross weight, 2006, EURO-IV, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 588693,
+      "name": "Transport, freight, lorry, diesel, 7.5t gross weight, 2020, EURO-VI, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 597372,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2002, EURO-III, regional delivery",
+      "location": "RER"
+    },
+    {
+      "code": 598293,
+      "name": "Transport, freight, lorry, diesel, 26t gross weight, 2020, EURO-VI, long haul",
+      "location": "CH"
+    },
+    {
+      "code": 602461,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2006, EURO-IV, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 607593,
+      "name": "Transport, freight, lorry, diesel, 32t gross weight, 2002, EURO-III, regional delivery",
+      "location": "CH"
+    },
+    {
+      "code": 610952,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2010, EURO-V, urban delivery",
+      "location": "RER"
+    },
+    {
+      "code": 614666,
+      "name": "Transport, freight, lorry, diesel, 3.5t gross weight, 2002, EURO-III, long haul",
+      "location": "RER"
+    },
+    {
+      "code": 618161,
+      "name": "Transport, freight, lorry, diesel, 18t gross weight, 2006, EURO-IV, urban delivery",
+      "location": "RER"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Each of 144 diesel lorry datasets per tkm (72 for CH, 72 for RER) states a payload, a lifetime distance and an energy use in its comment. In 105 of them the payload is the one of the dataset with the same name in the other region.\n\nThe payload can be read from the inventory itself. FOEN's report on road vehicles (Sacchi and Bauer 2023) uses 1.29 × 10⁻³ metre-years of road maintenance per vehicle-km. So 0.00129 divided by the amount of `Operation, maintenance, road` gives the payload in tonnes.\n\n- In 39 datasets the comment states this payload. The lifetime distance in the comment also fits the number of vehicles per tkm.\n- In the other 105 it states the payload that the inventory of the other region gives. The lifetime distance in the comment does not fit the number of vehicles.\n\nExample: 209888 (RER, 18 t, EURO-IV, regional delivery) states 3,050 kg and 693,000 km. Its inventory gives 1,354 kg. The same lorry for CH has 3,050 kg.\n\nThe inventories look right and the comments look swapped.",
+  "exposure": "The inventories are not affected. Anyone who rescales one of the 90 by its stated payload is wrong by a factor between 0.27 (293454) and 3.75 (597372).",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I compared the payload in the comment with the one from the road maintenance row, for all 144 datasets and across the two regions. As a second test I divided the stated energy use by fuel input and stated payload, which should give the heating value of diesel. For 90 of the 105 the result lies outside 38 to 48 MJ/kg. The other 15 are long-haul lorries of 32 t and 40 t, where the payloads of the two regions differ by only 3 %.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/85"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F69"
+  ],
+  "threads": [
+    "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/20"
+  ],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "The noise question in [#69](https://github.com/sentier-dev/sentier-bafu/issues/69) may have the same cause. The 72 RER datasets carry the noise amounts of CH. For 532236 and 276618 that is 0.328 km per tkm, or 1 ÷ 3.05 t.\n\nFirst recorded in [lci-bafu-catalog #20](https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/20).\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}
