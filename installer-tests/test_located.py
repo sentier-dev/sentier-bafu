@@ -479,3 +479,34 @@ def test_skip_located_gives_no_factor_of_a_country(data_root, tmp_path, capsys):
     # and the two options exclude each other
     with pytest.raises(SystemExit):
         cli.main([*command, "--skip-located", "--located-in-every-method"])
+
+
+def test_every_exchange_keeps_the_direction_the_inventory_states(data_root):
+    """The installer leaves the direction out, and the files for openLCA and ILCD need it."""
+    from sentier_brightway.inventory import load_inventory
+
+    table = load_inventory(data_root).exchanges
+    stated = {}
+    for process, name, side in zip(
+        table["process_id"], table["flow_name"], table["direction"], strict=True
+    ):
+        stated.setdefault(process, []).append((name, side))
+    built = bafu_brightway.assemble(data_root)
+    kept = {
+        process: [(e["name"], e["source_direction"]) for e in node["exchanges"]]
+        for (_, process), node in built.inventory.items()
+        if node["exchanges"]
+    }
+    assert kept == stated
+    assert {side for rows in kept.values() for _, side in rows} == {"input", "output"}
+
+
+def test_a_direction_never_lands_on_another_exchange(data_root):
+    from sentier_brightway.inventory import load_inventory
+
+    inventory = load_inventory(data_root)
+    nodes = bafu_brightway.assemble(data_root).inventory
+    node = next(n for n in nodes.values() if len(n["exchanges"]) > 1)
+    node["exchanges"] = node["exchanges"][1:]
+    with pytest.raises(ValueError, match="not those of the inventory"):
+        bafu_brightway._keep_directions(inventory, nodes)

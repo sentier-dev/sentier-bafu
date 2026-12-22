@@ -3,12 +3,14 @@
 The installer is sentier-brightway (`sentier_brightway`), pinned by commit in this project's
 `brightway` extra. It reads a Sentier data root and writes an inventory, the EF 3.1 flows
 and the EF 3.1 methods into a Brightway project, or as files. This package calls its parts
-and adds two steps of this repository's own:
+and adds three steps of this repository's own:
 
 * a flow that names a country takes that country's factor: in water use, or with
   `located_everywhere` in every method that has one (`located`);
 * the elementary flows can be linked through Brightway Flows, with the links of patch 0010,
-  in place of the mapping of sentier-mappings (`brightway_flows`).
+  in place of the mapping of sentier-mappings (`brightway_flows`);
+* each exchange keeps the direction the inventory states, which the files for openLCA and
+  ILCD need.
 
 It also reads the data this repository's build is measured on (`pins`), lets a patched copy
 use the flow terms of the release it was made from (`flow_terms_of`), and writes a report
@@ -136,6 +138,27 @@ def _with_flows_of_countries(
     return pd.concat([ef_flows, added], ignore_index=True)
 
 
+def _keep_directions(inventory: Inventory, nodes: Mapping) -> None:
+    """Write on every exchange whether it enters or leaves its dataset (`source_direction`).
+
+    The inventory states it, and the installer leaves it out: Brightway has one exchange type
+    for emissions and for resources. The files for openLCA and ILCD need it, and the sign of
+    an amount does not give it. The installer keeps the order of the rows of a dataset; the
+    names are compared, so that a direction never lands on another exchange."""
+    rows: dict[str, list[tuple[str, str]]] = {}
+    table = inventory.exchanges
+    for process, name, side in zip(
+        table["process_id"], table["flow_name"], table["direction"], strict=True
+    ):
+        rows.setdefault(process, []).append((str(name), side))
+    for (_, process), node in nodes.items():
+        stated = rows.get(process, [])
+        if [e["name"] for e in node["exchanges"]] != [name for name, _ in stated]:
+            raise ValueError(f"{process}: the installer's exchanges are not those of the inventory")
+        for exchange, (_, side) in zip(node["exchanges"], stated, strict=True):
+            exchange["source_direction"] = side
+
+
 def build(
     inventory: Inventory,
     ef_flows: pd.DataFrame,
@@ -167,6 +190,7 @@ def build(
         bridge=bridge,
         methods=methods,
     )
+    _keep_directions(inventory, built.inventory)
     for key, (_, location) in (nodes or {}).items():
         node = built.biosphere.get((BIOSPHERE_DB, key))
         if node is not None:

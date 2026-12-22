@@ -12,6 +12,7 @@ import json
 import math
 import uuid
 import zipfile
+from xml.etree import ElementTree
 
 import bw2data as bd
 import olca_schema as o
@@ -44,32 +45,20 @@ def close(a, b):
 # --- Written, read back, the same ----------------------------------------------------
 
 
-TURNED = "elementary exchange(s) in the wrong direction"
-
-
 def fine(manifest, kind):
-    """Whether a format came out as it should: completed and read back without a
-    difference, or, for a format on the list of those held back, held back for the
-    reason on that list and for nothing else."""
-    entry, check = manifest["formats"][kind], manifest["checks"][kind]
-    if kind not in step.HELD_BACK:
-        return entry["status"] == "completed" and check["passed"]
-    return entry["status"] == "held back" and all(
-        TURNED in problem for problem in check["problems"]
-    )
+    """Whether a format came out as it should: completed and read back without a difference."""
+    return manifest["formats"][kind]["status"] == "completed" and manifest["checks"][kind]["passed"]
 
 
 def test_every_export_reads_back_and_matches_the_database(base):
     manifest, out, _ = base
     problems = {kind: check["problems"] for kind, check in manifest["checks"].items()}
-    assert problems["brightway"] == problems["simapro"] == problems["ilcd"] == []
-    # The JSON-LD writer marks every elementary exchange as an input. The read-back finds
-    # it in each dataset that emits something, and finds nothing else.
-    assert problems["openlca"] and all(TURNED in problem for problem in problems["openlca"])
+    assert problems == {kind: [] for kind in step.FORMATS}
+    assert step.HELD_BACK == {} and manifest["held_back"] == {}
     assert {kind: check["depth"] for kind, check in manifest["checks"].items()} == {
         "brightway": "compared",
         "openlca": "compared",
-        "ilcd": "counted",
+        "ilcd": "compared",
         "simapro": "compared",
     }
     assert manifest["status"] == "completed"
@@ -83,39 +72,38 @@ def test_every_export_reads_back_and_matches_the_database(base):
     assert manifest["simapro"]["links"] == {"resolved": 15, "ambiguous": 0, "missing": 0}
     assert {kind: entry["status"] for kind, entry in manifest["formats"].items()} == {
         "brightway": "completed",
-        "openlca": "held back",
-        "ilcd": "held back",
+        "openlca": "completed",
+        "ilcd": "completed",
         "simapro": "completed",
     }
     assert set(manifest["formats"]["simapro"]["seconds"]) == {"write", "read back"}
 
 
-def test_a_held_back_format_is_written_read_back_and_set_aside(base):
-    manifest, out, _ = base
-    assert set(manifest["held_back"]) == set(step.HELD_BACK) == {"openlca", "ilcd"}
-    assert set(step.HELD_BACK_FIX) == set(step.HELD_BACK), "each names its correction"
-    for kind, entry in manifest["held_back"].items():
-        assert entry["reason"] == step.held_reason(kind, manifest["tools"])
-        writer, change = step.HELD_BACK_FIX[kind]
-        assert entry["reason"].startswith(step.HELD_BACK[kind])
-        assert change in entry["reason"] and f"writer is {writer} " in entry["reason"]
-        assert kind not in manifest["files"], "a held-back file is not among the files"
-        file = out / step.HELD_FOLDER / entry["name"]
-        assert file.is_file() and not (out / entry["name"]).exists()
-        assert (step.sha256(file), file.stat().st_size) == (entry["sha256"], entry["bytes"])
-        assert entry["name"] not in (out / "SHA256SUMS").read_text()
-    # What the read-back found stays on record: differences for one, a count only for the other.
-    assert (
-        manifest["held_back"]["openlca"]["differences"]
-        == manifest["checks"]["openlca"]["total"]
-        > 0
-    )
-    assert manifest["formats"]["openlca"]["error"].endswith("difference(s) from the database")
-    assert manifest["held_back"]["ilcd"]["differences"] == 0
-    assert manifest["formats"]["ilcd"]["error"] == "counted, not compared with the database"
+@pytest.fixture
+def holding(monkeypatch):
+    """A list as it stood while the writers had their defects: no format is on it now."""
+    monkeypatch.setattr(step, "HELD_BACK", {"openlca": "A defect.", "ilcd": "Only counted."})
+    fixes = {"openlca": ("writer-a", "https://a.test/1"), "ilcd": ("writer-b", "https://b.test/2")}
+    monkeypatch.setattr(step, "HELD_BACK_FIX", fixes)
+    monkeypatch.setattr(step, "DEPTH", {"ilcd": "counted"})
 
 
-def test_a_format_held_back_without_a_reason_left_fails_the_step(tmp_path):
+def test_a_held_back_format_is_set_aside_with_its_reason(holding, tmp_path):
+    file = tmp_path / "a-openlca.zip"
+    file.write_text("x")
+    files, checks = {"openlca": file}, {"openlca": ["one difference"]}
+    formats = {"openlca": {"status": "failed", "stage": "read back", "seconds": {}}}
+    held = step.hold_back(formats, checks, files, tmp_path, {"writer-a": "1.0"})
+    assert held == {
+        "openlca": "A defect. The correction is proposed in https://a.test/1; "
+        "this build's writer is writer-a 1.0."
+    }
+    assert formats["openlca"]["status"] == "held back"
+    assert formats["openlca"]["error"] == "1 difference(s) from the database"
+    assert files["openlca"] == tmp_path / step.HELD_FOLDER / file.name and not file.exists()
+
+
+def test_a_format_held_back_without_a_reason_left_fails_the_step(holding, tmp_path):
     """The list is strict: a format whose read-back compares every exchange and finds
     nothing is not held back any longer, and the step says so instead of going on."""
     files = {"openlca": tmp_path / "a-openlca.zip", "ilcd": tmp_path / "a-ilcd.zip"}
@@ -443,7 +431,7 @@ def test_files_written_without_provenance_are_found_out(base, tmp_path):
     assert "header lacks 'Modified Data'" in simapro
     assert f"literature reference lacks {CREDIT!r}" in simapro
     assert sum("comment lacks 'Modified Data'" in p for p in simapro) == 9
-    assert step.check_ilcd(bare["ilcd.zip"], 9, marks) != []
+    assert step.check_ilcd(bare["ilcd.zip"], nodes, step.NAMESPACE, marks) != []
     assert step.check_bw2package(bare["bare.bw2package"], databases, marks) == [
         f"{name}: metadata lacks {mark!r}" for name in (FLOWS, INVENTORY) for mark in marks
     ]
@@ -607,15 +595,18 @@ def test_units_and_amounts_are_written_as_they_are(base):
     }
 
 
-def test_activity_modelled_per_1000_kg_with_a_loss_exports_its_net_production(base):
+def test_openlca_preserves_self_consumption_while_simapro_uses_net_production(base):
     manifest, out, _ = base
     _, process_id = step.olca_ids(step.NAMESPACE)
     flour = step.read_openlca(path(out, manifest, "openlca"))["processes"][
         process_id((INVENTORY, "flour"))
     ]
     (reference,) = [e for e in flour.exchanges if e.is_quantitative_reference]
-    assert reference.amount == 980.0
-    assert len(flour.exchanges) == 4  # the 20 kg of its own product are not written again
+    assert reference.amount == 1000.0
+    assert len(flour.exchanges) == 5
+    assert any(
+        e.is_input and e.flow.id == reference.flow.id and e.amount == 20.0 for e in flour.exchanges
+    )
     csv = step.read_simapro(path(out, manifest, "simapro"))
     assert csv["processes"][f"{INVENTORY}|flour"]["products"][0]["amount"] == 980.0
 
@@ -786,7 +777,7 @@ def test_writer_refuses_a_declared_unit_of_another_quantity(tmp_path):
         )  # fmt: skip
 
 
-def test_declared_unit_of_another_quantity_is_written_as_built_and_listed(tmp_path):
+def test_declared_unit_is_preserved_in_openlca_and_reconciled_to_ilcd_native_unit(tmp_path):
     labels = step.load_labels()
     labels["differences"] = [
         {
@@ -826,13 +817,9 @@ def test_declared_unit_of_another_quantity_is_written_as_built_and_listed(tmp_pa
     archive = step.read_openlca(path(out, manifest, "openlca"))
     supply = archive["processes"][process_id((INVENTORY, "supply"))]
     (edge,) = [e for e in supply.exchanges if e.flow.id == flow_id((INVENTORY, "plant"))]
-    assert (edge.amount, archive["units"][edge.unit.id].name) == (0.0157, "megajoule")
-    assert edge.description == (
-        "Declared unit in the provider release: kilowatt hour. The supplying dataset's unit "
-        "is megajoule. The amount is written as the Brightway build uses it and is not "
-        "converted. Finding F99."
-    )
-    # SimaPro: the same.
+    assert (edge.amount, archive["units"][edge.unit.id].name) == (0.0157, "kilowatt hour")
+    assert "0.0157 kilowatt hour" in edge.description and "Finding F99" in edge.description
+    # SimaPro follows the Brightway interpretation.
     csv = step.read_simapro(path(out, manifest, "simapro"))
     (row,) = [r for r in csv["processes"][f"{INVENTORY}|supply"]["inputs"] if r["amount"] == 0.0157]
     assert row["unit"] == "MJ" and "Declared unit in the provider release" in row["comment"]
@@ -849,9 +836,8 @@ def test_declared_unit_of_another_quantity_is_written_as_built_and_listed(tmp_pa
     name, _ = project(synthetic.with_a_declared_unit_of_another_quantity)
     expected = recompute.brightway(name, INVENTORY, CLIMATE)
     assert math.isclose(expected["supply"], 0.0157 * 0.15 + 0.9843 * 0.4798, rel_tol=1e-6)
-    assert close(
-        recompute.openlca(path(out, manifest, "openlca"), nodes, step.NAMESPACE, CLIMATE), expected
-    )
+    exported = recompute.openlca(path(out, manifest, "openlca"), nodes, step.NAMESPACE, CLIMATE)
+    assert math.isclose(exported["supply"], 0.0157 * 3.6 * 0.15 + 0.9843 * 0.4798, rel_tol=1e-6)
     assert close(recompute.simapro(path(out, manifest, "simapro"), nodes, CLIMATE), expected)
 
 
@@ -1134,40 +1120,69 @@ def test_elementary_flows_get_minted_ids_and_brightway_names_today(base):
     }
 
 
-def test_the_read_back_compares_the_direction_of_every_elementary_exchange(base):
-    """The build's counterpart of the expected failure below: as long as the writer marks
-    an emission as an input, the read-back says so, dataset by dataset."""
+def test_both_readers_reject_a_wrong_side_even_when_the_amount_and_flow_match(base):
     manifest, out, databases = base
-    nodes, marks = step.all_nodes(databases), (CREDIT, "Modified Data")
-    labels = step.load_labels()
-    resources = step.resource_flows(nodes, labels)
-    assert resources == {
-        key for key, node in databases[FLOWS]["data"].items() if node["type"] == "natural resource"
-    }  # fmt: skip
-    file = path(out, manifest, "openlca")
-    found = step.check_openlca(file, nodes, step.NAMESPACE, marks, resources=resources)
-    emitting = {
-        key
-        for key, node in nodes.items()
-        if not step.is_elementary(node)
-        and any(
-            step.is_elementary(nodes[tuple(e["input"])]) and tuple(e["input"]) not in resources
-            for e in node.get("exchanges", ())
+    nodes = copy.deepcopy(step.all_nodes(databases))
+    wheat = nodes[(INVENTORY, "wheat")]
+    exchange = next(e for e in wheat["exchanges"] if tuple(e["input"]) == (FLOWS, "water-river"))
+    assert exchange["source_direction"] == "input"
+    exchange["source_direction"] = "output"
+    marks = (CREDIT, "Modified Data")
+    for name, check in (("ilcd", step.check_ilcd), ("openlca", step.check_openlca)):
+        problems = check(path(out, manifest, name), nodes, step.NAMESPACE, marks)
+        assert len(problems) == 1 and "wheat" in problems[0]
+
+
+def test_ilcd_names_a_mapped_flow_and_retains_the_inventory_alias(tmp_path):
+    def alias(flows, inventory):
+        rows = inventory["wheat"]["_exchanges"]
+        for index, row in enumerate(rows):
+            if row[1] == "nitrate-water":
+                rows[index] = (*row, {"name": "Inventory label for nitrate"})
+
+    manifest, out, _ = export(tmp_path, alias)
+    flow_id, _ = step.olca_ids(step.NAMESPACE)
+    fid = flow_id((FLOWS, "nitrate-water"))
+    with zipfile.ZipFile(path(out, manifest, "ilcd")) as archive:
+        flow = ElementTree.fromstring(archive.read(f"ILCD/flows/{fid}.xml"))
+        assert flow.findtext(".//{*}name/{*}baseName") == "Nitrate"
+        for member in archive.namelist():
+            if member.startswith("ILCD/processes/"):
+                doc = ElementTree.fromstring(archive.read(member))
+                for row in doc.findall(".//{*}exchanges/{*}exchange"):
+                    ref = row.find("{*}referenceToFlowDataSet")
+                    if ref.get("refObjectId") == fid:
+                        assert ref.findtext("{*}shortDescription") == "Nitrate"
+                        assert "Source exchange name: Inventory label for nitrate" in row.findtext(
+                            "{*}generalComment"
+                        )
+                        return
+    pytest.fail("Missing nitrate exchange")
+
+
+def test_signed_exchange_uses_its_declared_side_in_both_formats(tmp_path):
+    def add_rows(flows, inventory):
+        inventory["wheat"]["_exchanges"].extend(
+            [
+                ("biosphere", "water-river", -0.125, {"source_direction": "input"}),
+                ("biosphere", "water-river", -0.125, {"source_direction": "output"}),
+            ]
         )
-    }
-    assert sorted(found) == sorted(
-        problem for problem in manifest["checks"]["openlca"]["problems"]
-    ) and len(found) == len(emitting)
-    assert all(TURNED in problem for problem in found)
-    # Without the set of resources the direction is not compared: the older behaviour.
-    assert step.check_openlca(file, nodes, step.NAMESPACE, marks) == []
-    # Every flow called a resource is one the writer got right, so the check can pass:
-    # with all flows declared as resources, an input is what each should be.
-    everything = {key for key, node in nodes.items() if step.is_elementary(node)}
-    assert step.check_openlca(file, nodes, step.NAMESPACE, marks, resources=everything) == []
+
+    manifest, out, databases = export(tmp_path, add_rows)
+    assert manifest["checks"]["ilcd"]["passed"] and manifest["checks"]["openlca"]["passed"]
+    flow_id, process_id = step.olca_ids(step.NAMESPACE)
+    proc = step.read_openlca(path(out, manifest, "openlca"))["processes"][
+        process_id((INVENTORY, "wheat"))
+    ]
+    written = [
+        x.is_input
+        for x in proc.exchanges
+        if x.amount == -0.125 and x.flow.id == flow_id((FLOWS, "water-river"))
+    ]
+    assert sorted(written) == [False, True]
 
 
-@pytest.mark.xfail(strict=True, reason="JSON-LD writer: every elementary exchange is an input")
 def test_openlca_emissions_are_outputs_and_resources_inputs(base):
     manifest, out, databases = base
     flow_id, _ = step.olca_ids(step.NAMESPACE)
@@ -1207,24 +1222,17 @@ def _arguments(tmp_path, *more):
 def test_command_writes_the_exports_and_reports_the_read_back(tmp_path, capsys):
     step.main(_arguments(tmp_path, "--source-sha256", "cd" * 32, "--name", "demo"))
     output = capsys.readouterr().out
-    assert "openlca: HELD BACK, not among the files (" in output
-    assert (
-        "ilcd: HELD BACK, not among the files (counted, not compared with the database)" in output
-    )
-    assert "simapro: read back and matches" in output
+    for kind in ("openlca", "ilcd", "simapro"):
+        assert f"{kind}: read back and matches" in output
     assert sorted(p.name for p in (tmp_path / "out").iterdir()) == [
         "MODIFICATIONS.json",
         "MODIFICATIONS.md",
         "SHA256SUMS",
-        "demo-simapro.csv",
-        "demo.bw2package",
-        "held-back",
-        "manifest.json",
-    ]
-    # The two formats that are held back are set aside, not among the files of the build.
-    assert sorted(p.name for p in (tmp_path / "out" / step.HELD_FOLDER).iterdir()) == [
         "demo-ilcd.zip",
         "demo-openlca.zip",
+        "demo-simapro.csv",
+        "demo.bw2package",
+        "manifest.json",
     ]
     manifest = json.loads((tmp_path / "out/manifest.json").read_text())
     assert manifest["source"]["sha256"] == "cd" * 32
