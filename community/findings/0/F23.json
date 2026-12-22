@@ -1,0 +1,241 @@
+{
+  "schema": 2,
+  "id": "F23",
+  "issue": 88,
+  "title": "41 natural gas datasets count the energy for seasonal storage twice",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 137367,
+      "name": "Natural gas, production PE, at long-distance pipeline",
+      "location": "PE"
+    },
+    {
+      "code": 138627,
+      "name": "Natural gas, production EG, at long-distance pipeline",
+      "location": "EG"
+    },
+    {
+      "code": 172213,
+      "name": "Natural gas, production GB, at long-distance pipeline",
+      "location": "GB"
+    },
+    {
+      "code": 190537,
+      "name": "Natural gas, production NO, at long-distance pipeline",
+      "location": "NO"
+    },
+    {
+      "code": 191165,
+      "name": "Natural gas, production QA, at long-distance pipeline",
+      "location": "QA"
+    },
+    {
+      "code": 194945,
+      "name": "Natural gas, production AR, at long-distance pipeline",
+      "location": "AR"
+    },
+    {
+      "code": 202303,
+      "name": "Natural gas, production UZ, at long-distance pipeline",
+      "location": "UZ"
+    },
+    {
+      "code": 216963,
+      "name": "Natural gas, production LY, at long-distance pipeline",
+      "location": "LY"
+    },
+    {
+      "code": 218782,
+      "name": "Natural gas, production TT, at long-distance pipeline",
+      "location": "TT"
+    },
+    {
+      "code": 222283,
+      "name": "Natural gas, production BE, at long-distance pipeline",
+      "location": "BE"
+    },
+    {
+      "code": 247683,
+      "name": "Natural gas, production SA, at long-distance pipeline",
+      "location": "SA"
+    },
+    {
+      "code": 250823,
+      "name": "Natural gas, production MY, at long-distance pipeline",
+      "location": "MY"
+    },
+    {
+      "code": 256412,
+      "name": "Natural gas, production BR, at long-distance pipeline",
+      "location": "BR"
+    },
+    {
+      "code": 272166,
+      "name": "Natural gas, production RO, at long-distance pipeline",
+      "location": "RO"
+    },
+    {
+      "code": 285640,
+      "name": "Natural gas, production AU, at long-distance pipeline",
+      "location": "AU"
+    },
+    {
+      "code": 292659,
+      "name": "Natural gas, production IR, at long-distance pipeline",
+      "location": "IR"
+    },
+    {
+      "code": 342286,
+      "name": "Natural gas, production DE, at long-distance pipeline",
+      "location": "DE"
+    },
+    {
+      "code": 344871,
+      "name": "Natural gas, production AE, at long-distance pipeline",
+      "location": "AE"
+    },
+    {
+      "code": 366590,
+      "name": "Natural gas, production NG, at long-distance pipeline",
+      "location": "NG"
+    },
+    {
+      "code": 370031,
+      "name": "Natural gas, production BO, at long-distance pipeline",
+      "location": "BO"
+    },
+    {
+      "code": 371162,
+      "name": "Natural gas, production KZ, at long-distance pipeline",
+      "location": "KZ"
+    },
+    {
+      "code": 410968,
+      "name": "Natural gas, production RU, at long-distance pipeline",
+      "location": "RU"
+    },
+    {
+      "code": 414589,
+      "name": "Natural gas, production TH, at long-distance pipeline",
+      "location": "TH"
+    },
+    {
+      "code": 426480,
+      "name": "Natural gas, production ES, at long-distance pipeline",
+      "location": "ES"
+    },
+    {
+      "code": 431101,
+      "name": "Natural gas, production MX, at long-distance pipeline",
+      "location": "MX"
+    },
+    {
+      "code": 432845,
+      "name": "Natural gas, production VE, at long-distance pipeline",
+      "location": "VE"
+    },
+    {
+      "code": 442034,
+      "name": "Natural gas, production AZ, at long-distance pipeline",
+      "location": "AZ"
+    },
+    {
+      "code": 461410,
+      "name": "Natural gas, production IT, at long-distance pipeline",
+      "location": "IT"
+    },
+    {
+      "code": 473887,
+      "name": "Natural gas, production US, at long-distance pipeline",
+      "location": "US"
+    },
+    {
+      "code": 477585,
+      "name": "Natural gas, production IQ, at long-distance pipeline",
+      "location": "IQ"
+    },
+    {
+      "code": 491818,
+      "name": "Natural gas, production CN, at long-distance pipeline",
+      "location": "CN"
+    },
+    {
+      "code": 497204,
+      "name": "Natural gas, production NL, at long-distance pipeline",
+      "location": "NL"
+    },
+    {
+      "code": 538751,
+      "name": "Natural gas, production CA, at long-distance pipeline",
+      "location": "CA"
+    },
+    {
+      "code": 542888,
+      "name": "Natural gas, production PL, at long-distance pipeline",
+      "location": "PL"
+    },
+    {
+      "code": 553152,
+      "name": "Natural gas, production DZ, at long-distance pipeline",
+      "location": "DZ"
+    },
+    {
+      "code": 572378,
+      "name": "Natural gas, production IN, at long-distance pipeline",
+      "location": "IN"
+    },
+    {
+      "code": 591117,
+      "name": "Natural gas, production TM, at long-distance pipeline",
+      "location": "TM"
+    },
+    {
+      "code": 594986,
+      "name": "Natural gas, production TR, at long-distance pipeline",
+      "location": "TR"
+    },
+    {
+      "code": 597816,
+      "name": "Natural gas, production OM, at long-distance pipeline",
+      "location": "OM"
+    },
+    {
+      "code": 610091,
+      "name": "Natural gas, production KW, at long-distance pipeline",
+      "location": "KW"
+    },
+    {
+      "code": 611370,
+      "name": "Natural gas, production ID, at long-distance pipeline",
+      "location": "ID"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "471 datasets `Natural gas, production …, at long-distance pipeline` per MJ carry `Natural gas, burned in gas turbine` at 0.00225 MJ, commented as the energy for seasonal storage. 430 of them carry the row once, also when they buy gas from several sources. 41 carry it twice, with the same amount and the same comment. These 41 are exactly the datasets where the country of production is also the location of the dataset.",
+  "exposure": "The second row makes up 0.6 to 5.4 % of the GWP of these datasets, with a median of 1.8 %. Each of the 41 is bought by one dataset, `Natural gas, high pressure, at consumer` for the same country.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I counted the rows of this supplier with this amount in all 478 datasets with this name pattern (seven are per Nm³ and carry another amount). GWP values come from FOEN's LCIA results workbook for the same version.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/88"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [
+    "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/38"
+  ],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "First recorded in [lci-bafu-catalog #38](https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/38).\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "id": "F93",
+  "issue": 93,
+  "title": "PVC emulsion polymerisation 411027 buys 1.355 kg of dichloromethane where 1.355 MJ of waste heat belongs",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 411027,
+      "name": "Emulsion polymerisation, polyvinylchlorid",
+      "location": "RER"
+    },
+    {
+      "code": 220186,
+      "name": "Polyvinylalcohol, at plant",
+      "location": "RER",
+      "role": "affected"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "411027 holds the energy and auxiliaries for polymerising 1 kg of PVC. It buys 1.355 kg of `Dichloromethane, at plant` (296388) and gives the electricity use as the reason in the comment.\n\nThe dataset uses 0.37639 kWh of electricity, and 0.37639 × 3.6 = 1.355. So the number is the waste heat of the electricity in MJ. The dataset has no waste heat row. The same comment stands on 80 other rows of the release. All 80 are `Heat, waste`, and all 80 match 3.6 times the electricity of their dataset to within 0.5 %.\n\nFOEN's report on photovoltaics of 2012 (Jungbluth, Tab. 15.15) shows this dataset with 1.36 MJ of waste heat, the same reason in the comment, and no dichloromethane.",
+  "exposure": "Dichloromethane makes up 87.5 % of the GWP of 411027: 4.83 of 5.52 kg CO₂-eq per kg. `Polyvinylalcohol, at plant` (220186) buys 1.94 kg of 411027, and 62 % of its 15.1 kg CO₂-eq per kg comes from this one row. Polyvinylbutyral buys the polyvinylalcohol.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I searched all exchange comments for this reason and compared the amounts with the electricity inputs. GWP values come from FOEN's LCIA results workbook for the same version.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/93"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Suggested correction: replace the dichloromethane input by an emission of 1.355 MJ `Heat, waste`.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

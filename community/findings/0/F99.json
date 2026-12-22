@@ -1,0 +1,339 @@
+{
+  "schema": 2,
+  "id": "F99",
+  "issue": 99,
+  "title": "61 datasets have a time period that ends before it starts",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 150527,
+      "name": "Disposal, wood parquet 2-layer, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 168686,
+      "name": "Disposal, soil nailing, sprayed concrete, reinforced",
+      "location": "CH"
+    },
+    {
+      "code": 171546,
+      "name": "Corrugated board, recycling fibre, double wall, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 175678,
+      "name": "xx Production of carton board boxes, gravure printing, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 177503,
+      "name": "Disposal, mineral wall cladding, limestone, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 183489,
+      "name": "Disposal, kitchen, front profile particle board, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 214821,
+      "name": "Disposal, kitchen, front profile solid wood, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 220616,
+      "name": "Disposal, crossbar-pole facade, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 227279,
+      "name": "Disposal, roller shutters, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 232219,
+      "name": "Disposal, glazing, 2-IV, U=1.1 W/m2K, 4 Float / 10 Kr / 4 Low E 1.1, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 233352,
+      "name": "Disposal, drop-arm awning, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 238906,
+      "name": "Disposal, paint, 1 coat, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 242385,
+      "name": "Disposal, 3-layered laminated wood board, 4% binder, to municipal waste incineration",
+      "location": "CH"
+    },
+    {
+      "code": 245146,
+      "name": "Disposal, kitchen, front profile metal, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 246686,
+      "name": "Disposal, building, window frame, plastic, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 246894,
+      "name": "Disposal, render carrier board, resin bound, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 250188,
+      "name": "Disposal, flooring, granolithic concrete, two layers, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 270717,
+      "name": "Disposal, sheet pile wall, strutted apart",
+      "location": "CH"
+    },
+    {
+      "code": 281846,
+      "name": "Disposal, artificial stone tiles, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 290268,
+      "name": "xx Production of carton board boxes, offset printing, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 290880,
+      "name": "Corrugated board, mixed fibre, single wall, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 291426,
+      "name": "Disposal, bored pile wall, overlapped, anchored",
+      "location": "CH"
+    },
+    {
+      "code": 291605,
+      "name": "Disposal, melamin coated kitchen worktop, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 292048,
+      "name": "Disposal, kitchen worktop, chromium steel, standard, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 302482,
+      "name": "Cogen unit ORC 1400kWth, wood burning, building",
+      "location": "CH"
+    },
+    {
+      "code": 302599,
+      "name": "Water, completely softened, at plant",
+      "location": "RER"
+    },
+    {
+      "code": 307626,
+      "name": "Disposal, ceramic tiles, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 321550,
+      "name": "Disposal, aluminium composite panel, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 328118,
+      "name": "Disposal, wood parquet mosaic, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 328355,
+      "name": "Disposal, flooring, granolithic concrete, one layer, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 348448,
+      "name": "xx Corrugated board, fresh fibre, single wall, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 371154,
+      "name": "Disposal, glazing, 2-IV, U=1.1 W/m2K, 4 Float or ESG / 16 Ar / 4 Low E 1.1 Float, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 383210,
+      "name": "Disposal, waste separation system, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 391186,
+      "name": "Disposal, terrazzo flooring, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 399817,
+      "name": "Nylon 6, at plant",
+      "location": "RER"
+    },
+    {
+      "code": 422699,
+      "name": "Disposal, paint, 2 coats, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 428236,
+      "name": "Disposal, aluminium blinds, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 432527,
+      "name": "Disposal, kitchen worktop, aluminiumtrihydroxide-acrylic glass, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 439559,
+      "name": "xx Nylon 6, glass-filled, at plant",
+      "location": "RER"
+    },
+    {
+      "code": 446598,
+      "name": "Disposal, sheet pile wall, anchored",
+      "location": "CH"
+    },
+    {
+      "code": 454745,
+      "name": "Packaging, corrugated board, mixed fibre, single wall, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 459195,
+      "name": "Disposal, kitchen worktop, chromium steel, high-end, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 461529,
+      "name": "Disposal, kitchen worktop, solid wood, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 473316,
+      "name": "Disposal, wood parquet 3-layer, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 487085,
+      "name": "Disposal, glazing, 3-IV, U=0.6 W/m2K, 4 Low E 1.1 Float or ESG / 14 Ar / 4 Float or ESG / 14 Ar / 4 Low E 1.1 Float, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 492983,
+      "name": "Disposal, diaphragm wall, 800mm",
+      "location": "CH"
+    },
+    {
+      "code": 510110,
+      "name": "Disposal, diaphragm wall, 400mm",
+      "location": "CH"
+    },
+    {
+      "code": 513752,
+      "name": "Potassium chloride, as K2O, at regional storehouse",
+      "location": "RER"
+    },
+    {
+      "code": 518864,
+      "name": "Disposal, xylolite flooring, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 527884,
+      "name": "Disposal, render carrier board, cement bound, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 538093,
+      "name": "Disposal, sheet pile wall, projecting, vibrated",
+      "location": "CH"
+    },
+    {
+      "code": 542037,
+      "name": "Disposal, sink, granite-acrylresin, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 549064,
+      "name": "Disposal, sink, chromium steel, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 549239,
+      "name": "Disposal, natural stone tiles, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 558724,
+      "name": "xx Corrugated board, recycling fibre, single wall, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 563772,
+      "name": "Disposal, glued laminated timbre, 2.5% binder, to municipal waste incineration",
+      "location": "CH"
+    },
+    {
+      "code": 564909,
+      "name": "xx Horn meal, at regional storehouse",
+      "location": "CH"
+    },
+    {
+      "code": 577997,
+      "name": "Iron sulphate, at plant",
+      "location": "RER"
+    },
+    {
+      "code": 590993,
+      "name": "Disposal, glazing, 3-IV, U=0.5 W/m2K, 4 Low E 1.1 Float / 12 Kr / 4 Float / 12 Kr / 4 Low E 1.1 Float, as building waste",
+      "location": "CH"
+    },
+    {
+      "code": 605508,
+      "name": "Water, decarbonised, at plant",
+      "location": "RER"
+    },
+    {
+      "code": 606596,
+      "name": "Disposal, bored pile wall, overlapped, strutted apart",
+      "location": "CH"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The start date is later than the end date in 61 datasets:\n\n- 46 datasets for waste management: 2021-01 to 2010-12\n- 14 datasets, mostly paper, chemicals and materials: 1993-01 to 1991-12\n- one dataset: 2001-01 to 2000-12\n\n55 of the 61 carry no warning such as `xx` or obsolete.",
+  "exposure": "This concerns the metadata only. A filter by year misses these datasets or misreads them.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I compared the start and the end of every dataset that gives both, as a date or as a year.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/99"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

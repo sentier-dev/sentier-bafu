@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F95",
+  "issue": 95,
+  "title": "Results workbooks: the GWP column counts biogenic methane as 0 in 2025 and as 27 in 2026, and the change log does not say so",
+  "kind": "difference",
+  "datasets": [
+    {
+      "code": 196268,
+      "name": "Disposal, packaging cardboard, 19.6% water, to sanitary landfill",
+      "location": "CH"
+    },
+    {
+      "code": 279937,
+      "name": "Electricity, hydropower, at reservoir power plant",
+      "location": "FI"
+    }
+  ],
+  "scope": "LCIA results workbooks of BAFU:2025 and BAFU:2026 v1, column IPCC 2021 GWP 100",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The GWP column treats biogenic methane differently in the two workbooks.\n\n- Disposal of packaging cardboard 196268 emits 0.054023 kg of biogenic methane per kg. Its inventory is the same in both years. Its GWP goes from 0.0157 to 1.4743 kg CO₂-eq per kg, which is 27.0 per kg of methane.\n- Reservoir power in Finland 279937 emits 0.00143 kg per kWh, also unchanged. Its GWP goes from 0.000075 to 0.038684 kg CO₂-eq per kWh, again 27.0.\n\n27 is the value of the IPCC's sixth report for methane that is not fossil, so the 2026 treatment follows the report. The change log of BAFU:2026 v1 and the information sheet of the workbook do not mention the change.\n\nOnly this column changed. The UBP column `Global warming` counts biogenic methane in both years: 1,528 UBP per kg for 196268.",
+  "exposure": "Results from the two years can't be compared directly where biogenic methane matters: landfill, reservoirs, manure and biogas. Of 9,477 datasets with an unchanged inventory of their own, 1,117 move by more than 2 %. Not all of that is methane.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I compared the two workbooks for datasets whose inventories are the same in both years, and divided the change in GWP by the biogenic methane they emit.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/95"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Suggested step: one line in the change log on the change of method.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}

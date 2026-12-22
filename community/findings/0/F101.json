@@ -1,0 +1,269 @@
+{
+  "schema": 2,
+  "id": "F101",
+  "issue": 101,
+  "title": "47 natural gas datasets that no dataset buys lack their main inputs",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 490856,
+      "name": "Natural gas, production AT, at long-distance pipeline",
+      "location": "RoE"
+    },
+    {
+      "code": 513781,
+      "name": "Natural gas, production AT, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 514034,
+      "name": "Natural gas, production AT, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 351115,
+      "name": "Natural gas, production BG, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 418414,
+      "name": "Natural gas, production BG, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 452825,
+      "name": "Natural gas, production BG, at long-distance pipeline",
+      "location": "RO"
+    },
+    {
+      "code": 167261,
+      "name": "Natural gas, production CZ, at long-distance pipeline",
+      "location": "PL"
+    },
+    {
+      "code": 178285,
+      "name": "Natural gas, production CZ, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 472915,
+      "name": "Natural gas, production CZ, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 184299,
+      "name": "Natural gas, production DK, at long-distance pipeline",
+      "location": "BE"
+    },
+    {
+      "code": 208027,
+      "name": "Natural gas, production DK, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 210843,
+      "name": "Natural gas, production DK, at long-distance pipeline",
+      "location": "RoE"
+    },
+    {
+      "code": 432408,
+      "name": "Natural gas, production DK, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 518111,
+      "name": "Natural gas, production DK, at long-distance pipeline",
+      "location": "PL"
+    },
+    {
+      "code": 573678,
+      "name": "Natural gas, production DK, at long-distance pipeline",
+      "location": "SE"
+    },
+    {
+      "code": 586399,
+      "name": "Natural gas, production DK, at long-distance pipeline",
+      "location": "NL"
+    },
+    {
+      "code": 151132,
+      "name": "Natural gas, production FI, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 221483,
+      "name": "Natural gas, production FI, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 238136,
+      "name": "Natural gas, production FI, at long-distance pipeline",
+      "location": "RoE"
+    },
+    {
+      "code": 183014,
+      "name": "Natural gas, production GR, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 245156,
+      "name": "Natural gas, production GR, at long-distance pipeline",
+      "location": "RoE"
+    },
+    {
+      "code": 431498,
+      "name": "Natural gas, production GR, at long-distance pipeline",
+      "location": "BG"
+    },
+    {
+      "code": 542009,
+      "name": "Natural gas, production GR, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 149356,
+      "name": "Natural gas, production HR, at long-distance pipeline",
+      "location": "RoE"
+    },
+    {
+      "code": 234723,
+      "name": "Natural gas, production HR, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 255532,
+      "name": "Natural gas, production HR, at long-distance pipeline",
+      "location": "HU"
+    },
+    {
+      "code": 354229,
+      "name": "Natural gas, production HR, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 376517,
+      "name": "Natural gas, production HR, at long-distance pipeline",
+      "location": "IT"
+    },
+    {
+      "code": 178062,
+      "name": "Natural gas, production HU, at long-distance pipeline",
+      "location": "HR"
+    },
+    {
+      "code": 243206,
+      "name": "Natural gas, production HU, at long-distance pipeline",
+      "location": "RO"
+    },
+    {
+      "code": 348968,
+      "name": "Natural gas, production HU, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 423162,
+      "name": "Natural gas, production HU, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 190599,
+      "name": "Natural gas, production RoE, at long-distance pipeline",
+      "location": "PL"
+    },
+    {
+      "code": 259149,
+      "name": "Natural gas, production RoE, at long-distance pipeline",
+      "location": "RoW"
+    },
+    {
+      "code": 327662,
+      "name": "Natural gas, production RoE, at long-distance pipeline",
+      "location": "UZ"
+    },
+    {
+      "code": 372066,
+      "name": "Natural gas, production RoE, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 503982,
+      "name": "Natural gas, production RoE, at long-distance pipeline",
+      "location": "IQ"
+    },
+    {
+      "code": 565413,
+      "name": "Natural gas, production RoE, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 477676,
+      "name": "Natural gas, production SE, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 519282,
+      "name": "Natural gas, production SE, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 178215,
+      "name": "Natural gas, production SK, at long-distance pipeline",
+      "location": "AT"
+    },
+    {
+      "code": 258654,
+      "name": "Natural gas, production SK, at long-distance pipeline",
+      "location": "RoE"
+    },
+    {
+      "code": 354292,
+      "name": "Natural gas, production SK, at long-distance pipeline",
+      "location": "RER"
+    },
+    {
+      "code": 460861,
+      "name": "Natural gas, production SK, at long-distance pipeline",
+      "location": "PL"
+    },
+    {
+      "code": 473302,
+      "name": "Natural gas, production SK, at long-distance pipeline",
+      "location": "Europe without Switzerland"
+    },
+    {
+      "code": 400731,
+      "name": "Transport, natural gas, onshore pipeline, long distance",
+      "location": "GQ"
+    },
+    {
+      "code": 341741,
+      "name": "Transport, natural gas, onshore pipeline, long distance",
+      "location": "AO"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "45 datasets `Natural gas, production …, at long-distance pipeline` have one input only: 0.00225 MJ for seasonal storage. They deliver 1 MJ of gas and have no input for the gas itself. Their comments give a pipeline distance of 0 km. That explains the missing transport, but not the missing gas.\n\nTwo datasets `Transport, natural gas, onshore pipeline, long distance`, for GQ (400731) and AO (341741), have four exchanges where the other 40 have 14. They lack the gas turbine, the pipeline, the gas losses and the methane emissions.\n\nNo dataset buys any of the 47.",
+  "exposure": "None inside the database. Whoever picks one of them gets almost nothing: 0.0002 kg CO₂-eq per MJ of gas, against 0.0026 to 0.049 for the other 426 per MJ, and 0.0013 kg per tkm, against 0.029 to 0.14.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`) with a small parser written for this check, not through an importer: 11,947 datasets, 420,063 exchanges. I counted the inputs of all 478 datasets of the first name and all 42 of the second. GWP values come from FOEN's LCIA results workbook for the same version.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/101"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "If these are unused leftovers, a warning in the name or their removal would be enough.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+}
