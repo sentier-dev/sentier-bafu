@@ -1,0 +1,109 @@
+{
+  "schema": 2,
+  "id": "F74",
+  "issue": 74,
+  "title": "15 gas electricity datasets have conflicting efficiency or generation metadata",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 527507,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "CN"
+    },
+    {
+      "code": 401772,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "CZ"
+    },
+    {
+      "code": 344437,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "DE"
+    },
+    {
+      "code": 744530,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "ES"
+    },
+    {
+      "code": 208274,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "FI"
+    },
+    {
+      "code": 608581,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "FR"
+    },
+    {
+      "code": 177139,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "GR"
+    },
+    {
+      "code": 584432,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "HR"
+    },
+    {
+      "code": 410436,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "HU"
+    },
+    {
+      "code": 421072,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "IE"
+    },
+    {
+      "code": 607160,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "IT"
+    },
+    {
+      "code": 466829,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "KR"
+    },
+    {
+      "code": 426915,
+      "name": "Electricity, natural gas, at CHP power plant",
+      "location": "SK"
+    },
+    {
+      "code": 513935,
+      "name": "Electricity, natural gas, at power plant",
+      "location": "ENTSO-E"
+    },
+    {
+      "code": 388470,
+      "name": "Electricity, natural gas, at power plant",
+      "location": "RME"
+    }
+  ],
+  "scope": "Efficiency and generation fields in 12 combined heat and power (CHP) records match their electricity-only counterparts, with three additional inconsistencies. Reference output 1 kWh.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "For FI 208274 the comment gives 25.6% and 10 GWh. The 6.30 MJ/kWh gas combustion input implies an allocated electrical efficiency of 57.14%, consistent with 57.1% and 880 GWh in Table A2. The comment matches the electricity-only entry in Table A1. Other examples include HR 584432 (29.0% vs 45.98%) and CN 527507 (53.9% vs 42.81%). The same pairing occurs in CZ, DE, ES, FR, GR, HU, IE, IT and KR. Separately, ENTSO-E 513935 reports 31.4% vs 51.36% implied by 7.01 MJ/kWh. SK 426915 gives 1,500 vs 20 GWh and RME 388470 gives 770,000 vs 4,900 GWh in the narrative and production-volume entries.",
+  "exposure": "Comment-based comparisons and production-volume weighting can be misleading. Changing explanatory text alone would leave fixed-exchange LCIA unchanged. The screen does not establish that gas inputs need to change.",
+  "method": "The [original BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) was checked against [Sentier’s SHA-256](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Compare each comment with the same region’s electricity-only record where available and [Oberschelp (2025), Tables A1 and A2](https://www.bafu.admin.ch/dam/de/sd-web/bioW32eljH3u/report_lci_electricity_from_natural_gas.pdf). Calculate 360 divided by the summed MJ of ‘Natural gas, burned in power plant or heat plant’ per kWh for percent efficiency. Compare both GWh values after removing thousands separators. Screen differences over 0.15 percentage points or conflicting volumes. For CHP the ratio reflects allocation and can differ from gross engineering efficiency.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-21",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/74"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person repeats the measurement on the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Please verify the source of the efficiency and generation fields and reconcile the metadata first. FI 208274 is the CHP record. The [existing FI unit report](https://github.com/sentier-dev/sentier-bafu/issues/28) concerns another dataset, 401085. [Issue 42](https://github.com/sentier-dev/sentier-bafu/issues/42) identifies 466829 and 388470 as consumers of combustion datasets with a separate gas-input discrepancy.\n\nAI assisted with the measurements and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
