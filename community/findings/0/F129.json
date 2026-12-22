@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F129",
+  "issue": 129,
+  "title": "Food drying 196933 discharges 1 m³ of water per kilogram of water removed",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 196933,
+      "name": "Drying of food, 1 kg water",
+      "location": "CH"
+    }
+  ],
+  "scope": "Removal of 1 kg of water from food in Switzerland.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The inventory buys 0.88 kWh of electricity and releases 1 m³ of water to water, equivalent to about 1,000 kg. The reference quantity and energy use both point to removal of 1 kg.",
+  "exposure": "The reported EF 3.1 water-use result is about −1.279 m³ world-eq per kg removed. Excluding the discharge credit gives an estimated +0.061 before accounting for any replacement flow.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Compare the reference flow, electricity input and water emission with Figures 21–22 of [Kägi et al. (2021), Life cycle assessment of tomatoes and green beans](https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf). The documented electricity demand of about 0.9 kWh per litre evaporated is consistent with removal of roughly one litre. The appendix also shows the 1 m³ discharge.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/129"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/129#issuecomment-7958313657",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check the dryer configuration. If water leaves as vapour, the expected flow is about 1 kg to air. If collected as condensate and discharged, about 0.001 m³ to water would correspond to 1 kg.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

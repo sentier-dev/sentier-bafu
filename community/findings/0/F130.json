@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F130",
+  "issue": 130,
+  "title": "Primary aluminium 534360 sends 7 kg of inert waste to landfill per kg of liquid aluminium",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 534360,
+      "name": "Aluminium, primary, liquid, at plant",
+      "location": "RER"
+    }
+  ],
+  "scope": "Per kg of liquid primary aluminium at a European plant.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The exchange to 509488 for disposal of inert waste with 5% water is 7 kg/kg aluminium. This corresponds to 7,000 kg per tonne. Table 3.5 in Stolz & Frischknecht (2016) carries the same amount and cites EAA 2008.",
+  "exposure": "Changing only 7 to 0.007 kg/kg in a sensitivity calculation reduces estimated Ecological Scarcity scores by 50.5% for non-radioactive waste, 23.5% for mineral resources and 2.1% overall. Estimated climate change falls by about 0.09%.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Compare the disposal exchange with the European model smelter in [OECD Figure 15](https://one.oecd.org/document/ENV/EPOC/WGWPR%282010%293/FINAL/en/pdf#page=33). Refractory material, waste alumina and other waste sum to 0.3 + 1.4 + 5.3 = 7 kg per tonne, or 0.007 kg/kg. The neighbouring carbon waste and filter dust exchanges are consistent with conversion from a tonne basis. The precise grouping of the inert waste categories still needs confirmation.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/130"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/130#issuecomment-7958315746",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please verify the category mapping and original tonne-to-kilogram conversion against the EAA source. If the three waste streams form this exchange, 0.007 kg/kg is the implied amount.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

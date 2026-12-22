@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "id": "F119",
+  "issue": 119,
+  "title": "Swiss railway bridges record tonnes of reinforcing and structural steel as kilograms",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 567317,
+      "name": "Railway track, on bridge, single track",
+      "location": "CH"
+    },
+    {
+      "code": 526208,
+      "name": "Railway track, on bridge, double track",
+      "location": "CH"
+    }
+  ],
+  "scope": "One kilometre-year of bridge track.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Reinforcing steel (545988) and low-alloyed steel (185969) are 18.553 and 19.883 kg for single track, and 29.1 and 31.2 kg for double track. Overpass inventories 619059 and 565184 use exactly 1,000 times those quantities with otherwise matching inventories.",
+  "exposure": "Scaling just those steel exchanges by 1,000 increases estimated GWP100 from 70,202 to 138,711 kg CO₂-eq/km-year for single track and from 115,608 to 223,093 for double track. Average track 245979 rises from 51,012 to about 54,100.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Compare the two steel purchases with Tables 15–16 of [Conrad et al. (2024), Swiss railway infrastructure study](https://www.aramis.admin.ch/Default?DocumentID=72489&Load=true). For single track, 1,744 and 1,869 tonnes divided by 94 years imply about 18,553 and 19,883 kg per km-year. As a cross-check, subtract the other freight contributions from rail freight and divide by the assumed steel distance. (24,140 − 456 − 625) / 600 ≈ 38.43 t, consistent with 38.436 t combined.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/119"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/119#issuecomment-7958273732",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check the tonne-to-kilogram conversion for both suppliers in both bridge datasets. Freight appears already consistent with the larger masses.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

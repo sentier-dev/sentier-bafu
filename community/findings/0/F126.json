@@ -1,0 +1,65 @@
+{
+  "schema": 2,
+  "id": "F126",
+  "issue": 126,
+  "title": "Four tomato inventories imply planting densities of only 1.5 to 15 seedlings per hectare",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 366205,
+      "name": "Tomatoes conventional, hors-sol heated, at greenhouse, late harvest",
+      "location": "CH"
+    },
+    {
+      "code": 372602,
+      "name": "Tomatoes conventional, hors-sol heated, at greenhouse, early harvest",
+      "location": "CH"
+    },
+    {
+      "code": 272960,
+      "name": "Tomatoes organic, tunnel, at farm",
+      "location": "CH"
+    },
+    {
+      "code": 371178,
+      "name": "Tomatoes conventional, hors-sol, at greenhouse",
+      "location": "ES"
+    }
+  ],
+  "scope": "Seedling supplier 395534, per kg of tomatoes.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The two heated Swiss systems use 4.8325E-06 seedlings/kg each. Swiss organic tunnel tomatoes use 9.38E-05 and the Spanish greenhouse uses 1.1538E-05. At the reported yields these mean 1.50, 1.50, 15.01 and 1.50 seedlings/ha respectively.",
+  "exposure": "At 15,000 seedlings/ha the estimated GWP100 rises from 0.306 to 0.461 kg CO₂-eq/kg in Spain and from 0.529 to 0.655 for Swiss organic tomatoes. These are sensitivities to the assumed planting density.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Multiply each seedling input by 310,000, 310,000, 160,000 or 130,000 kg/ha in the order listed. Figure 17 of [Kägi et al. (2021), Life cycle assessment of tomatoes and green beans](https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf) indicates around 15,000 seedlings/ha. For Spain, 15,000 / 130,000 = 0.11538 seedlings/kg, consistent with the appendix.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/126"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/126#issuecomment-7958275739",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F123",
+    "F124",
+    "F125",
+    "F127",
+    "F128"
+  ],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please establish the appropriate planting density for each production system and reconstruct the per-kg exchanges. The Spanish comparison suggests checking the hectare-to-m² conversion as well as yield units.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

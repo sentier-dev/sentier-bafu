@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "id": "F116",
+  "issue": 116,
+  "title": "Asphalt disposal appears both in mixtures and in the pavement layers buying them",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 964387,
+      "name": "National road, SDA surface layer, 0% recycling",
+      "location": "CH"
+    },
+    {
+      "code": 321987,
+      "name": "Footpath, AC base layer, 30% recycling",
+      "location": "CH"
+    },
+    {
+      "code": 933481,
+      "name": "Cantonal road, AC base layer, 30% recycling",
+      "location": "CH"
+    }
+  ],
+  "scope": "Swiss asphalt mixtures and pavement layers, per kg of mixture and per m² of layer.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Eleven mixtures include 1 kg of disposal service 509053 per kg of asphalt. Eighteen pavement layers also buy this service directly. In 16 the direct amount equals the asphalt purchased. Is the direct exchange for a pre-existing pavement?",
+  "exposure": "If both entries cover the same end of life, omitting direct disposal reduces the estimated climate impact of complete national road 495907 from 144.70 to 121.46 kg CO₂-eq/m².",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Sum direct inputs to 509053 and separately multiply each asphalt purchase by the supplier’s input to 509053. Exclude factory waste 593887. In 964387, 65 kg of asphalt from 61637 already entails 65 kg of disposal, and the layer adds 65 kg. In 321987 and 933481, purchases of 134 and 170 kg respectively both accompany 218.7 kg of direct disposal.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/116"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/116#issuecomment-7958292201",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please reconcile the layer and mixture boundaries with the [Asphalt Calculator](https://www.asphaltrechner.ch/) end-of-life modules and check the two 218.7 kg entries separately.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
