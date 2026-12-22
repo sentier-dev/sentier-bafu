@@ -28,8 +28,8 @@ The greys of the stage are worked out from the dark colour, each against the gro
 on: the quiet grey against the dark surface, the time on a tab against a tab under the pointer
 (white at 12 percent over the dark surface), the dim grey against the terminal.
 
-The hue of the colour is not where the two signals of the site are (amber for waiting,
-red-brown for failed): a reader must not take the site's colour for a status.
+The hue of the colour is not where the three signals of the site are (amber for waiting,
+red-brown for failed, green for good): a reader must not take the site's colour for a status.
 
 Standard library only.
 """
@@ -43,6 +43,7 @@ ON = "#f0ebe1"  # the text of the dark surface
 TAB = 0.12  # white over the dark surface: a tab under the pointer
 KEYS = ("color", "dark", "tint", "soft")
 SIGNAL_HUES = (345.0, 60.0)  # from red-brown through amber, in degrees
+GOOD_HUES = (90.0, 170.0)  # the greens, where "good" and its tint are
 GREY_BELOW = 0.12  # a colour this weak has no hue to mistake
 TEXT, STRONG, MARK = 4.5, 7.0, 3.0  # contrast ratios: text, the stage's text, a mark
 ARROW = (
@@ -154,6 +155,12 @@ def read(config):
     if strength >= GREY_BELOW and (degrees >= low or degrees <= high):
         wrong.append(
             f"the hue of {colour} is {degrees:.0f} degrees, where the signals for waiting and failed are "
+            f"({low:g} to {high:g} degrees): a reader would take the site's colour for a status"
+        )
+    low, high = GOOD_HUES
+    if strength >= GREY_BELOW and low <= degrees <= high:
+        wrong.append(
+            f"the hue of {colour} is {degrees:.0f} degrees, where the signal for good is "
             f"({low:g} to {high:g} degrees): a reader would take the site's colour for a status"
         )
     if wrong:

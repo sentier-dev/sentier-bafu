@@ -352,6 +352,7 @@ class SiblingSite(unittest.TestCase):
             "#b07a1b": "text in the index colour on the paper",        # the amber of "waiting"
             "#6e5540": "where the signals for waiting and failed are",  # readable, but a signal's hue
             "#8c2f2a": "where the signals for waiting and failed are",  # the red-brown of "failed"
+            "#2f6b4f": "where the signal for good is",                  # readable, but a green
         }
         for colour, why in cases.items():
             with self.subTest(colour), tempfile.TemporaryDirectory() as tmp:
@@ -372,10 +373,24 @@ class IndexColour(unittest.TestCase):
                                  ("--index-soft", "var(--sage)"), ("--index-tint", "var(--sage-tint)")):
                 self.assertIn(f"{token}: {value};", style)
 
-    def test_the_stylesheets_own_green_passes_the_rules_a_configured_colour_must_pass(self):
-        colours = theme.read({"index": GREEN})
-        self.assertEqual((colours["index"], colours["index-dark"], colours["index-tint"], colours["index-soft"]),
-                         (GREEN["color"], GREEN["dark"], GREEN["tint"], GREEN["soft"]))
+    def test_the_stylesheets_own_green_can_be_read_but_is_no_index_colour(self):
+        # it is the green of "good": every pair can be read, and only its hue is refused
+        with self.assertRaises(ValueError) as refused:
+            theme.read({"index": GREEN})
+        lines = str(refused.exception).splitlines()[1:]
+        self.assertEqual(len(lines), 1, lines)
+        self.assertIn("where the signal for good is (90 to 170 degrees)", lines[0])
+
+    def test_the_colours_of_the_sites_are_clear_of_every_signal(self):
+        for colour in ("#3e5c76", AUBERGINE):  # BAFU, AGRIBALYSE
+            with self.subTest(colour):
+                self.assertEqual(theme.read({"index": colour})["index"], colour)
+        style = (ROOT / "site/style.css").read_text()
+        for token in ("--good", "--wait", "--fail"):
+            value = re.search(rf"^  {token}: (#[0-9a-f]{{6}});", style, re.M).group(1)
+            with self.subTest(token), self.assertRaises(ValueError) as refused:
+                theme.read({"index": value})
+            self.assertIn("a reader would take the site's colour for a status", str(refused.exception))
 
     def test_what_is_not_given_is_worked_out_and_can_be_read(self):
         for colour in ("#3e5c76", AUBERGINE, "#2f5f63", "#1f1f1f", "#454545"):
