@@ -1,0 +1,4 @@
+- **Same as Before:** BAFU's files, the links to EF 3.1 flows and the impact factors.
+- **Added by our build:** the [import fixes and the community patches](../patch-and-build.md).
+- **On this site:** Patched copy.
+- **Database:** `bafu-2026-v1-patched`

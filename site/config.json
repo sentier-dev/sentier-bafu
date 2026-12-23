@@ -18,7 +18,13 @@
     {
       "id": "2026-v1",
       "name": "BAFU:2026 v1",
-      "archive_sha256": "cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5"
+      "archive_sha256": "cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5",
+      "published": {
+        "name": "BAFU:2026 Version 1",
+        "date": "2026-06-22",
+        "place": "openLCA Nexus",
+        "url": "https://nexus.openlca.org/database/BAFU"
+      }
     },
     {
       "id": "2026-v2",
@@ -101,7 +107,32 @@
     "comparison": "75 impact results changed. All 75 were in datasets and impact categories that the patches and import fixes could affect. This check allows changes of any size in either direction."
   },
   "case_review": true,
-  "comparison_page": {"score_summary": true},
+  "comparison_page": {
+    "score_summary": true,
+    "intro": "BAFU:2026 Version 1 as our build reads it, beside the patched copy of the same version.",
+    "sides": {
+      "release": "2026-v1",
+      "before": {
+        "note": "Not the newer Version 2.",
+        "summary": "Our build links it to EF 3.1 flows. No import fixes, no patches.",
+        "details": "site/comparison/before.md",
+        "selected": {
+          "name": "BAFU:2026 Version 1 with the import fixes",
+          "summary": "Our build links it to EF 3.1 flows. The import fixes are in both sides and change no result."
+        }
+      },
+      "after": {
+        "name": "Patched copy of BAFU:2026 Version 1",
+        "link": {"text": "How the copy is made", "page": "patch-and-build.html"},
+        "note": "Modified Data, made here. Not a BAFU release.",
+        "summary": "The same, with the import fixes and the community patches.",
+        "details": "site/comparison/after.md",
+        "selected": {
+          "summary": "The same, with only the patches of the selected cases."
+        }
+      }
+    }
+  },
   "inventory_quality": true,
   "inventory_page": "inventory.html",
   "nav_parents": {

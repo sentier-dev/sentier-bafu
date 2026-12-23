@@ -1,0 +1,7 @@
+- **From BAFU:** every dataset, amount, unit and supplier, as in the ecoSpold v1 files.
+- **Added by our build:** 2,566 of the 2,679 elementary flows are linked to an EF 3.1 flow through [sentier-mappings at 179aab3](https://github.com/sentier-dev/sentier-mappings/tree/179aab3047c982e8cfa40b318da8be4b3e057782/data/bafu-2026-v1__ef-3.1), with the amount converted where the unit differs. The other 113 count in no result.
+- **Water use:** a flow that names a country takes that country's factor where there is one.
+- **Not applied:** the import fixes and the community patches.
+- **Not used:** BAFU:2026 Version 2, published on 17 December 2026. The Nexus page lists it above Version 1.
+- **On this site:** BAFU:2026 v1.
+- **Database:** `bafu-2026`

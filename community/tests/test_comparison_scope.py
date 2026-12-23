@@ -3,6 +3,7 @@
 import itertools
 import json
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -28,6 +29,53 @@ class ComparisonScopeTests(unittest.TestCase):
         self.assertIn('href="reference.html">Published reference results</a>', html)
         self.assertIn("4 products", html)
         self.assertIn("Agrees 3 · Differs 1", html)
+
+    def cards(self, before="BAFU:2026 v1", **sides):
+        root = Path(__file__).resolve().parents[2]
+        site = SimpleNamespace(
+            root=root, config=json.loads((root / "site/config.json").read_text()),
+            target=lambda link, source: (link, False))
+        config = site.config["comparison_page"]
+        if sides:
+            config = {"sides": {**config["sides"], **sides}}
+        data = {"before": {"label": before, "about": "What the run says of it."},
+                "after": {"label": "Patched copy", "about": None}}
+        return comparison.state_cards(site, data, None, config, str)
+
+    def test_the_first_card_names_the_published_release_links_it_and_says_what_was_done(self):
+        before, after = self.cards().split('<div class="comparison-state"')[1:]
+        self.assertIn('comparison-state-name">BAFU:2026 Version 1</strong>', before)
+        self.assertIn('href="https://nexus.openlca.org/database/BAFU"', before)
+        self.assertIn('datetime="2026-06-22"', before)
+        self.assertIn("Not the newer Version 2", before.partition("<details")[0])
+        self.assertIn("No import fixes, no patches", before.partition("<details")[0])
+        self.assertNotIn("<details open", before + after)
+        for said in ("linked to an EF 3.1 flow", "Not applied", "Version 2", "<code>bafu-2026</code>"):
+            self.assertIn(said, before)
+        self.assertNotIn("What the run says of it", before)
+        self.assertNotIn("nexus.openlca.org", after)
+        self.assertIn("<code>bafu-2026-v1-patched</code>", after)
+
+    def test_a_run_of_another_release_is_not_described_as_this_one(self):
+        cards = self.cards(before="BAFU:2026 v2")
+        self.assertIn('comparison-state-name">BAFU:2026 v2</strong>', cards)
+        self.assertIn("What the run says of it", cards)
+        self.assertNotIn("nexus.openlca.org", cards)
+        self.assertNotIn("Version 1", cards)
+        with self.assertRaisesRegex(ValueError, "does not have: 2031-v1"):
+            self.cards(release="2031-v1")
+
+    def test_the_card_names_the_flow_links_the_build_uses(self):
+        root = Path(__file__).resolve().parents[2]
+        pins = tomllib.loads((root / "src/bafu_brightway/sources.toml").read_text())["source"]
+        commit = next(p["ref"] for p in pins if p["name"] == "sentier-mappings")
+        text = (root / "site/comparison/before.md").read_text()
+        self.assertIn(f"sentier-mappings/tree/{commit}/data/bafu-2026-v1__ef-3.1", text)
+        self.assertIn(f"sentier-mappings at {commit[:7]}]", text)
+        measured = (root / "docs/brightway-build.md").read_text()
+        self.assertIn("| BAFU flows linked to an EF 3.1 flow | 2,566 of 2,679 |", measured)
+        self.assertIn("2,566 of the 2,679 elementary flows", text)
+        self.assertIn(f"The other {2679 - 2566} count in no result", text)
 
     def test_a_zero_change_measurement_requires_a_recorded_cause(self):
         site = SimpleNamespace(label=str)

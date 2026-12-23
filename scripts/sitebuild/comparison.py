@@ -5,7 +5,7 @@ import json
 
 from . import findings
 from .cases import patch_key
-from .text import esc, plural, thousands
+from .text import day, esc, ext, plural, thousands
 
 
 def measured_sets(site, record, data, diagnostics):
@@ -89,19 +89,64 @@ def step_selector(sets):
             '<div class="table-wrap"><table class="ba-table ba-values" data-step-table></table></div></details></div>')
 
 
+def state_card(key, name, lines, selected_name=None):
+    own = f' data-selected-name="{esc(selected_name)}"' if selected_name else ""
+    return (f'<div class="comparison-state"{own}><p class="comparison-state-label">{key.capitalize()}</p>'
+            f'<strong class="comparison-state-name">{esc(name)}</strong>{lines}</div>')
+
+
+def state_cards(site, data, diagnostics, config, said):
+    """What the comparison starts from and what it ends at, as two cards.
+
+    A run names its two sides in a few words. Where the site says more about them
+    (`comparison_page.sides`), the card has the name the provider published the release
+    under, a link to the original, and what was done to it: in one line, and in full behind
+    "Details". It is used only when the run compared that release; for any other run the
+    card says what the run said."""
+    sides = (data["before"], data["after"]) if data else (diagnostics["states"][0], diagnostics["states"][-1])
+    known = config.get("sides") or {}
+    release = next((r for r in site.config["releases"] if r["id"] == known["release"]), None) if known else None
+    if known and not release:
+        raise ValueError(f'comparison_page.sides names a release the site does not have: {known["release"]}')
+    if release and sides[0]["label"] != release["name"]:
+        known = {}
+    cards = ""
+    for key, side in zip(("before", "after"), sides, strict=True):
+        words = known.get(key)
+        if not words:
+            about = f'<p class="comparison-state-summary" data-whole>{said(side["about"])}</p>' if side.get("about") else ""
+            cards += state_card(key, side["label"], about)
+            continue
+        published = release.get("published") if key == "before" else None
+        name, note, link = words.get("name") or side["label"], words.get("note", ""), words.get("link")
+        lines = f'<p class="comparison-state-note"><a href="{esc(link["page"])}">{esc(link["text"])}</a></p>' if link else ""
+        if published:
+            name = published["name"]
+            lines = f'<p class="comparison-state-note">{ext(published["url"], "Original on " + esc(published["place"]))}</p>'
+            note = f'Published on {day(published["date"], long=True)}. {esc(note)}'.strip()
+        else:
+            note = esc(note)
+        lines += f'<p class="comparison-state-note">{note}</p>' if note else ""
+        selected = words.get("selected") or {}
+        lines += f'<p class="comparison-state-summary" data-whole>{esc(words["summary"])}</p>'
+        if selected.get("summary"):
+            lines += f'<p class="comparison-state-summary" data-selected hidden>{esc(selected["summary"])}</p>'
+        if words.get("details"):
+            from . import prose
+            shown, _ = prose.render(site, (site.root / words["details"]).read_text(encoding="utf-8"), words["details"])
+            lines += (f'<details class="comparison-state-details" data-whole><summary>Details<span class="visually-hidden"> of {esc(name)}'
+                      f'</span></summary>{shown}</details>')
+        cards += state_card(key, name, lines, selected.get("name"))
+    return cards
+
+
 def opening(site, data, diagnostics, back, config, said, sets=None):
     cases = findings.recent(site)
     options = "".join(
         f'<label><input type="checkbox" name="case" value="{esc(f["id"])}"> '
         f'<span><strong>{esc(f["id"])}</strong> · {esc(f["title"])}</span></label>' for f in cases
     )
-    sides = (data["before"], data["after"]) if data else (diagnostics["states"][0], diagnostics["states"][-1])
-    pair = "".join(
-        f'<div class="comparison-state"><p class="comparison-state-label">{label}</p>'
-        f'<strong class="comparison-state-name">{esc(side["label"])}</strong>'
-        + (f'<p class="comparison-state-detail">{said(side["about"])}</p>' if side.get("about") else "") + '</div>'
-        for label, side in zip(("Before", "After"), sides, strict=True)
-    )
+    pair = state_cards(site, data, diagnostics, config, said)
     build = site.walk_page or site.patched_page or "index.html"
     run = config.get("run_url") or (back[0] if back else build)
     sources = config.get("sources_url", "sources.html")
@@ -114,8 +159,9 @@ def opening(site, data, diagnostics, back, config, said, sets=None):
     whole = whole_result(data, diagnostics, config) + '<p>' + " · ".join(links) + '</p>'
     templates = "".join(f'<template data-result-case="{esc(f["id"])}">{case_result(site, f, data, sets and f["id"] in sets["cases"])}</template>' for f in cases)
     from .beforeafter import as_data
+    start = (data["before"] if data else diagnostics["states"][0])["label"]
     payload = ('<script type="application/json" data-case-measurements>'
-               + as_data(json.dumps(sets, ensure_ascii=False, separators=(",", ":"))) + "</script>") if sets else ""
+               + as_data(json.dumps({**sets, "start": start}, ensure_ascii=False, separators=(",", ":"))) + "</script>") if sets else ""
     intro = config.get("intro") or (data or diagnostics)["title"]
     return (f'<div class="comparison-opening"><p class="comparison-crumb"><a href="{esc(build)}">Build</a></p>'
             f'<h1 class="comparison-title">Comparison</h1><p class="comparison-intro">{esc(intro)}</p>'
