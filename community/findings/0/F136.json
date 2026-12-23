@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F136",
+  "issue": 136,
+  "title": "Electric city-car operation lacks the HFC-134a release corresponding to 4.99 mg/km of refrigerant",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 497547,
+      "name": "Electric passenger car, LiMn₂O₄, city car, operation",
+      "location": "CH"
+    },
+    {
+      "code": 364668,
+      "name": "Electric city car, certified electricity variant",
+      "location": "CH"
+    }
+  ],
+  "scope": "One vehicle-km; both city-car operation variants.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Both buy 4.99 mg R134a (191385) per vehicle-km; their documentation indicates a corresponding release, but HFC-134a to air (648) is absent. A refrigerant purchase alone would not prove an emission; the documented leakage is the relevant evidence.",
+  "exposure": "Direct climate sensitivity +7.63 g CO₂-eq/km. No direct consumers in the earlier scan; direct users are affected.",
+  "method": "For each XML dataset, compare the R134a purchase with the HFC-134a elementary flow in the air compartments and check its leakage remark. At GWP100 1,530, 4.99e-6 × 1,530 = 0.0076347 kg CO₂-eq/km.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/136"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Verify whether leakage is already represented elsewhere (e.g., servicing or end-of-life); restore the documented release if missing. Related [#7](https://github.com/sentier-dev/sentier-bafu/issues/7) concerns emissions from refrigerant manufacture, not vehicle operation.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
