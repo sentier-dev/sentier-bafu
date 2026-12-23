@@ -18,7 +18,8 @@
   ],
   "scope": "One kilometre-year of bridge track.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Reinforcing steel (545988) and low-alloyed steel (185969) are 18.553 and 19.883 kg for single track, and 29.1 and 31.2 kg for double track. Overpass inventories 619059 and 565184 use exactly 1,000 times those quantities with otherwise matching inventories.",
   "exposure": "Scaling just those steel exchanges by 1,000 increases estimated GWP100 from 70,202 to 138,711 kg CO₂-eq/km-year for single track and from 115,608 to 223,093 for double track. Average track 245979 rises from 51,012 to about 54,100.",

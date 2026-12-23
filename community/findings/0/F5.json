@@ -7,7 +7,8 @@
   "datasets": [],
   "scope": "flow list, all releases",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The release files declare chloride to water with seven sub-compartments, in 1,397 exchanges: river (644), groundwater, long-term (234), groundwater (140), unspecified (120), ocean (103), river, long-term (91) and lake (65). The published flow list carries one `Chloride` without a sub-compartment. This is a question of structure, not a value defect.",
   "exposure": "",
@@ -36,5 +37,5 @@
     "role": "flow curator"
   },
   "retained": [],
-  "notes": "The Brightway Flows crosswalk for BAFU:2026 v1 was read on 22 December 2026. It maps the seven sub-compartments to six flows. `groundwater, long-term` and `river, long-term` share one, and the crosswalk marks both as a close match, not an exact one."
+  "notes": "The Brightway Flows crosswalk for BAFU:2026 v1 was read on 22 December 2026. It maps the seven sub-compartments to six flows. `groundwater, long-term` and `river, long-term` share one, and the crosswalk marks both as a close match, not an exact one.\n\nBAFU:2026 v2 still has the seven sub-compartments, in 1,375 exchanges."
 }

@@ -18,7 +18,8 @@
   ],
   "scope": "1 MJ of residential heat, with hydrogen delivered by truck.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Both variants use 1.787E-06 tanks and 0.000734 kWh per MJ heat. The Type IV tank holds 10 kg H₂ and the Type I tank 35 kg. Table 37 specifies 16 Type IV tanks and five Type I tanks. The electricity input also appears to omit the extra compression needed for Type IV storage.",
   "exposure": "Using those assumptions raises estimated GWP100 from 58.53 to about 80.08 g CO₂-eq/MJ. The result depends on tank sizing and where compression is accounted for.",

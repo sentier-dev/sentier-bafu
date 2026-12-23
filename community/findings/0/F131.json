@@ -18,7 +18,8 @@
   ],
   "scope": "1 MJ of district heat delivered to a Swiss consumer.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The economic mix buys 0.081363 kWh of wood cogeneration electricity from 598783. The exergy mix has 0.081363 MJ of wood cogeneration heat instead. The wood-specific economic inventory 602254 identifies heat supplier 567895.",
   "exposure": "Substituting the heat supplier with the same numerical quantity lowers estimated GWP100 from 26.22 to 22.13 g CO₂-eq/MJ and Ecological Scarcity from 55.92 to 40.05 UBP/MJ.",

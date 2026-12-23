@@ -18,7 +18,8 @@
   ],
   "scope": "Swiss sewer construction and disposal, per metre.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The four freight exchanges to 243234 total 267.43 tkm/m for GFRP construction and 594.20 tkm/m for PP-HM disposal. Reconstructing freight from the corresponding materials gives about 214.23 and 567.68 tkm/m. Are there additional loads or different distances for these profiles?",
   "exposure": "The differences under these assumptions are 53.20 and 26.52 tkm per metre. The distance assumptions are the main uncertainty.",

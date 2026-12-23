@@ -13,7 +13,8 @@
   ],
   "scope": "Per kg of liquid primary aluminium at a European plant.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The exchange to 509488 for disposal of inert waste with 5% water is 7 kg/kg aluminium. This corresponds to 7,000 kg per tonne. Table 3.5 in Stolz & Frischknecht (2016) carries the same amount and cites EAA 2008.",
   "exposure": "Changing only 7 to 0.007 kg/kg in a sensitivity calculation reduces estimated Ecological Scarcity scores by 50.5% for non-radioactive waste, 23.5% for mineral resources and 2.1% overall. Estimated climate change falls by about 0.09%.",

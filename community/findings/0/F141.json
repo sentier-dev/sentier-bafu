@@ -1,0 +1,47 @@
+{
+  "schema": 2,
+  "id": "F141",
+  "issue": 141,
+  "title": "Zinc coating for hydrogen pipeline buys sodium carbonate rather than coating metal",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 463817,
+      "name": "Zinc coating for hydrogen pipeline",
+      "location": "RER"
+    }
+  ],
+  "scope": "Per kg coating; two Swiss pipeline construction inventories use it.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "1 kg sodium carbonate (358710) per kg coating; no zinc-bearing material despite zinc elementary emissions. Two pipeline construction inventories (371388, 449271) each buy 446.1 kg coating/km.",
+  "exposure": "Distribution pipeline sensitivities: climate change +4.3%, Ecological Scarcity 2021 +20.8%, mineral/metal resource use +160.5%.",
+  "method": "Compare original coating input and zinc emissions; Sacchi & Bauer (2024), [LCA of Power-to-X processes and applications in the residential sector](https://www.bafu.admin.ch/dam/de/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf), Table 27 confirms coating amount. Sensitivity using pure-zinc supplier 236764: ΔI = 446.1 × (I[236764] − I[358710]) per km.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/141"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/141#issuecomment-8004289515",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F142"
+  ],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Verify actual alloy and coating technology. The revised CLIC model uses Al-Zn-Si, so pure zinc is a diagnostic scenario rather than the prescribed replacement.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results.\n\nThe second measurement asks whether 446.1 kg of coating is right for the distribution pipeline. At the same thickness it would be about 38 kg."
+}

@@ -13,7 +13,8 @@
   ],
   "scope": "One m²-year of Swiss railway platform.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The inventory purchases 0.000702 kg of bitumen sealing and 0.006512 kg of reinforcing steel per m²-year. Both small figures also appear in the report appendix. The material schedule and service lives imply about 0.700 kg and 0.06514 kg respectively.",
   "exposure": "Changing both quantities raises estimated GWP100 from 6.056 to 7.100 kg CO₂-eq/m²-year (+17.2%). Estimated impact for average track 245979 increases by 0.73%.",

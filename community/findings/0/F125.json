@@ -18,7 +18,8 @@
   ],
   "scope": "Heat per kg of Swiss greenhouse tomatoes, late and early harvests.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Supplier 358951 provides 4.9098 and 6.7097 MJ/kg respectively. Those numbers closely match the heat requirement expressed in kWh/kg. The auxiliary electricity inputs of 0.048969 and 0.06701 kWh/kg also agree with the documented 1% of heating demand on that basis.",
   "exposure": "Multiplying just these purchased heat quantities by 3.6 adds an estimated 0.97 and 1.32 kg CO₂-eq/kg of tomatoes respectively.",

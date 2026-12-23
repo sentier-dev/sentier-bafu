@@ -28,7 +28,8 @@
   ],
   "scope": "Seedling supplier 395534, per kg of tomatoes.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The two heated Swiss systems use 4.8325E-06 seedlings/kg each. Swiss organic tunnel tomatoes use 9.38E-05 and the Spanish greenhouse uses 1.1538E-05. At the reported yields these mean 1.50, 1.50, 15.01 and 1.50 seedlings/ha respectively.",
   "exposure": "At 15,000 seedlings/ha the estimated GWP100 rises from 0.306 to 0.461 kg CO₂-eq/kg in Spain and from 0.529 to 0.655 for Swiss organic tomatoes. These are sensitivities to the assumed planting density.",

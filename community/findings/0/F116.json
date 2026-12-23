@@ -23,7 +23,8 @@
   ],
   "scope": "Swiss asphalt mixtures and pavement layers, per kg of mixture and per m² of layer.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Eleven mixtures include 1 kg of disposal service 509053 per kg of asphalt. Eighteen pavement layers also buy this service directly. In 16 the direct amount equals the asphalt purchased. Is the direct exchange for a pre-existing pavement?",
   "exposure": "If both entries cover the same end of life, omitting direct disposal reduces the estimated climate impact of complete national road 495907 from 144.70 to 121.46 kg CO₂-eq/m².",
@@ -50,5 +51,5 @@
     "role": "maintainer"
   },
   "retained": [],
-  "notes": "Please reconcile the layer and mixture boundaries with the [Asphalt Calculator](https://www.asphaltrechner.ch/) end-of-life modules and check the two 218.7 kg entries separately.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+  "notes": "Please reconcile the layer and mixture boundaries with the [Asphalt Calculator](https://www.asphaltrechner.ch/) end-of-life modules and check the two 218.7 kg entries separately.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome.\n\nIn BAFU:2026 v2 the eleven mixtures are unchanged. 15 pavement layers buy the service directly, 13 of them in the amount of the asphalt they buy."
 }

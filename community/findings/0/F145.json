@@ -1,0 +1,47 @@
+{
+  "schema": 2,
+  "id": "F145",
+  "issue": 145,
+  "title": "NMC111 cathode 365733 links to active material rather than the electrode paste",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 365733,
+      "name": "Cathode",
+      "location": "GLO"
+    }
+  ],
+  "scope": "Per kg cathode.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "0.89 kg positive active material (231870) is used instead of 0.89 kg positive electrode paste (572601), apparently bypassing binder, carbon black, solvent and preparation. Comparable NMC622 and historical workbook use paste.",
+  "exposure": "+1.19 kg cumulative fossil CO₂/kg cathode; +5.8% for NMC111 cell 439753 in sensitivity.",
+  "method": "Compare XML supplier IDs and follow paste bill of materials; compare the same 0.89 kg functional-unit coefficient in historical workbook and NMC622. Diagnostic substitution 231870 → 572601.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/145"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/145#issuecomment-8004292241",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F144"
+  ],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Confirm the cathode/paste reference mass and restore paste link if supported.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}

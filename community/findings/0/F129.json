@@ -13,7 +13,8 @@
   ],
   "scope": "Removal of 1 kg of water from food in Switzerland.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The inventory buys 0.88 kWh of electricity and releases 1 m³ of water to water, equivalent to about 1,000 kg. The reference quantity and energy use both point to removal of 1 kg.",
   "exposure": "The reported EF 3.1 water-use result is about −1.279 m³ world-eq per kg removed. Excluding the discharge credit gives an estimated +0.061 before accounting for any replacement flow.",

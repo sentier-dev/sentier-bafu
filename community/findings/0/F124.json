@@ -36,14 +36,16 @@
   },
   "sent": null,
   "answer": null,
-  "fixed_in": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "The material amounts are now one thousandth of the old ones, as the finding proposed.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/160"
+  },
   "closed": null,
   "related": [],
   "threads": [],
-  "next": {
-    "action": "Report to FOEN with the next batch.",
-    "role": "maintainer"
-  },
+  "next": null,
   "retained": [],
   "notes": "Please verify whether the yield denominator was entered in tonnes where kilograms were needed. Reconcile the rolling and moulding services with the corrected material quantities, including the small discrepancy between granulate and moulding.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
 }

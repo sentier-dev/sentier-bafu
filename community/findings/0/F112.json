@@ -18,7 +18,8 @@
   ],
   "scope": "1 MJ of heat from a direct methanol fuel cell, with carbon from direct air capture.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Both heat inventories consume 0.01743 kg methanol/MJ. The grid-electricity route emits 0.01195 kg biogenic CO₂/MJ and the renewable route 0.02391 kg. Their electricity counterparts report 0.6798 kg CO₂ per 0.4954 kg methanol.",
   "exposure": "The difference is about 12 g biogenic CO₂/MJ. It affects carbon balances and methods that characterise this flow. A method assigning zero to biogenic CO₂ would show no direct change.",

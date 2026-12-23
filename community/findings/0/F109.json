@@ -13,7 +13,8 @@
   ],
   "scope": "1 kg gaseous hydrogen at 30 bar from the Moroccan autonomous PV and wind plant.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The inventory includes 8.71E-08 units each of a 5 MW offshore tower (615507), offshore moving parts (198105) and an offshore jacket substructure (609279) per kg H₂. The plant description points to onshore wind, although the report also contains offshore references. Is the offshore equipment a deliberate proxy?",
   "exposure": "The three components contribute an estimated 0.595 kg CO₂-eq/kg H₂. A sensitivity calculation substituting onshore equipment and adjusting for capacity and lifetime gives about 0.797–0.851 kg CO₂-eq/kg H₂ compared with 1.203 in the baseline. The result depends on the equipment assumed.",
@@ -40,5 +41,5 @@
     "role": "maintainer"
   },
   "retained": [],
-  "notes": "Please check the wind technology and sizing in the source model. If offshore equipment is a proxy, could you document why the jacket is included? Otherwise, please review the equipment links and amounts.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+  "notes": "Please check the wind technology and sizing in the source model. If offshore equipment is a proxy, could you document why the jacket is included? Otherwise, please review the equipment links and amounts.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome.\n\nBAFU:2026 v2 changed the solar supplier. The three offshore parts are still there."
 }

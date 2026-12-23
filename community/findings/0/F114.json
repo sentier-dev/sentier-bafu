@@ -23,7 +23,8 @@
   ],
   "scope": "Swiss DN 300, 600 and 800 sewer construction, per metre.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Gravel inputs to supplier 292551 sum to 3.776, 5.124 and 5.615 kg/m. Treating these numbers as m³ and applying a density of 1,800 kg/m³ gives 6,797, 9,223 and 10,107 kg/m, consistent with the freight quantities.",
   "exposure": "With that density conversion, estimated complete-system climate impacts rise from 366.4 to 387.4, 761.4 to 789.9 and 960.6 to 991.8 kg CO₂-eq/m respectively.",

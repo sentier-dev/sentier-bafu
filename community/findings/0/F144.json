@@ -1,0 +1,52 @@
+{
+  "schema": 2,
+  "id": "F144",
+  "issue": 144,
+  "title": "NMC111 hydroxide 525545 appears to use sulfate masses with metal suppliers",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 525545,
+      "name": "Hydroxide, for Li-ion NMC111 battery",
+      "location": "GLO"
+    },
+    {
+      "code": 279670,
+      "name": "Ni1/3Co1/3Mn1/3(OH)2",
+      "location": "GLO"
+    }
+  ],
+  "scope": "Per kg NMC111 hydroxide; 279670 is a comparator, not alleged to have the same metallic links.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "Recorded cobalt 0.548, manganese 0.534, nickel 0.547 kg via metallic suppliers. Approximate elemental equivalents of the corresponding sulfate masses are 0.208, 0.194 and 0.209 kg. The sulfate-linked variant 279670 uses nearly identical sulfate amounts. Total 1.629 kg as metal vs ~0.611 kg metal equivalent; the latter still needs sulfate production.",
+  "exposure": "Replacing with metal-equivalent quantities alone gives an illustrative −45% cumulative fossil CO₂ for precursor and −14.7% for battery 562946; this excludes sulfate conversion burdens and is not a proposed LCIA correction.",
+  "method": "Verify each supplier’s identity and chemical formula, hydrate/purity basis; multiply mass of salt by metal mass fraction for diagnostic comparison. Dai et al. (2019), [Life Cycle Analysis of Lithium-Ion Batteries for Automotive Applications](https://doi.org/10.3390/batteries5020048), section 3.2.1 and supplementary Table S4.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/144"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/144#issuecomment-8004291552",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F138"
+  ],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Restore the actual sulfate production links if source identity is confirmed, not merely smaller metallic quantities. Consider the reagent and sulfate-waste questions separately.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results.\n\nThe second measurement confirms 525545. 279670 is not a clean comparison: only its cobalt is a sulfate, and its manganese and nickel have the same problem."
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "id": "F137",
+  "issue": 137,
+  "title": "Hydrogen storage tank 438375 buys copper rolling for 0.9 kg of low-alloyed steel",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 438375,
+      "name": "High pressure hydrogen storage tank",
+      "location": "GLO"
+    }
+  ],
+  "scope": "Per kg hydrogen-storage capacity.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "The tank purchases 0.9 kg low-alloyed steel and 0.9 kg copper sheet rolling (597728), no copper material and no corresponding ordinary steel rolling. Other material/rolling pairs agree. Source carculator row 5905 identifies steel rolling.",
+  "exposure": "Sensitivity +0.071 kg cumulative fossil CO₂/FU (~0.02%); propagates through station 435757 to three H₂ supply inventories.",
+  "method": "Check XML supplier amounts; compare carculator row 5905. Candidate relink: 597728 → 168302, retaining 0.9 kg. Historical carculator inventory workbook (row number from earlier audit); [carculator release and documentation](https://zenodo.org/records/3778259).\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/137"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/137#issuecomment-8004286542",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Confirm steel-grade and supplier mapping. Refer to #89 as related but distinguish the erroneous copper service from duplicate chromium-steel rows or the silica row.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results.\n\nThe other half of the same shift is in 606481, 398320, 342520, 196797 and 199039: they buy chromium steel rolling for copper."
+}

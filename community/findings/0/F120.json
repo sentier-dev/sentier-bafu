@@ -28,7 +28,8 @@
   ],
   "scope": "Electricity per kWh and heat per MJ from Swiss ignition biogas engines.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The ratio of direct fossil CO₂ to diesel is 3.598 kg/kg across both outputs and variants. If the diesel alone supplied this carbon, it would contain 3.598 × 12/44 ≈ 98.1% carbon. Is another fossil source included in the emission?",
   "exposure": "If ignition diesel accounts for all fossil CO₂, using 3.15 would lower direct emissions by approximately 8.1 and 8.9 g CO₂/kWh for the electricity variants.",

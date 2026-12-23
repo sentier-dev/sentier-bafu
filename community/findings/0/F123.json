@@ -13,7 +13,8 @@
   ],
   "scope": "Per kg of tomatoes grown in a Swiss organic tunnel.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The tap water purchase is 2.6375 kg, while evaporation of 18.5 kg, discharge of 0.007 m³ and water in the product of 0.95 kg total 26.45 kg. Figure 38 already shows the low input.",
   "exposure": "Using 26.375 kg instead of 2.6375 kg increases the estimated EF 3.1 water-use score from 0.0237 to about 0.0605 m³ world-eq/kg (+155%).",

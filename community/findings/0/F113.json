@@ -23,7 +23,8 @@
   ],
   "scope": "Swiss DN 300, 600 and 800 glass fibre reinforced polymer sewer disposal, per metre.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The mineral waste sent to recycling and landfill totals 7.0799, 10.623 and 12.4333 kg/m respectively. The freight quantities suggest about 1,000 times those masses. Pipe disposal is recorded separately and appears consistent.",
   "exposure": "Multiplying only the mineral treatment quantities by 1,000 gives estimated changes from 427 to 471, 818 to 886 and 1,207 to 1,287 kg CO₂-eq/m for complete systems 82215, 342948 and 753196 respectively.",

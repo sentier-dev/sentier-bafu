@@ -1,0 +1,52 @@
+{
+  "schema": 2,
+  "id": "F142",
+  "issue": 142,
+  "title": "Swiss hydrogen pipeline construction buys extrusion services without HDPE feedstock",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 371388,
+      "name": "Hydrogen transmission pipeline construction",
+      "location": "CH"
+    },
+    {
+      "code": 449271,
+      "name": "Hydrogen distribution pipeline construction",
+      "location": "CH"
+    }
+  ],
+  "scope": "Per km.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "Extrusion supplier 474018 excludes feedstock. Transmission buys 5,599 kg and distribution 55.99 kg plastic extrusion per km, but no HDPE material. Pipeline specifications explicitly use a polymer coating.",
+  "exposure": "Sensitivity adding HDPE: +12.71 t CO₂-eq/km transmission (+0.61%); +127 kg CO₂-eq/km distribution (+0.60%); delivered H₂ <0.03% in scenario.",
+  "method": "Compare the extrusion amount with HDPE purchases and supplier boundary; expected feedstock roughly equal to processed mass absent documented loss, candidate 599376. Sacchi & Bauer (2024), [LCA of Power-to-X processes and applications in the residential sector](https://www.bafu.admin.ch/dam/de/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf), Tables 27 and 30; Table 27 reports 5.60e3 kg extrusion per km transmission.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/142"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/142#issuecomment-8004290239",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F141"
+  ],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Verify feedstock is not already in coating or other materials; include appropriate polymer grade/mass.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}

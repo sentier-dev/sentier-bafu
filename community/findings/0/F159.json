@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "id": "F159",
+  "issue": 159,
+  "title": "Six electronic component inventories retain waste heat from before a 20% electricity reduction",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 614751,
+      "name": "Production efforts, transistors",
+      "location": "GLO"
+    },
+    {
+      "code": 301559,
+      "name": "Production efforts, inductors",
+      "location": "GLO"
+    },
+    {
+      "code": 503587,
+      "name": "Production efforts, capacitors",
+      "location": "GLO"
+    },
+    {
+      "code": 538932,
+      "name": "Production efforts, resistors",
+      "location": "GLO"
+    },
+    {
+      "code": 291432,
+      "name": "Connector, computer, peripherical type, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 292035,
+      "name": "Connector, PCI bus, at plant",
+      "location": "GLO"
+    }
+  ],
+  "scope": "Per kg component/manufacturing service.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "Recorded → projected MJ waste heat: 614751 720 → 576; 301559 172.80 → 138.24; 503587 175.32 → 140.256; 538932 137.88 → 110.304; 291432 and 292035 23.44 → 18.752 each. The earlier calculation found electricity was reduced by 20% while heat appears unchanged.",
+  "exposure": "40 direct consumers in prior scan; direct IPCC 2021 GWP effect negligible. Energy/heat accounting is the primary concern.",
+  "method": "For each, compare summed electricity in kWh × 3.6 to reported heat MJ and the documented pre/post 20% reduction; projected heat = old heat × 0.8, i.e. observed is 25% greater than projection. Empa, [Life cycle inventories of the ICT sector in the UVEK database](https://www.bafu.admin.ch/dam/it/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf).\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/159"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/159#issuecomment-8004301532",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Verify if heat includes other independent sources; align dependent waste heat where justified. Related issue #100 concerns a different kWh/MJ mismatch.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results.\n\nThe second measurement found at least 17 more electronics datasets with more waste heat than electricity."
+}

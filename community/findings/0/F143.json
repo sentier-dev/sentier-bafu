@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "id": "F143",
+  "issue": 143,
+  "title": "Two concrete pavement surface layers record about 240 times too little landfill treatment",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 743584,
+      "name": "Bus stop, concrete pavement, surface concrete layer, 0% recycling",
+      "location": "CH"
+    },
+    {
+      "code": 530498,
+      "name": "Roundabout, concrete pavement, surface concrete layer, 0% recycling",
+      "location": "CH"
+    }
+  ],
+  "scope": "Per m².",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "Both contain 0.26 m³ concrete per m² but purchase 2.13 kg concrete landfill treatment (171658). At 2,400 kg/m³, concrete mass 624 kg; using 82% disposal fraction supported by original exchange remarks yields 511.68 kg/m².",
+  "exposure": "Surface layers: Ecological Scarcity +44.1%, GWP +0.92%; complete bus stop 834077 +36.3% UBP, +0.81% GWP; roundabout 587282 +29.3% UBP, +0.68% GWP. All conditional sensitivities.",
+  "method": "0.26 × 2,400 × 0.82 = 511.68; 511.68/2.13 = 240.23. Compare raw remarks and recycling/disposal flows; verify density and treatment fractions. Reversing the 82/18 shares still leaves a large gap.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/143"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/143#issuecomment-8004290944",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Check disposal quantity and units and reconcile end-of-life routes. Related #116 describes duplicate asphalt treatment, not concrete quantity.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results.\n\nThe second measurement gives a second reading: if the shares of recycling and landfill are swapped, the landfill amount is 112 kg, a factor of 53."
+}

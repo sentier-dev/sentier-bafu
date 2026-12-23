@@ -1,0 +1,52 @@
+{
+  "schema": 2,
+  "id": "F147",
+  "issue": 147,
+  "title": "Electric scooter charger and controller may double count inductor/capacitor manufacturing",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 612144,
+      "name": "Charger, for electric scooter",
+      "location": "RER"
+    },
+    {
+      "code": 376572,
+      "name": "Controller, for electric scooter",
+      "location": "RER"
+    }
+  ],
+  "scope": "Per kg.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "612144 buys 0.1081 kg finished inductors (566699) and the same 0.1081 kg inductor manufacturing service (301559). The finished input includes 1 kg of that manufacturing service per kg. Similar capacitor and controller overlaps were measured.",
+  "exposure": "Removing overlapping services in isolation: charger GWP −28.1%, controller −23.9%, stations ~−26.1%; 30 vehicles −1.32–5.00%; 57 transport inventories −0.99–3.30%.",
+  "method": "Trace services one level through finished suppliers; multiply the service coefficient by purchased component mass and compare with direct service quantities. Swiss E-Scooter research project, component inventory report, pp. 61 and 65; [project English summary](https://www.newride.ch/documents/Forschungsprojekt_E-Scooters_2013/SB_E-Scooter_Zusammenfassung_Engl.pdf). Empa, [Life cycle inventories of the ICT sector in the UVEK database](https://www.bafu.admin.ch/dam/it/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf).\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/147"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/147#issuecomment-8004293577",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F148"
+  ],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Clarify whether any direct operations are genuinely additional. If they duplicate finished-supplier production, remove only the duplicated amount. Evaluate jointly with the PCB supplier mapping question.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}

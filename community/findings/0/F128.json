@@ -13,7 +13,8 @@
   ],
   "scope": "Water balance and geographic mapping per kg of Spanish greenhouse tomatoes.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The inventory takes 0.015484 m³ of natural water labelled EG and 3.162 kg of desalinated water. It emits 16.559 kg to air, retains 0.95054 kg in the product labelled CH and discharges 3.2581 m³ to water. The Spanish production location conflicts with the EG and CH flow labels.",
   "exposure": "Published EF 3.1 water use is about −251.60 m³ world-eq/kg. A sensitivity using the residual discharge and Spanish withdrawal characterisation gives about +1.15 m³ world-eq/kg. This estimate assumes the listed flows capture all relevant water movements.",

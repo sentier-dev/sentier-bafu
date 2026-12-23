@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "id": "F156",
+  "issue": 156,
+  "title": "Passenger-car component disposal may be counted in both production and vehicle disposal",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 518933,
+      "name": "Passenger car, diesel, Compact, 2013, EURO-5",
+      "location": "RER"
+    }
+  ],
+  "scope": "199 passenger-car inventories; 1 vehicle for example.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "518933 includes 229 kg engine disposal via component production 449347 and 229 kg direct disposal 208284 (458 kg apparent total); glider 1,020 kg embedded via 601002/319811 plus 946 kg direct 319811 = 1,966 kg. The direct glider treatment aligns closely with the lightweighted glider and fuel tank; embedded treatment describes used components rather than manufacturing scrap.",
+  "exposure": "For the example, removing the duplicate engine path alone was estimated to lower GWP by 2.44%. Joint engine/glider impacts should be recomputed without double-subtracting.",
+  "method": "Trace component production and vehicle disposal to shredding/treatment services. Multiply each path’s coefficients, sum, and compare with the physical component masses. The previous analysis reports that carculator includes disposal in glider production. Historical carculator inventory workbook; [carculator release and documentation](https://zenodo.org/records/3778259).\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/156"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/156#issuecomment-8004299427",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please reconcile production and EOL boundaries; preserve disposal of actual component masses and check whether any entries treat distinct material or replacements.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}

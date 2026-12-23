@@ -13,7 +13,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "114373 buys 56 kg of gravel (292551) per metre as bedding for the pipe. Three other places give about 355 kg:\n\n- **Its own freight:** the row for the transport of the bedding has 10.665 tkm over 30 km, which is 355.5 kg.\n- **Its disposal:** 194312 disposes of 238 + 117 = 355 kg of bedding per metre.\n- **The other sewers with DN 600 and profile 4:** 964628 has 353 kg, and 579076 and 350981 have 356 kg each.\n\nSo a digit seems to be lost, and 356 became 56. The gravel for the backfill does not make up for it: 7,466 kg here, and 7,380 to 7,435 kg in the other three.",
   "exposure": "The effect is small. With 356 kg, the climate result of 114373 rises by about 0.93 kg CO₂-eq per metre (0.2 %) and its total environmental impact (UBP) by 0.9 %. For the complete system 358846, the only dataset that buys it, it is 0.1 % and 0.5 %. These are estimates: the change in amount times the published result of the gravel, not a full recalculation.",

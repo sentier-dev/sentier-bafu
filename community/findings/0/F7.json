@@ -173,7 +173,8 @@
   ],
   "scope": "LCIA results workbook of BAFU:2026 v1, columns for freshwater ecotoxicity",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The workbook gives freshwater ecotoxicity as a total and in two parts, inorganics and organics. For 33 datasets the two parts add up to more than 5% above the total. The largest gap is 23.4%, for `Disposal, zinc in car shredder residue, 0% water, to municipal incineration` (336763). The gap goes one way: in all 239 rows where it is above 1%, the total is the lower figure. The ecotoxicity results were not computed from the inventories. Which of the three columns is meant to be used?",
   "exposure": "A total that is not the sum of its parts looks like an import error to whoever checks an import against the workbook. The 33 datasets include gold, silver and platinum group metals, and electronic components.",
@@ -197,5 +198,5 @@
     "role": "reviewer"
   },
   "retained": [],
-  "notes": "110 other rows of the workbook are zero in every category. 107 of these datasets hold nothing but their own product. Three (302215, 436131, 594482) add only carbon dioxide taken from the air. So the zeros come from the inventories. Six of the 110 are bought by another dataset: 180718, 246725, 267135, 302215, 509435 and 571397. In the workbook of BAFU:2025, 109 of the 110 were zero as well, in GWP and in UBP.\n\n`Exhaust gas treatment 1` (522736) is close to zero, so its percentage says little.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+  "notes": "110 other rows of the workbook are zero in every category. 107 of these datasets hold nothing but their own product. Three (302215, 436131, 594482) add only carbon dioxide taken from the air. So the zeros come from the inventories. Six of the 110 are bought by another dataset: 180718, 246725, 267135, 302215, 509435 and 571397. In the workbook of BAFU:2025, 109 of the 110 were zero as well, in GWP and in UBP.\n\n`Exhaust gas treatment 1` (522736) is close to zero, so its percentage says little.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome.\n\nBAFU:2026 v2 has 35 such datasets in its workbook."
 }

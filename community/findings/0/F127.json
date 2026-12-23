@@ -13,7 +13,8 @@
   ],
   "scope": "Per kg of Swiss organic tunnel tomatoes.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Tunnel infrastructure is 0.0625 m²-year. Low-alloyed steel, polypropylene for film extrusion and polypropylene for injection moulding are each 0.0625 kg. The two polypropylene purchases sum to 0.125 kg/kg fruit.",
   "exposure": "The recorded steel and total polypropylene are about 11.8 and 33.9 times those material estimates respectively. The appropriate split between the two plastic uses remains uncertain.",
