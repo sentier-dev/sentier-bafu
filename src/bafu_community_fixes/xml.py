@@ -310,13 +310,18 @@ class Database:
 
 
 def find_files(source: Path) -> tuple[Path, list[Path]]:
-    """The root directory and the sorted list of XML files to read."""
+    """The root directory and the sorted list of XML files to read.
+
+    When one folder below `source` holds them all, that folder is the root. So a release
+    has the same fingerprint whether its folder or the one around it is given.
+    """
     if source.is_file():
         return source.parent, [source]
     files = sorted(p for p in source.rglob("*") if p.suffix.lower() == ".xml")
     if not files:
         raise FileNotFoundError(f"No XML files found in {source}")
-    return source, files
+    folders = {path.parent for path in files}
+    return (folders.pop() if len(folders) == 1 else source), files
 
 
 def load(source: Path | str) -> Database:

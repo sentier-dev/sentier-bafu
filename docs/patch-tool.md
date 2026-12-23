@@ -18,13 +18,27 @@ uv run bafu-fixes list
 uv run bafu-fixes run latest output/ --strict --report output/report.html
 ```
 
-`latest` downloads the latest BAFU release
+`latest` downloads the newest BAFU release that the tool can fetch, BAFU:2026 v1
 (<https://files.brightway.dev/bafu-2026-v1-ecospold.zip>, about 37 MB). It's downloaded only
 once: it's checked against a known SHA-256 checksum and kept in your user cache folder (on
 macOS, `~/Library/Caches/bafu-community-fixes`). You can also pass a local folder or file. A
 full `--strict` run with a report takes about a minute.
 
-Or use the terminal app, which needs no command-line knowledge. It uses the latest release
+**BAFU:2026 v2** (17 December 2026) has no public address for its ecoSpold files, so the tool
+can't download it. Get it from [openLCA Nexus](https://nexus.openlca.org/database/BAFU), where
+you accept its terms, unpack it, and give the folder:
+
+```sh
+uv run bafu-fixes run "path/to/BAFU-2026 v2_ecoSpold v1" output/ --strict
+```
+
+The tool recognises a release by its files. On BAFU:2026 v2 it skips patches 0001 and 0002,
+because that release already has the corrections, and says so in the output, the report and
+the summary. The other nine patches apply. One gap is left: v2 has 256 elementary flows that
+the crosswalk of Brightway Flows does not know yet, 251 of them water with a country in its
+name. Patch 0010 leaves their 3,597 exchanges without a link.
+
+Or use the terminal app, which needs no command-line knowledge. It downloads the same release
 by default, or a folder you pick in its file browser. Choose the output format and options,
 tick the patches to apply, and press Run. It shows each step with a progress bar, and opens
 the report in your web browser at the end. That last part can be switched off.
@@ -128,6 +142,17 @@ dummy number, `1,000,000,000 + original number × 1,000 + occurrence`. For examp
 a dummy and links to nothing.
 
 In Python they are `dataset.ext` and `exchange.ext`. `--no-extensions` leaves them out.
+
+## Releases
+
+`RELEASES` in `src/bafu_community_fixes/download.py` lists the releases the tool knows: id,
+name, checksum of the archive, fingerprint of the unpacked files, and the address if there is
+one. A test compares the ids, names and checksums with `site/config.json`.
+
+A patch applies to every release unless it says otherwise. When a new release carries the
+correction, add `releases=("2026-v1",)` to the patch, with the ids of the releases that still
+need it. A run on another known release then skips the patch. On files that are no known
+release, such as a part of one, every patch is applied.
 
 ## Writing a patch
 

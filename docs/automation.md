@@ -366,11 +366,17 @@ branch. It writes `intake/F<n>` and `repeat/F<n>` only, and `main` should be pro
 | Two findings share an issue (#3) | The issue shows the earlier status; a comment is posted when that changes. **Limit:** a change of the later one alone is not announced. From F48 on a finding is its issue, so this concerns #3 only. |
 | A contribution is filed | The form sets `contribution`. **Limit:** no record is proposed; a maintainer writes it. |
 
-## 6. A new release of BAFU: specified, not built
+## 6. A new release of BAFU: partly built
 
-Registering a release is one entry in `site/config.json` (`id`, `name`, and for the check below
-its `date` and `archive_sha256`), followed by `python3 scripts/intake.py form`, which writes the
-form's release list; a test fails while the two differ.
+Registering a release is one entry in `site/config.json` (`id`, `name`, `date` and
+`archive_sha256`) and one in `RELEASES` of `src/bafu_community_fixes/download.py`, which adds the
+fingerprint of the files and, if there is one, the address. A test fails while the two differ.
+Then `python3 scripts/intake.py form` writes the form's release list; a test fails while that
+one differs.
+
+The patch tool does its part: it recognises the release by its fingerprint, a patch names the
+releases that need it (`releases=(…)`), and a run skips the others and reports them as
+`not needed`.
 
 `provider-release.yml` is to do the rest: run on request with the id of the registered release,
 run every patch on that release, report per patch "still needed" (the value the patch corrects
@@ -378,25 +384,22 @@ is still there) or "corrected value found", and open one pull request that sets 
 findings whose patches found the corrected value, with a table of the patches still needed and
 the patches finished. A person reads and merges.
 
-It is not built, because three pieces are missing in the patch tool:
+It is not built, because two pieces are missing:
 
-1. **More than one release.** `download.py` knows one address, one checksum and one fingerprint
-   (`LATEST_RELEASE`), and the command line knows `latest` or a folder. The list of releases in
-   `site/config.json` has ids and names, and for BAFU:2026 v1 the checksum of the archive (a test
-   compares it with the tool's), but no address. Needed: one registry of releases (id, address,
-   archive checksum, fingerprint) that the tool and the site share, and
-   `bafu-fixes run --release <id>`.
-2. **A patch that knows where it applies.** A patch names no release. On a release that carries
-   FOEN's correction, a patch with a guard stops the whole run with an error ("expected 126.22,
-   found …") and a patch without one passes silently. Needed: `releases=(…)` on a patch, a run
-   that skips a patch on a release it does not name, and a guard that reports "corrected value
-   found" as a result instead of stopping. The manifest already has the word for it: `not needed`.
-3. **A check for findings without a patch.** Only 4 of 23 findings have a patch. For the others
-   a correction can only be found by measuring again, unless a record carries a statement that a
-   machine can check (a dataset number, an exchange, one value).
+1. **A guard that reports.** On a new release, a patch whose value was corrected still stops the
+   run ("expected 126.22, found …") until a person adds `releases=(…)` to it. Needed: a run that
+   reports "corrected value found" for every patch instead of stopping at the first.
+2. **A check for findings without a patch.** Most findings have none. For those a correction can
+   only be found by measuring again, unless a record carries a statement that a machine can check
+   (a dataset number, an exchange, one value).
 
-Until then: a person runs the tool on the new release, reads which patches stopped, measures the
-other reported findings again, and records each correction with `community.py fixed`.
+Until then a person runs the tool on the new release, reads which patches stopped, measures the
+other findings again, and records each correction with `community.py fixed`. This was done for
+BAFU:2026 v2 on 23 December 2026.
+
+**The builds on GitHub still read BAFU:2026 v1.** They need three things that BAFU:2026 v2 does
+not have yet: a public address for its files under terms that allow it, its flow mapping in
+sentier-mappings, and its flows in the crosswalk of Brightway Flows.
 
 ## 7. What only a run on GitHub can show
 

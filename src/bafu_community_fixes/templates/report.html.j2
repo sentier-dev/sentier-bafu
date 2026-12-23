@@ -287,7 +287,8 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 32px 40px; color: var(
         <div class="desc">{{ step.description | inline }}</div>
       </td>
       <td>
-        {% if step.provenance.authorised_by %}<span class="badge ok">✓ {{ step.provenance.authorised_by }}</span>
+        {% if step.not_needed %}<span class="badge">Not needed on {{ log.release.name }}</span>
+        {% elif step.provenance.authorised_by %}<span class="badge ok">✓ {{ step.provenance.authorised_by }}</span>
         {% else %}<span class="badge warn">⚠ Not yet authorised</span>{% endif %}
       </td>
       <td>
@@ -389,6 +390,9 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 32px 40px; color: var(
   </div>
   {% endif %}
 
+  {% if step.not_needed %}
+  <p>This patch was not applied: {{ log.release.name }} already has the correction.</p>
+  {% endif %}
   <div class="stats">
     <div><b>{{ step.datasets | number }}</b><span>datasets changed ({{ percent(step.datasets, log.datasets) }})</span></div>
     <div><b>{{ step.changes | number }}</b><span>values changed</span></div>

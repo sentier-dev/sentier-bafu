@@ -225,8 +225,10 @@ def blockers(summary: dict, manifest_core: dict, findings: set[str] | None = Non
     if summary.get("status") != "completed" or not summary.get("output"):
         found.append("the run of the patch tool did not complete")
     release = manifest_core["provider_release"]
-    if not release["url"] or not release["archive_sha256"]:
+    if not release["archive_sha256"]:
         found.append("the files that were read are not a release this revision of the tool knows")
+    elif not release["url"]:
+        found.append("the BAFU release that was read has no public address, so nobody can check it")
     for step in [*manifest_core["import_fixes"], *manifest_core["patches"]]:
         if step["result"] == "failed":
             found.append(f"step {step['id']} failed")

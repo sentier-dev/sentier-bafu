@@ -21,6 +21,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from importlib.metadata import version
 
+from bafu_community_fixes.download import Release
+
 EXAMPLES = 10
 MAX_TRANSITIONS = 1000  # distinct transitions tracked per field; the rest are counted as "other"
 _EXCHANGE = re.compile(r"flowData/exchange(\[\d+\])?(/|$)")
@@ -132,6 +134,7 @@ class StepLog:
     rules: tuple[Rule, ...] = ()
     evidence: tuple[Evidence, ...] = ()
     error: str | None = None  # why the run stopped at this step, if it did
+    not_needed: bool = False  # a patch for other releases, so it was not applied to this one
 
     def record(self, dataset: DatasetRef, changes: list[Change]) -> None:
         if not changes:
@@ -178,6 +181,7 @@ class RunLog:
     status: str = "running"  # "completed", "failed" or "cancelled"
     error: str | None = None
     input_fingerprint: str | None = None
+    release: Release | None = None  # the known release with this fingerprint
     files: int = 0
     datasets: int = 0
     exchanges: int = 0

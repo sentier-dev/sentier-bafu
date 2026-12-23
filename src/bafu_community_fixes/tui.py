@@ -39,7 +39,13 @@ from textual.widgets.selection_list import Selection
 from textual.worker import Worker
 
 from bafu_community_fixes.changes import RunLog
-from bafu_community_fixes.download import LATEST_RELEASE, cache_dir, is_cached, latest_release
+from bafu_community_fixes.download import (
+    DOWNLOADED,
+    LATEST_RELEASE,
+    cache_dir,
+    is_cached,
+    latest_release,
+)
 from bafu_community_fixes.import_fixes import DEFAULT_PLACEHOLDERS, IMPORT_FIXES, Placeholders
 from bafu_community_fixes.pipeline import run
 from bafu_community_fixes.progress import Progress, RunCancelled
@@ -326,7 +332,9 @@ class PipelineApp(App):
                 yield Label("1. Which BAFU data should be used?", classes="heading")
                 with RadioSet(id="source-kind"):
                     yield RadioButton(
-                        "Download the latest BAFU release (recommended)", value=True, id="latest"
+                        f"Download {DOWNLOADED.name}, the newest release with a public address",
+                        value=True,
+                        id="latest",
                     )
                     yield RadioButton("Use data on this computer", id="local")
                 yield Static(self._download_note(), id="download-note", classes="help")

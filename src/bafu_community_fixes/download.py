@@ -1,30 +1,74 @@
-"""Download the BAFU release, cached in the user's cache directory."""
+"""The BAFU releases this tool knows, and the download of the one it can fetch (cached)."""
 
 import hashlib
 import shutil
 import urllib.request
 import zipfile
+from dataclasses import dataclass
 from pathlib import Path
 
 from platformdirs import user_cache_dir
 
 from bafu_community_fixes.progress import ProgressCallback, tracker
 
-LATEST_RELEASE = "https://files.brightway.dev/bafu-2026-v1-ecospold.zip"
-# SHA-256 of the zip file, so a damaged or changed download is noticed
-CHECKSUMS = {
-    LATEST_RELEASE: "cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5",
+NEXUS = "https://nexus.openlca.org/database/BAFU"
+
+
+@dataclass(frozen=True)
+class Release:
+    """A BAFU release. Its id and archive checksum are those of `site/config.json`."""
+
+    id: str
+    name: str
+    # SHA-256 of the zip file with the ecoSpold files, so a damaged or changed download
+    # is noticed
+    archive_sha256: str
+    # The input fingerprint of the unpacked release, as `import_database` computes it. It
+    # says which release was read, however the files got there.
+    fingerprint: str
+    url: str | None = None  # None: this tool can't fetch it, so give the folder
+
+
+# Oldest first
+RELEASES = {
+    release.id: release
+    for release in (
+        Release(
+            id="2026-v1",
+            name="BAFU:2026 v1",
+            archive_sha256="cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5",
+            fingerprint="d17ae05d88a3909e994c17a76addbb8e027b5ebbbde174a9ec57ca0ddac303ca",
+            url="https://files.brightway.dev/bafu-2026-v1-ecospold.zip",
+        ),
+        Release(
+            id="2026-v2",
+            name="BAFU:2026 v2",
+            archive_sha256="9df39e605662bea7c4237778b7de211fcb48f08c97d95891bc127b17ca3e4368",
+            fingerprint="c111c31c3414d2de3c5d4d525d684ce3a177029a5b5a94a3b7171b9d9cc4d0be",
+        ),
+    )
 }
-# The input fingerprint of the unpacked release, as `import_database` computes it. A
-# run summary uses it to say which release was read, however the files got there.
-FINGERPRINTS = {
-    LATEST_RELEASE: "d17ae05d88a3909e994c17a76addbb8e027b5ebbbde174a9ec57ca0ddac303ca",
-}
+_DOWNLOADABLE = {release.url: release for release in RELEASES.values() if release.url}
+# The newest release this tool can fetch; `newer_releases` names those it can't
+DOWNLOADED = list(_DOWNLOADABLE.values())[-1]
+LATEST_RELEASE = DOWNLOADED.url
+CHECKSUMS = {url: release.archive_sha256 for url, release in _DOWNLOADABLE.items()}
 _COMPLETE = ".complete"
 
 
 def cache_dir() -> Path:
     return Path(user_cache_dir("bafu-community-fixes", appauthor=False))
+
+
+def identify(fingerprint: str | None) -> Release | None:
+    """The known release with this input fingerprint; None for a part of one, or another."""
+    return next((r for r in RELEASES.values() if r.fingerprint == fingerprint), None)
+
+
+def newer_releases() -> list[Release]:
+    """Releases newer than the one `latest` fetches."""
+    known = list(RELEASES.values())
+    return known[known.index(DOWNLOADED) + 1 :]
 
 
 def _download(url: str, target: Path, progress: ProgressCallback | None) -> None:

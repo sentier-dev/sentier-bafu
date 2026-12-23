@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from bafu_community_fixes import download
+from bafu_community_fixes.cli import main
 
 REPO = Path(__file__).parents[1]
 
@@ -44,9 +45,23 @@ def test_checksum_mismatch(release, monkeypatch):
     assert not download.is_cached(release)
 
 
-def test_the_sites_list_of_releases_names_the_archive_the_tool_downloads():
-    """`site/config.json` gives a release its id. The manifest of a patched copy finds
-    that id by the archive's checksum, so exactly one release there names this archive."""
-    releases = json.loads((REPO / "site" / "config.json").read_text())["releases"]
-    known = download.CHECKSUMS[download.LATEST_RELEASE]
-    assert len([r["id"] for r in releases if r.get("archive_sha256") == known]) == 1
+def test_the_tool_and_the_site_list_the_same_releases():
+    """The ids, names and archive checksums of the tool's releases are those of
+    `site/config.json`. The site may list an older release the tool doesn't know."""
+    site = json.loads((REPO / "site" / "config.json").read_text())["releases"]
+    listed = [(r["id"], r["name"], r["archive_sha256"]) for r in site if "archive_sha256" in r]
+    assert listed == [(r.id, r.name, r.archive_sha256) for r in download.RELEASES.values()]
+
+
+def test_a_release_without_an_address_is_not_what_latest_downloads():
+    newest = list(download.RELEASES.values())[-1]
+    assert (newest.url is None) == (newest in download.newer_releases())
+    assert all(release.url is None for release in download.newer_releases())
+    assert download.identify(newest.fingerprint) is newest
+    assert download.identify("0" * 64) is None
+
+
+def test_the_command_line_says_where_a_release_it_cannot_download_comes_from(tmp_path, capsys):
+    with pytest.raises(SystemExit):
+        main(["run", "2026-v2", str(tmp_path / "out")])
+    assert download.NEXUS in capsys.readouterr().err

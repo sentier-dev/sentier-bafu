@@ -16,6 +16,7 @@ CORRECTIONS = {
 @patch(
     ID,
     findings=("F1",),
+    releases=("2026-v1",),
     authored_by="Claude Code",
     authorised_by="Chris Mutel",
     reported_by="Manuel Klarmann, Eaternity",
@@ -31,8 +32,8 @@ def strawberry_polyethylene_disposal(db: Database) -> None:
     Three datasets dispose of 18 to 126 kg of polyethylene per kg of strawberries,
     while only 0.01 to 0.04 kg of polyethylene granulate goes in. BAFU confirmed the
     error by email (12 October 2026) and gave the correct amounts, which equal each
-    dataset's own polyethylene granulate input. BAFU will correct this in its next
-    release.
+    dataset's own polyethylene granulate input. BAFU:2026 v2 has these amounts, so
+    the patch applies to BAFU:2026 v1 only.
 
     If a dataset doesn't have the expected amount, the patch stops: the data has
     changed (perhaps BAFU already corrected it), and the patch needs a review.

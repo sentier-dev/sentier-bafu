@@ -62,6 +62,16 @@ def test_two_patches_cannot_have_the_same_number(empty_registry):
     assert list(empty_registry) == ["0012-one"]
 
 
+def test_a_patch_names_only_known_releases(empty_registry):
+    for releases in ((), ("2027-v1",)):
+        with pytest.raises(ValueError, match="releases must be ids of"):
+            patch("0012-x", findings=(), authored_by="Ann", releases=releases)(_func)
+    patch("0012-x", findings=(), authored_by="Ann", releases=("2026-v1",))(_func)
+    registered = empty_registry["0012-x"]
+    assert registered.needed_on("2026-v1") and registered.needed_on(None)
+    assert not registered.needed_on("2026-v2")
+
+
 def test_every_patch_module_registers_the_patch_its_name_says():
     """A patch is registered by being in the folder; its file is named after its id."""
     folder = Path(patches_package.__file__).parent
