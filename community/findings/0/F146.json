@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F146",
+  "issue": 146,
+  "title": "NMC hydroxide datasets buy 0.88 kg sodium carbonate instead of sodium hydroxide",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 279670,
+      "name": "NMC111 hydroxide",
+      "location": "GLO"
+    },
+    {
+      "code": 473903,
+      "name": "NMC622 hydroxide",
+      "location": "GLO"
+    }
+  ],
+  "scope": "Per kg hydroxide.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Both purchase 0.88 kg sodium carbonate (358710) though hydroxide co-precipitation calls for NaOH. Dry-stoichiometric NaOH quantities are approximately 0.874 and 0.870 kg per kg precursor.",
+  "exposure": "Substituting sodium hydroxide at equal nominal mass: −4.74% GWP for NMC622 hydroxide and −1.01% for NMC622 cell 546421 (184 direct consumers).",
+  "method": "For M(OH)₂, dry NaOH: 2 × M(NaOH)/M(M(OH)₂). For the NMC111 and NMC622 stoichiometries this gives values close to 0.88 kg. Dai et al. (2019), [Life Cycle Analysis of Lithium-Ion Batteries for Automotive Applications](https://doi.org/10.3390/batteries5020048), section 3.2.1 and supplementary Table S4. Baars (2022), Table B.26, also reports NaOH. Check candidate supplier 483088 and its concentration convention.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/146"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Confirm whether 0.88 kg is pure NaOH or aqueous solution basis before relinking; do not blindly use equal mass if concentration differs.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
