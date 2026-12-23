@@ -1,0 +1,69 @@
+{
+  "schema": 2,
+  "id": "F111",
+  "issue": 111,
+  "title": "Allocated residential hydrogen cogeneration inventories account for 0.38–0.47 installations over a lifetime",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 226943,
+      "name": "Heat, residential, by conversion of hydrogen using fuel cell, PEM, allocated by exergy, distributed by pipeline, produced by Electrolysis, PEM using electricity from Solar PV + Wind (MA)",
+      "location": "CH"
+    },
+    {
+      "code": 260324,
+      "name": "Electricity, residential, by conversion of hydrogen using fuel cell, PEM, allocated by exergy, distributed by pipeline, produced by Electrolysis, PEM using electricity from Solar PV + Wind (MA)",
+      "location": "CH"
+    },
+    {
+      "code": 435779,
+      "name": "Heat, residential, by conversion of hydrogen using fuel cell, SOFC, allocated by exergy, distributed by pipeline, produced by Electrolysis, PEM using electricity from Solar PV + Wind (MA)",
+      "location": "CH"
+    },
+    {
+      "code": 235246,
+      "name": "Electricity, residential, by conversion of hydrogen using fuel cell, SOFC, allocated by exergy, distributed by pipeline, produced by Electrolysis, PEM using electricity from Solar PV + Wind (MA)",
+      "location": "CH"
+    },
+    {
+      "code": 401292,
+      "name": "Heat, residential, by combustion of hydrogen using CHP, allocated by exergy, distributed by pipeline, produced by Electrolysis, PEM using electricity from Solar PV + Wind (MA)",
+      "location": "CH"
+    },
+    {
+      "code": 520508,
+      "name": "Electricity, residential, by combustion of hydrogen using CHP, allocated by exergy, distributed by pipeline, produced by Electrolysis, PEM using electricity from Solar PV + Wind (MA)",
+      "location": "CH"
+    }
+  ],
+  "scope": "Representative pairs, with abbreviated names. The pattern spans 17 heat/electricity pairs per technology, 102 Swiss inventories in total.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Combining the allocated heat and electricity outputs yields 0.393 PEM assemblies, 0.466 SOFC units and about 0.377 of each CHP component over the documented lifetime. The hydrogen inputs reconcile much more closely. Do these infrastructure quantities represent a different lifetime or an additional allocation step?",
+  "exposure": "If both outputs together should carry one installation, the combined infrastructure burden would be understated by about 53–62%. This percentage applies only to the equipment contribution.",
+  "method": "The audit used the [original ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) with [Sentier’s archive checksum](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Pair heat (MJ) with electricity (kWh) for the same technology and supply route. Calculate hours × (3.6 × kW thermal × units/MJ + kW electric × units/kWh). For PEM, 20,000 × (3.6 × 1.6 × 6.259E-07 + 1 × 1.602E-05) = 0.393. For SOFC use 82,000 h, 90 kW thermal and 125 kW electric. For CHP use 82,000 h, 200 kW thermal and 160 kW electric.\n\n[Sacchi & Bauer (2024), LCA of Power-to-X processes and applications in the residential sector](https://www.bafu.admin.ch/dam/en/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf)",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/111"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/111#issuecomment-7958284652",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please reconcile the service lives and allocation denominators with Tables 44, 48 and 55. A different equipment boundary might explain the shortfall.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

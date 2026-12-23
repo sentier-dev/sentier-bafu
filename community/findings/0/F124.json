@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "id": "F124",
+  "issue": 124,
+  "title": "Two heated tomato greenhouses use 2.719 kg steel and about 1.672 kg polypropylene per kg of fruit",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 366205,
+      "name": "Tomatoes conventional, hors-sol heated, at greenhouse, late harvest",
+      "location": "CH"
+    },
+    {
+      "code": 372602,
+      "name": "Tomatoes conventional, hors-sol heated, at greenhouse, early harvest",
+      "location": "CH"
+    }
+  ],
+  "scope": "One kg of conventional Swiss heated hors-sol tomatoes, early and late harvests.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Each inventory contains 2.7191 kg of low-alloyed steel and the same amount of section bar rolling. The two large polypropylene granulate entries are 0.33505 and 1.337 kg, with injection moulding of 0.33505 and 1.3466 kg. The per-hectare material schedule implies roughly one thousandth of those material quantities.",
+  "exposure": "The excess implied by this comparison is approximately 2.716 kg of steel and 1.670 kg of polypropylene per kg of fruit, plus associated processing. Both harvest variants are affected.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Compare the material and processing rows separately against Tables 6 and 8 of [Kägi et al. (2021), Life cycle assessment of tomatoes and green beans](https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf). At 310 tonnes of fruit per hectare, the equipment inputs give 844 / 310,000 = 0.002723 kg of steel and 520 / 310,000 = 0.001677 kg of plastic per kg of tomatoes. Exclude small unrelated packaging inputs and count processing services separately from mass.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/124"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/124#issuecomment-7958305975",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please verify whether the yield denominator was entered in tonnes where kilograms were needed. Reconcile the rolling and moulding services with the corrected material quantities, including the small discrepancy between granulate and moulding.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

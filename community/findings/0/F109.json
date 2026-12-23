@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F109",
+  "issue": 109,
+  "title": "Moroccan hydrogen production 361322 uses offshore wind infrastructure for an onshore hybrid plant",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 361322,
+      "name": "Hydrogen production, gaseous, 30 bar, from PEM electrolysis, from autonomous hybrid plant",
+      "location": "MA"
+    }
+  ],
+  "scope": "1 kg gaseous hydrogen at 30 bar from the Moroccan autonomous PV and wind plant.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The inventory includes 8.71E-08 units each of a 5 MW offshore tower (615507), offshore moving parts (198105) and an offshore jacket substructure (609279) per kg H₂. The plant description points to onshore wind, although the report also contains offshore references. Is the offshore equipment a deliberate proxy?",
+  "exposure": "The three components contribute an estimated 0.595 kg CO₂-eq/kg H₂. A sensitivity calculation substituting onshore equipment and adjusting for capacity and lifetime gives about 0.797–0.851 kg CO₂-eq/kg H₂ compared with 1.203 in the baseline. The result depends on the equipment assumed.",
+  "method": "The audit used the [original ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) with [Sentier’s archive checksum](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Read the mean values of the three supplier inputs in 361322. Compare the turbine type and foundation with the plant configuration and equipment in Tables 11–12. The exchange identities are clear. The intended turbine design remains uncertain.\n\n[Sacchi & Bauer (2024), LCA of Power-to-X processes and applications in the residential sector](https://www.bafu.admin.ch/dam/en/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf)",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/109"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/109#issuecomment-7958280688",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check the wind technology and sizing in the source model. If offshore equipment is a proxy, could you document why the jacket is included? Otherwise, please review the equipment links and amounts.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F121",
+  "issue": 121,
+  "title": "Kenyan green beans 233546 appear to reverse river return flow and understate evaporation by 1,000×",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 233546,
+      "name": "Green beans conventional, at farm",
+      "location": "KE"
+    }
+  ],
+  "scope": "Per kg of green beans at farm.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Natural water withdrawal is 0.40298 m³ and river water is an additional input of 0.11989 m³. The air emission is 0.28209 kg water and the product retains 0.90973 kg. Figure 26 of the source study places the river flow on the emission side.",
+  "exposure": "The published EF 3.1 water-use result is about 10.20 m³ world-eq/kg. Removing the second withdrawal gives an estimated 7.86, or 5.53 if the return receives equal negative characterisation. The result depends on the return-flow mapping.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Compare the direction and units with [Kägi et al. (2021), Life cycle assessment of tomatoes and green beans](https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf). Irrigation of 4,000 m³/ha divided by 9,926 kg/ha gives 0.40298 m³/kg. At 70% evaporation this yields 282.09 kg of water to air. After product retention the remaining 0.40298 − 0.28209 − 0.00090973 ≈ 0.11998 m³ closely matches the river exchange.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/121"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/121#issuecomment-7958299665",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please verify the kg conversion for evaporation and whether the river input should instead be a return to water. Check the regional characterisation before changing the score.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

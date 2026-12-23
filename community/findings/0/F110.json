@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "id": "F110",
+  "issue": 110,
+  "title": "Type IV hydrogen storage in 381743 uses the same tank quantity and electricity as Type I storage",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 381743,
+      "name": "Heat, residential, by combustion of hydrogen using boiler, distributed by truck, stored in Type IV tank, produced by Electrolysis, PEM using electricity from grid",
+      "location": "CH"
+    },
+    {
+      "code": 471785,
+      "name": "Heat, residential, by combustion of hydrogen using boiler, distributed by truck, produced by Electrolysis, PEM using electricity from grid",
+      "location": "CH"
+    }
+  ],
+  "scope": "1 MJ of residential heat, with hydrogen delivered by truck.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Both variants use 1.787E-06 tanks and 0.000734 kWh per MJ heat. The Type IV tank holds 10 kg H₂ and the Type I tank 35 kg. Table 37 specifies 16 Type IV tanks and five Type I tanks. The electricity input also appears to omit the extra compression needed for Type IV storage.",
+  "exposure": "Using those assumptions raises estimated GWP100 from 58.53 to about 80.08 g CO₂-eq/MJ. The result depends on tank sizing and where compression is accounted for.",
+  "method": "The audit used the [original ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) with [Sentier’s archive checksum](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Compare the tank and low-voltage electricity inputs in the two datasets. For 34,860 kWh heat/year and a 20-year lifetime, 16 / (34,860 × 3.6 × 20) gives 6.375E-06 tanks/MJ. Compression from 500 to 700 bar adds 0.0076406 kg H₂/MJ × 0.24 kWh/kg H₂ ≈ 0.001834 kWh/MJ on top of the boiler electricity.\n\n[Sacchi & Bauer (2024), LCA of Power-to-X processes and applications in the residential sector](https://www.bafu.admin.ch/dam/en/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf), Table 37.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/110"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/110#issuecomment-7958282607",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please verify the tank count, service life and compression boundary in 381743. Check that the additional electricity is counted once.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
