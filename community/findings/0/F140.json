@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F140",
+  "issue": 140,
+  "title": "Two Swiss galvanised sheet processes have negative net zinc requirements after supplier revision",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 221189,
+      "name": "Galvanised sheet inventory",
+      "location": "CH"
+    },
+    {
+      "code": 508685,
+      "name": "Galvanised sheet inventory",
+      "location": "CH"
+    }
+  ],
+  "scope": "Per m².",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "For 221189 / 508685, zinc inputs 0.886 / 0.868 kg/m² are offset by −2.626 / −2.575 kg/m² adjustment, leaving −1.740 / −1.706 kg/m² net. Supplier 220495 changed its coverage from 0.39196 to 0.128 m²/kg between 2025 and 2026; the thickness adjustments appear to retain the earlier basis.",
+  "exposure": "Removing negative adjustment as a diagnostic scenario increases both climate results by ~23.2%; published mineral/metal resource scores are negative.",
+  "method": "Trace galvanised sheet input to upstream zinc; for 221189, 10.189 × 0.128 × 0.679 − 170.5 × 0.0154 ≈ −1.740 kg/m². Compare 2025 vs 2026 supplier coverage and the adjustment assumptions with QualiBOB, Part M, Table 8.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/140"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Recalculate adjustment on the revised supplier basis and reconcile coating thickness; do not simply remove legitimate credit. Verify whether negative zinc has any intended recovery interpretation.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
