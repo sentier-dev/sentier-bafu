@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F157",
+  "issue": 157,
+  "title": "Electric two-wheeler battery treatment masses differ from battery purchases",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 414290,
+      "name": "NCA cargo e-bike",
+      "location": "CH"
+    },
+    {
+      "code": 387240,
+      "name": "LFP electric motorbike >35 kW",
+      "location": "CH"
+    }
+  ],
+  "scope": "30 Swiss electric vehicle inventories, per vehicle.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "414290 purchases 4.35 kg cells (377980) + 1.30 kg balance of pack (266145) = 5.65 kg, but 5.65 kg direct battery disposal (523176) plus 12.49 kg embedded treatment in 406302/461224 = 18.14 kg. 387240 purchases 314.3 kg but treats 250.384 kg. 27 of 30 over-treat and three under-treat relative to purchased mass.",
+  "exposure": "Matching disposal to purchased mass changes vehicle GWP by −4.93% to +1.26% across the family; 57 direct transport consumers.",
+  "method": "For 414290, trace indirect battery treatment: 5.65 + (1.58 + 0.167) × 7.15 = 18.14105 kg. Sum all purchased battery and treatment paths for each vehicle. Check expected lifetime/replacement assumptions.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/157"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Clarify replacement schedules, discarded battery fractions and reference products; correct consistent masses rather than removing all indirect treatment. Related #73 is the 25,000/30,000 km lifetime question.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
