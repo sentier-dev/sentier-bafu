@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "id": "F150",
+  "issue": 150,
+  "title": "Sixteen LNG shipping inventories may apply the 10% bilge-oil concentration twice",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 602200,
+      "name": "LNG freight ship, US route",
+      "location": "OCE"
+    },
+    {
+      "code": 307325,
+      "name": "LNG freight ship, Qatar route",
+      "location": "OCE"
+    },
+    {
+      "code": 226999,
+      "name": "LNG freight ship, Norway route",
+      "location": "OCE"
+    }
+  ],
+  "scope": "16 origin-specific inventories, 1 tkm; named examples.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Treatment 315922 is 0.000218 kg/tkm, whereas the source specifies 0.00218 kg/tkm of wastewater containing 10% bilge oil. If the supplier is per kg of the mixture, multiplying by 0.10 again underestimates the treatment tenfold.",
+  "exposure": "If treatment increases to 0.00218 kg/tkm, shipping GWP sensitivity +12.3–12.8%; 224 distinct direct consumers across the family in the earlier scan.",
+  "method": "Read the reference unit/description of supplier 315922 and sum the exchange in each LNG ship XML. Compare with 2.18 g/tkm × 0.001 kg/g. Bussa, Meili & Jungbluth (2025), [Life cycle inventories of long-distance transport and distribution of natural gas](https://esu-services.ch/data/public-lci-reports/), Tables 4.8–4.12.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/150"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Clarify whether the supplier represents total wastewater or bilge-oil content. No correction if the latter convention is intended.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
