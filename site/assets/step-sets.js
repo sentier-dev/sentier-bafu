@@ -72,7 +72,7 @@
     const prefix = patches.every((id, i) => id === sets.steps[i + 1].id);
     const categoryCount = Object.values(current.by_indicator).reduce((a, b) => a + b, 0);
     const title = patches.length ? patches.map(id => byId.get(id).label).join(' + ') :
-      requested.has(required) ? byId.get(required).label : 'Original inventory';
+      requested.has(required) ? byId.get(required).label : data.start || 'Original inventory';
     summary.replaceChildren(node('h3', title), node('p', format.format(categoryCount) +
       ' changed impact results across ' + format.format(current.changed_datasets) + ' datasets. ' +
       format.format(data.datasets) + ' datasets compared across ' + data.indicators.length + ' impact categories.'));
@@ -94,7 +94,7 @@
     panel.querySelector('[data-step-dataset-label]').hidden = !dataset.options.length;
     drawTable();
     panel.comparisonSelection = {ids: [], build: {patches}, outcome: current,
-      before: 'Original inventory', after: 'Selected build steps'};
+      before: data.start || 'Original inventory', after: 'Selected build steps'};
     panel.dispatchEvent(new Event('comparison-steps'));
   }
   function save(ids) {

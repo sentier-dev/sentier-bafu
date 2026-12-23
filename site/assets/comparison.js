@@ -16,11 +16,20 @@
   const number = new Intl.NumberFormat('en');
   const compareCases = (a, b) => a.localeCompare(b, 'en', {numeric: true});
 
+  // Side by side, the two cards open and close together: they are read against each other.
+  const folds = cards.flatMap(card => Array.from(card.querySelectorAll('.comparison-state-details')));
+  const beside = window.matchMedia('(min-width: 40.0625rem)');
+  folds.forEach(fold => fold.addEventListener('toggle', () => {
+    if (beside.matches) folds.forEach(other => { other.open = fold.open; });
+  }));
+
   function selection(ids) {
     const patches = new Set(ids.flatMap(id => sets && sets.cases[id] || []));
     const build = patches.size && sets.builds.find(record =>
       record.patches.length === patches.size && record.patches.every(id => patches.has(id)));
-    return {ids, build, outcome: build && sets.outcomes[build.score_sha256]};
+    // the tables below name the starting point as its card does
+    return {ids, build, outcome: build && sets.outcomes[build.score_sha256],
+      before: cards[0].dataset.selectedName};
   }
 
   function display() {
@@ -33,10 +42,10 @@
     picker.querySelector('[data-clear-cases]').disabled = !ids.length;
     opening.querySelector('.comparison-pair').hidden = !!(ids.length && sets && !scope.build);
     cards.forEach((card, i) => {
-      card.querySelector('strong').textContent = scope.build ? [sets.base, scope.build.patches.length === 1
+      card.querySelector('strong').textContent = scope.build ? [card.dataset.selectedName || sets.base, scope.build.patches.length === 1
         ? 'One selected patch' : scope.build.patches.length + ' selected patches'][i] : originalNames[i];
-      const detail = card.querySelector('.comparison-state-detail');
-      if (detail) detail.hidden = !!scope.build;
+      card.querySelectorAll('[data-whole]').forEach(part => { part.hidden = !!scope.build; });
+      card.querySelectorAll('[data-selected]').forEach(part => { part.hidden = !scope.build; });
     });
     result.replaceChildren();
     if (scope.build) {

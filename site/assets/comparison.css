@@ -74,10 +74,23 @@
   font-weight: 750;
   line-height: 1.35;
 }
-.sentier-comparison .comparison-state-detail {
+.sentier-comparison :is(.comparison-state-note, .comparison-state-summary) {
   margin: .25rem 0 0;
   font-size: .9375rem;
   line-height: 1.45;
+}
+.sentier-comparison .comparison-state-summary { margin-top: .65rem; }
+.comparison-state-details { margin-top: .4rem; font-size: .9375rem; line-height: 1.45; }
+.comparison-state-details > summary { width: fit-content; padding: .3rem .5rem .3rem 0; cursor: pointer; font-weight: 700; color: var(--index); }
+.comparison-state-details > summary:focus-visible { outline: 3px solid #245c77; outline-offset: 3px; }
+.sentier-comparison .comparison-state-details ul { margin: .25rem 0 0; padding: 0; list-style: none; }
+.sentier-comparison .comparison-state-details li { margin: .5rem 0 0; }
+/* side by side, each line of one card stands beside the same line of the other */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 40.0625rem) {
+    .sentier-comparison .comparison-pair { row-gap: 0; }
+    .sentier-comparison .comparison-state { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+  }
 }
 .sentier-comparison .comparison-results-title {
   margin: 1.75rem 0 .5rem;
