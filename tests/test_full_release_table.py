@@ -58,8 +58,10 @@ def _stops(db):
 def summarise(raw_bafu, tmp_path, monkeypatch):
     """Run the fixture with only the given patches, as a known release; return the summary."""
     fingerprint = json.loads(_summary(raw_bafu, tmp_path / "probe", monkeypatch, {}).read_text())
-    monkeypatch.setitem(download.FINGERPRINTS, URL, fingerprint["release"]["fingerprint"])
-    monkeypatch.setitem(download.CHECKSUMS, URL, "c" * 64)
+    release = download.Release(
+        "test", "Test release", "c" * 64, fingerprint["release"]["fingerprint"], URL
+    )
+    monkeypatch.setitem(download.RELEASES, "test", release)
 
     def summarise(name, patches):
         return _summary(raw_bafu, tmp_path / name, monkeypatch, patches)
@@ -133,7 +135,7 @@ def test_patch_whose_target_is_not_as_expected_fails_the_check(table, summarise,
 
 
 def test_unknown_release_fails_the_check(table, summarise, monkeypatch, capsys):
-    monkeypatch.delitem(download.FINGERPRINTS, URL)
+    monkeypatch.delitem(download.RELEASES, "test")
     head = summarise("head", {"0001-one": (_lognormal, "Olga Owner")})
     assert table.main([str(head), "--check"]) == 1
     out = capsys.readouterr().out
@@ -319,7 +321,7 @@ def test_without_an_earlier_run_a_patch_is_only_checked_for_matching_nothing(
 def test_a_test_release_may_be_unknown_and_leave_patches_without_a_target(
     table, summarise, monkeypatch, capsys
 ):
-    monkeypatch.delitem(download.FINGERPRINTS, URL)
+    monkeypatch.delitem(download.RELEASES, "test")
     head = summarise("head", {"0001-one": (_lognormal, "O"), "0002-none": (_nothing, "O")})
     assert table.main([str(head), "--check"]) == 1
     capsys.readouterr()

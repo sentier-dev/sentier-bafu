@@ -18,7 +18,6 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from bafu_community_fixes.changes import RunLog, StepLog
-from bafu_community_fixes.download import CHECKSUMS, FINGERPRINTS
 from bafu_community_fixes.xml import Database
 
 SCHEMA = "bafu-community-fixes/run-summary/1"
@@ -48,11 +47,12 @@ def fingerprint(root: Path, files: Iterable[Path]) -> tuple[str, int]:
 
 
 def _release(log: RunLog) -> dict:
-    """The input, and which known release it is (`url` is None if it isn't one)."""
-    url = next((u for u, f in FINGERPRINTS.items() if f == log.input_fingerprint), None)
+    """The input, and which known release it is (`id` is None if it isn't one)."""
+    release = log.release
     return {
-        "url": url,
-        "archive_sha256": CHECKSUMS.get(url),
+        "id": release.id if release else None,
+        "url": release.url if release else None,
+        "archive_sha256": release.archive_sha256 if release else None,
         "fingerprint": log.input_fingerprint,
         "files": log.files,
         "datasets": log.datasets,
@@ -78,6 +78,7 @@ def _step(step: StepLog) -> dict:
         "changes": step.changes,
         "fields": {name: stats.changes for name, stats in sorted(step.fields.items())},
         "xsd_checked": step.xsd_checked,
+        "not_needed": step.not_needed,
         "error": _first_line(step.error),
     }
 

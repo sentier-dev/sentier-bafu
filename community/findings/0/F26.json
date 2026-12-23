@@ -13,7 +13,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "438622 `Sour gas, burned in gas turbine, production, m3` (NO) only converts a dataset per MJ into one per m³. Its comment gives a conversion factor of 36 MJ/Nm³. Its only input is 37.0 MJ of 472099. The gas report of 2025 (Meili, Tab. 5.6) gives 37 MJ/Nm³ as the net calorific value of raw sour gas. Is 37 intended, and the comment out of date?",
   "exposure": "The difference is 2.8 %. No other dataset buys 438622.",

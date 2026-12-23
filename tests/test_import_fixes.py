@@ -76,6 +76,17 @@ def test_booleans_only_touch_boolean_attributes():
     assert exchange.get("generalComment") == ""
 
 
+@pytest.mark.parametrize("given, written", [("87", "87.0"), ("1.0", "1.0"), ("x", "x")])
+def test_whole_internal_versions_get_a_decimal_place(given, written):
+    ds = _dataset(
+        f'<metaInformation><processInformation><dataSetInformation internalVersion="{given}"/>'
+        "</processInformation></metaInformation>"
+    )
+    changes, _ = run_fix(_fix("internal-version"), ds)
+    assert ds.find(".//dataSetInformation").get("internalVersion") == written
+    assert len(changes) == (given != written)
+
+
 def test_validation_keeps_non_empty_elements():
     ds = _dataset(
         "<metaInformation><modellingAndValidation>"

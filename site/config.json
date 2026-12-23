@@ -19,6 +19,12 @@
       "id": "2026-v1",
       "name": "BAFU:2026 v1",
       "archive_sha256": "cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5"
+    },
+    {
+      "id": "2026-v2",
+      "name": "BAFU:2026 v2",
+      "date": "2026-12-17",
+      "archive_sha256": "9df39e605662bea7c4237778b7de211fcb48f08c97d95891bc127b17ca3e4368"
     }
   ],
   "older_numbering_until": 47,

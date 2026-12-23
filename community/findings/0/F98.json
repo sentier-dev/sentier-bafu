@@ -20,14 +20,16 @@
   "repeated": null,
   "sent": null,
   "answer": null,
-  "fixed_in": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "The 1,080 transport services are marked `false`, and every value is written `true` or `false`.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/160"
+  },
   "closed": null,
   "related": [],
   "threads": [],
-  "next": {
-    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
-    "role": "reviewer"
-  },
+  "next": null,
   "retained": [],
   "notes": "The files deviate from the schema in other points too, for example in the format of some dates.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
 }

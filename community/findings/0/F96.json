@@ -26,14 +26,16 @@
   "repeated": null,
   "sent": null,
   "answer": null,
-  "fixed_in": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "The two rows of water to air are gone. 0.0143 m³ of water goes in and 0.0143 m³ comes out.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/160"
+  },
   "closed": null,
   "related": [],
   "threads": [],
-  "next": {
-    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
-    "role": "reviewer"
-  },
+  "next": null,
   "retained": [],
   "notes": "Suggested correction: remove the `Water, RER` row, as in the other ten products.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
 }

@@ -1,5 +1,7 @@
 """Mark aggregated datasets that BAFU left as unit processes as system terminated."""
 
+import re
+
 from bafu_community_fixes.changes import Rule
 from bafu_community_fixes.registry import patch
 from bafu_community_fixes.xml import Database
@@ -57,6 +59,11 @@ OTHERS = {
 DATASETS = ECO_PROFILES | OTHERS
 
 
+def current_name(name: str) -> str:
+    """The name without `xx` or `xxx`: BAFU:2026 v2 writes `xxx` for both."""
+    return re.sub(r"^xxx? ", "", name)
+
+
 @patch(
     ID,
     findings=("F8",),
@@ -99,7 +106,9 @@ def flag_aggregated(db: Database) -> None:
         if dataset.number not in DATASETS:
             continue
         info = dataset.meta_information.process_information.data_set_information
-        if dataset.name != DATASETS[dataset.number] or info.type not in (
+        if current_name(dataset.name) != current_name(
+            DATASETS[dataset.number]
+        ) or info.type not in (
             UNIT_PROCESS,
             SYSTEM_TERMINATED,
         ):

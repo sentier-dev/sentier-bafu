@@ -32,7 +32,12 @@
   },
   "sent": null,
   "answer": null,
-  "fixed_in": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "Every input from another dataset now states a location.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/160"
+  },
   "closed": null,
   "related": [
     "F3",
@@ -41,10 +46,7 @@
   "threads": [
     "https://github.com/sentier-dev/sentier-bafu/issues/8"
   ],
-  "next": {
-    "action": "Send to FOEN with the next batch: state the location ENTSO-E explicitly, or document the convention.",
-    "role": "maintainer"
-  },
+  "next": null,
   "retained": [
     {
       "kind": "earlier-interpretation",

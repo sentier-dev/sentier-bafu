@@ -1,6 +1,6 @@
 # Patch and build
 
-Every change that is proposed here is applied to a copy of the BAFU release, checked and built on GitHub, where anyone can follow it. This is the last build, as it happened.
+Every change that is proposed here is applied to a copy of the BAFU release, checked and built on GitHub, where anyone can follow it. This is the last build, as it happened. The builds still use BAFU:2026 v1: the files of BAFU:2026 v2 have no public address yet.
 
 <!-- generated: verified-build-summary -->
 

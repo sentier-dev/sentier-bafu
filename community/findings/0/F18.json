@@ -533,7 +533,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Each of 144 diesel lorry datasets per tkm (72 for CH, 72 for RER) states a payload, a lifetime distance and an energy use in its comment. In 105 of them the payload is the one of the dataset with the same name in the other region.\n\nThe payload can be read from the inventory itself. FOEN's report on road vehicles (Sacchi and Bauer 2023) uses 1.29 × 10⁻³ metre-years of road maintenance per vehicle-km. So 0.00129 divided by the amount of `Operation, maintenance, road` gives the payload in tonnes.\n\n- In 39 datasets the comment states this payload. The lifetime distance in the comment also fits the number of vehicles per tkm.\n- In the other 105 it states the payload that the inventory of the other region gives. The lifetime distance in the comment does not fit the number of vehicles.\n\nExample: 209888 (RER, 18 t, EURO-IV, regional delivery) states 3,050 kg and 693,000 km. Its inventory gives 1,354 kg. The same lorry for CH has 3,050 kg.\n\nThe inventories look right and the comments look swapped.",
   "exposure": "The inventories are not affected. Anyone who rescales one of the 90 by its stated payload is wrong by a factor between 0.27 (293454) and 3.75 (597372).",

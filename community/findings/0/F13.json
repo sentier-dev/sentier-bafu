@@ -18,7 +18,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Reference unit MJ; its 29 sibling regions and its only consumer (`Electricity, from natural gas`, FI, 0.0156738 kWh) use kWh. The dataset is modelled per kWh (14.07 MJ gas per unit against a sibling median of 7.17 MJ/kWh; 3.6 / 14.07 = its stated 25.6 % efficiency): a label error, no rescale. BAFU's `LCIA-Results.xlsx` applies ×3.6 on that edge, overstating FI gas electricity by about 9 % and the FI production mix by about 2 %. The same error affects 316743 `Electricity, hard coal, at power plant, merged` (IN, labelled MJ, about 0.76 kg coal per unit, no consumer).",
   "exposure": "",
@@ -43,9 +44,9 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/34"
   ],
   "next": {
-    "action": "Send to FOEN with the next batch: relabel the reference unit of 401085 and 316743 as kWh, no rescale; note that the published scores of FI gas electricity and the FI mix are overstated by about 9 % and 2 %.",
+    "action": "Send to FOEN with the next batch: relabel the reference unit of 316743 as kWh too, no rescale.",
     "role": "maintainer"
   },
   "retained": [],
-  "notes": ""
+  "notes": "BAFU:2026 v2 gives 401085 in kWh. 316743 still has MJ."
 }

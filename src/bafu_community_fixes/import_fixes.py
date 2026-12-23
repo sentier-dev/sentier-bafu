@@ -283,6 +283,27 @@ def fix_timestamps(dataset: etree._Element) -> None:
 
 
 @import_fix(
+    "internal-version",
+    authored_by="Claude Code",
+    rules=(
+        Rule(
+            "The internal version number has one or two decimal places, as in 1.0.",
+            "TFloatNumber: dataSetInformation/@internalVersion",
+        ),
+    ),
+)
+def fix_internal_version(dataset: etree._Element) -> None:
+    """Write whole internal version numbers with a decimal place.
+
+    BAFU:2026 v2 has 36 wastewater datasets with the internal version `87` or `88`;
+    all others write `0.0` or `1.0`. The number itself is kept.
+    """
+    el = dataset.find(f"{_PROCESS}/dataSetInformation")
+    if el is not None and re.fullmatch(r"\d{1,3}", el.get("internalVersion", "")):
+        _set(el, "internalVersion", el.get("internalVersion") + ".0")
+
+
+@import_fix(
     "boolean-spelling",
     authored_by=AUTHOR,
     authorised_by=AUTHOR,

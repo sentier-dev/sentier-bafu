@@ -18,7 +18,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Both datasets take 36.75 kWh of electricity and 27.1 MJ of heat from heavy fuel oil per kg of circuit. Both name Umweltbundesamt (2021) as the source of their 2023 energy update.\n\nFor processors, that report gives 0.204 kWh of electricity per cm² of good die for packaging and testing (Table 25). With the logic type's wafer area of 0.02 m² per kg, this reproduces the 36.75 kWh. The table has no line for heat. For memory chips, the report says it could not update the production data and keeps those of an earlier study.\n\nQuestions to BAFU:\n\n1. How was the 27.1 MJ of heat derived?\n2. Is the memory type meant to carry the logic type's electricity and heat?",
   "exposure": "The effect on results is small. The two energy lines give 29.4 kg CO₂-eq per kg of circuit: 5% of the logic type's 602 kg and 8% of the memory type's 347 kg. The heat is 2.8 kg of that. 37 other datasets use at least one of the two circuits directly.",

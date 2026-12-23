@@ -23,6 +23,7 @@ from pydantic import ValidationError
 
 from bafu_community_fixes import compliance
 from bafu_community_fixes.changes import Change, DatasetRef, RunLog, StepLog
+from bafu_community_fixes.download import identify
 from bafu_community_fixes.import_fixes import (
     DEFAULT_PLACEHOLDERS,
     IMPORT_FIXES,
@@ -119,6 +120,7 @@ def import_database(
         raise EcoSpoldError(errors)
     db = Database(documents)
     log.input_fingerprint = fingerprint.hexdigest()
+    log.release = identify(log.input_fingerprint)
     log.files, log.datasets = len(documents), len(db)
     log.exchanges = sum(len(d.exchanges) for d in db)
     logger.info("Imported %d datasets from %d files", len(db), len(documents))
@@ -154,6 +156,19 @@ def _diff(before: dict[str, str], after: dict[str, str]) -> list[Change]:
     ]
 
 
+def _step(patch: Patch, not_needed: bool = False) -> StepLog:
+    return StepLog(
+        patch.id,
+        "patch",
+        patch.description,
+        patch.rationale,
+        patch.provenance,
+        rules=patch.rules,
+        evidence=patch.evidence,
+        not_needed=not_needed,
+    )
+
+
 def apply_patch(
     db: Database,
     patch: Patch,
@@ -162,15 +177,7 @@ def apply_patch(
     progress: ProgressCallback | None = None,
 ) -> list[Dataset]:
     """Apply one patch, revalidate everything, and record what changed."""
-    step = StepLog(
-        patch.id,
-        "patch",
-        patch.description,
-        patch.rationale,
-        patch.provenance,
-        rules=patch.rules,
-        evidence=patch.evidence,
-    )
+    step = _step(patch)
     if log is not None:
         log.steps.append(step)
     located = [
@@ -271,6 +278,10 @@ def run(
             source, strict=every_step, log=log, progress=progress, placeholders=placeholders
         )
         for patch in select_patches(only, skip):
+            if not patch.needed_on(log.release.id if log.release else None):
+                log.steps.append(_step(patch, not_needed=True))
+                logger.info("Patch %s is not needed on %s", patch.id, log.release.name)
+                continue
             try:
                 apply_patch(db, patch, strict=every_step, log=log, progress=progress)
             except RunCancelled:

@@ -243,7 +243,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "45 datasets `Natural gas, production …, at long-distance pipeline` have one input only: 0.00225 MJ for seasonal storage. They deliver 1 MJ of gas and have no input for the gas itself. Their comments give a pipeline distance of 0 km. That explains the missing transport, but not the missing gas.\n\nTwo datasets `Transport, natural gas, onshore pipeline, long distance`, for GQ (400731) and AO (341741), have four exchanges where the other 40 have 14. They lack the gas turbine, the pipeline, the gas losses and the methane emissions.\n\nNo dataset buys any of the 47.",
   "exposure": "None inside the database. Whoever picks one of them gets almost nothing: 0.0002 kg CO₂-eq per MJ of gas, against 0.0026 to 0.049 for the other 426 per MJ, and 0.0013 kg per tkm, against 0.029 to 0.14.",
@@ -265,5 +266,5 @@
     "role": "reviewer"
   },
   "retained": [],
-  "notes": "If these are unused leftovers, a warning in the name or their removal would be enough.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+  "notes": "If these are unused leftovers, a warning in the name or their removal would be enough.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome.\n\nIn BAFU:2026 v2 six of the 45 production datasets are gone. The other 39 and the two transport datasets are unchanged."
 }

@@ -50,7 +50,8 @@ def test_summary(raw_bafu, tmp_path, monkeypatch):
     assert summary["schema"] == SCHEMA
     assert summary["status"] == "completed" and summary["error"] is None
     assert summary["release"] | {"fingerprint": None} == {
-        "url": None,  # the fixture isn't a known release
+        "id": None,  # the fixture isn't a known release
+        "url": None,
         "archive_sha256": None,
         "fingerprint": None,
         "files": 1,
@@ -78,6 +79,7 @@ def test_summary(raw_bafu, tmp_path, monkeypatch):
         "changes": 2,
         "fields": {"flowData/exchange/@meanValue": 1, "flowData/exchange/@uncertaintyType": 1},
         "xsd_checked": 1,
+        "not_needed": False,
         "error": None,
     }
     kinds = [s["kind"] for s in summary["steps"]]
@@ -186,11 +188,36 @@ def test_summary_names_the_patch_whose_target_was_not_as_expected(raw_bafu, tmp_
 def test_summary_recognises_a_known_release(raw_bafu, tmp_path, monkeypatch):
     url = "https://example.org/release-v1.zip"
     unknown = _run(raw_bafu, tmp_path / "a")["release"]
-    monkeypatch.setitem(download.FINGERPRINTS, url, unknown["fingerprint"])
-    monkeypatch.setitem(download.CHECKSUMS, url, "0" * 64)
+    release = download.Release("v1", "Release 1", "0" * 64, unknown["fingerprint"], url)
+    monkeypatch.setitem(download.RELEASES, "v1", release)
     known = _run(raw_bafu, tmp_path / "b")["release"]
-    assert unknown["url"] is None
-    assert (known["url"], known["archive_sha256"]) == (url, "0" * 64)
+    assert (unknown["id"], unknown["url"]) == (None, None)
+    assert (known["id"], known["url"], known["archive_sha256"]) == ("v1", url, "0" * 64)
+
+
+def test_a_patch_for_other_releases_is_skipped_and_reported(
+    raw_bafu, tmp_path, monkeypatch, capsys
+):
+    """On a known release it doesn't name, a patch is not run: its guard would stop the run."""
+    fingerprint = _run(raw_bafu, tmp_path / "a")["release"]["fingerprint"]
+    release = download.Release("new", "New release", "0" * 64, fingerprint)
+    monkeypatch.setitem(download.RELEASES, "new", release)
+    provenance = Provenance("Ann Author")
+    for id, releases in (
+        ("0000-other", ("2026-v1",)),
+        ("0001-named", ("new",)),
+        ("0002-all", None),
+    ):
+        func = _unexpected_target if id == "0000-other" else (lambda db: None)
+        monkeypatch.setitem(
+            registry._REGISTRY, id, Patch(id, id, func, provenance, releases=releases)
+        )
+    out = tmp_path / "b"
+    main(["run", str(raw_bafu), str(out), "--summary", str(tmp_path / "summary.json")])
+    steps = {s["id"]: s for s in json.loads((tmp_path / "summary.json").read_text())["steps"]}
+    assert steps["0000-other"]["not_needed"] and not steps["0000-other"]["error"]
+    assert not steps["0001-named"]["not_needed"] and not steps["0002-all"]["not_needed"]
+    assert "Not needed on New release: 0000-other" in capsys.readouterr().out
 
 
 def test_cli_writes_summary(raw_bafu, tmp_path, capsys):

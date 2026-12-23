@@ -18,7 +18,8 @@
   ],
   "scope": "Nitrogen oxides (79243) per MJ of natural gas burned. The first record is the one to check.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Both datasets describe a 1 MW industrial furnace operating 5,000 hours per year. Each takes 1 MJ of natural gas and emits 0.056 kg fossil CO₂ and 0.000011 kg fossil CO. Yet 262422 emits 5.2778 × 10⁻⁶ kg NOₓ and 293151 emits 1.90 × 10⁻⁵ kg. The latter matches the 19 mg/MJ input-energy factor in [FOEN’s combustion factors, Table 1](https://www.bafu.admin.ch/dam/bafu/de/dokumente/luft/fachinfo-daten/faktenblatt_emissionsfaktorenfeuerungen.pdf#page=3) for gas installations above 350 kW. Is there a documented burner or abatement difference?",
   "exposure": "316 distinct XML datasets reference 262422 by exchange number, including legacy records. Using 19 mg/MJ would add 13.7222 mg NOₓ per MJ of gas burned. Total LCIA depends on the method and end use.",

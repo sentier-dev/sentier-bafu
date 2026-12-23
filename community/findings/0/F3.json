@@ -25,7 +25,12 @@
     "summary": "FOEN confirmed the 25 supplier locations and said it will correct them in its next release.",
     "url": "https://github.com/sentier-dev/sentier-bafu/issues/8#issuecomment-6312244411"
   },
-  "fixed_in": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "All 25 suppliers are found under the name and location that the exchange gives.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/160"
+  },
   "closed": null,
   "related": [
     "F14",
@@ -34,10 +39,7 @@
   "threads": [
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/3"
   ],
-  "next": {
-    "action": "Verify the 25 locations in the next BAFU release; then record the correction and retire patch 0002. F14 and F16 are the same class but not part of patch 0002.",
-    "role": "maintainer"
-  },
+  "next": null,
   "retained": [],
   "notes": ""
 }

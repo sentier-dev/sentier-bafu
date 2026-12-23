@@ -124,6 +124,8 @@ def match_check(head: dict, earlier: dict | None = None) -> dict:
         had = bool(was and was["datasets"])
         if step.get("error"):
             result = "stopped"
+        elif step.get("not_needed"):
+            result = "not needed on this release"
         elif not now["datasets"]:
             result = "matched nothing"
             then = f" In {what} it changed {number(was['datasets'])} dataset(s)." if had else ""
@@ -199,11 +201,12 @@ def problems(summary: dict, earlier: dict | None = None, partial: bool = False) 
         )
     if summary["status"] != "completed" and not stopped:
         found.append(f"The run {summary['status']}: {summary['error'] or 'no message'}")
-    if summary["release"]["url"] is None and summary["release"]["fingerprint"] and not partial:
+    release = summary["release"]
+    if release.get("id", release["url"]) is None and release["fingerprint"] and not partial:
         found.append(
             "The input isn't a release this revision knows (input fingerprint "
-            f"{short(summary['release']['fingerprint'])}). If this pull request changes the "
-            "release, add its fingerprint to `download.FINGERPRINTS`."
+            f"{short(release['fingerprint'])}). If this pull request changes the "
+            "release, add it to `download.RELEASES`."
         )
     if summary["status"] == "completed" and not partial:
         found += match_check(summary, earlier)["failures"]

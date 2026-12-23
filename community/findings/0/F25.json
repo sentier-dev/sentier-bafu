@@ -43,7 +43,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The reservoir dataset for Finland (279937) and the pumped storage datasets for DK, FI, HU, IL, NL and NZ charge 3.9 × 10⁻¹³ power plants per kWh, marked as an own assumption on the lifetime. The other 41 pumped storage datasets charge 3.347 × 10⁻¹¹, which is 86 times as much. The seven buy the plant datasets 493576 and 465373, as do 40 of the 41. The Swiss one buys 452906.\n\nFOEN's reports explain the two amounts. In the hydropower report of 2007 one \"plant\" stands for the whole sample of 52 Swiss power stations, with 3.90 × 10⁻¹³ per kWh. The report of 2012 redefined the plant as one average station of 95 MW, with 3.35 × 10⁻¹¹. So the seven seem to use the amount of 2007 with the plant of 2012. One such station would have to deliver 2,564 TWh over its life, instead of 30 TWh.\n\nThe seven also use 7 × 10⁻⁶ kg of lubricating oil per kWh, against 3.244 × 10⁻⁸ kg in the others.",
   "exposure": "For 279937 the larger amount adds 3.8 g to 38.7 g CO₂-eq per kWh, or 10 %. 72 datasets buy it, among them the Norwegian production mix 214196 with 0.805 kWh per kWh. No dataset buys the other six.",

@@ -14,6 +14,7 @@ CORRECTIONS = {
 @patch(
     ID,
     findings=("F3",),
+    releases=("2026-v1",),
     authored_by="Claude Code",
     authorised_by="Chris Mutel",
     reported_by="Manuel Klarmann, Eaternity",
@@ -31,8 +32,8 @@ def supplier_locations(db: Database) -> None:
     `ENTSO-E`. Two more exchanges say `CH` for suppliers that only exist as `GLO`
     (concrete landfill, in the offshore crude oil platform) and `RER` (direct air
     capture system). Matching suppliers by name and location fails for all of them.
-    BAFU confirmed this by email (12 October 2026) and will correct it in its next
-    release.
+    BAFU confirmed this by email (12 October 2026). BAFU:2026 v2 has the right
+    locations, so the patch applies to BAFU:2026 v1 only.
 
     A change is only made if the input has a supplier with the new location (or
     no supplier of that name at all, when running on part of the release). The

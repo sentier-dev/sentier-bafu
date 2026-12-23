@@ -36,6 +36,7 @@ body:
       multiple: true
       # releases:start (written by `python3 scripts/intake.py form` from site/config.json)
       options:
+        - "2026-v2"
         - "2026-v1"
         - "2025-v2"
       # releases:end

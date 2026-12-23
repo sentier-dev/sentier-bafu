@@ -43,7 +43,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "One wind input (0.0058202 kWh/kWh, comment `Wind Offshore / DE`) declares location OCE with supplier number 535960, the only wind-farm provider (onshore, RER). OCE exists as a geography, but the only wind dataset there is retired (`xx Electricity, at wind power plant 2MW, offshore`, 539240); current offshore wind farms exist at RER (402599, 396070, 555490). Relabelling as RER links the edge but keeps an onshore stand-in for offshore wind.",
   "exposure": "",
@@ -80,5 +81,5 @@
       "evidence_url": "https://github.com/sentier-dev/sentier-bafu/issues/29"
     }
   ],
-  "notes": ""
+  "notes": "In BAFU:2026 v2 the input has the location RER, so the link works. The supplier is still the onshore wind farm 535960."
 }

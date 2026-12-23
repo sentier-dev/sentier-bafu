@@ -43,7 +43,8 @@
   ],
   "scope": "Residential heat in Switzerland, 1 MJ delivered, with grid or solar PV electricity.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "228502 and 230028 buy ground-source equipment 580038. 506782 and 572080 buy water-source equipment 359884. All four buy treatment of an air-source system (364654) at 6.614 × 10⁻⁷ units per MJ, equal to the equipment count. Ground treatment 266108 and water treatment 330004 exist but have no direct consumers by exchange number.",
   "exposure": "With the current treatment inventories, relinking alone would add (585.3 − 0.5) × 6.614 × 10⁻⁷ = 0.387 g of polyethylene disposal per MJ of ground-source heat, or 0.395 g/MJ for water-source heat. These are conditional quantities.",

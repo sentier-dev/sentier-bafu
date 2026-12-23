@@ -3,6 +3,7 @@ import copy
 import pytest
 
 from bafu_community_fixes.models import InputGroup
+from bafu_community_fixes.patches.p0011_flag_aggregated import DATASETS
 from bafu_community_fixes.pipeline import apply_patch
 from bafu_community_fixes.registry import available_patches
 
@@ -178,6 +179,14 @@ def test_flag_aggregated_stops_on_unexpected_name(db, dataset):
     dataset.number, dataset.reference_function.name = 351127, "Toluene, at plant"
     with pytest.raises(ValueError, match="expected 'Benzene, at plant'"):
         apply_patch(db, _patch("0011-flag-aggregated"))
+
+
+def test_flag_aggregated_accepts_the_retired_name_of_either_release(db, dataset):
+    """BAFU:2026 v1 writes `xx Nylon 6, …`, v2 `xxx Nylon 6, …`."""
+    number, name = next((n, name) for n, name in DATASETS.items() if name.startswith("xx "))
+    dataset.number, dataset.reference_function.name = number, "x" + name
+    (changed,) = apply_patch(db, _patch("0011-flag-aggregated"))
+    assert changed.number == number
 
 
 def test_flag_aggregated_stops_on_unexpected_type(db, dataset):

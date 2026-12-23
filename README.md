@@ -37,7 +37,7 @@ uv run bafu-fixes run latest output/ --strict --report output/report.html
 ```
 
 - `list` shows the import fixes and the community patches, with the findings each patch answers and the person who authorised it.
-- `run latest output/` downloads the files of BAFU:2026 v1 (about 37 MB, once), checks the download against a known checksum, applies the import fixes and the patches, and writes the patched files to the folder `output/`. A folder with the BAFU files works in place of `latest`.
+- `run latest output/` downloads the files of BAFU:2026 v1 (about 37 MB, once), checks the download against a known checksum, applies the import fixes and the patches, and writes the patched files to the folder `output/`. A folder with the BAFU files works in place of `latest`. BAFU:2026 v2 can only be used that way: [how](docs/patch-tool.md#usage).
 - `--strict` checks the files against the EcoSpold 1 schema after the import fixes and after each patch.
 - `--report` writes a report that opens in a web browser. It lists each step with its author and the person who authorised it, and it shows what the step changed.
 - `--only` and `--skip` choose the patches. `uv run bafu-fixes-tui` offers the same run as a menu in the terminal.

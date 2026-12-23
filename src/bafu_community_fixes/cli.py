@@ -8,7 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from bafu_community_fixes.compliance import ComplianceError
-from bafu_community_fixes.download import latest_release
+from bafu_community_fixes.download import NEXUS, RELEASES, latest_release, newer_releases
 from bafu_community_fixes.import_fixes import DEFAULT_PLACEHOLDERS, IMPORT_FIXES, Placeholders
 from bafu_community_fixes.pipeline import XSD_CHECKS, PatchError, run
 from bafu_community_fixes.registry import available_patches
@@ -28,7 +28,8 @@ def main(argv: list[str] | None = None) -> None:
     run_p.add_argument(
         "source",
         type=Path,
-        help="EcoSpold file or folder, or 'latest' for the latest BAFU release (cached)",
+        help="EcoSpold file or folder, or 'latest' for the newest BAFU release that this tool "
+        "can download (cached)",
     )
     run_p.add_argument("destination", type=Path)
     run_p.add_argument("--only", nargs="+", metavar="ID", help="Apply only these patches")
@@ -113,9 +114,17 @@ def main(argv: list[str] | None = None) -> None:
     except ValueError as e:
         parser.error(str(e))
     source = args.source
-    if str(source) == "latest":
-        source = latest_release()
-        print(f"Using the latest BAFU release from {source}")
+    release = RELEASES.get(str(source))
+    if release is not None and release.url is None and not source.exists():
+        parser.error(
+            f"{release.name} can't be downloaded by this tool. Download it from {NEXUS} and give "
+            "the folder with its ecoSpold files"
+        )
+    if str(source) == "latest" or (release is not None and not source.exists()):
+        source = latest_release(url=release.url) if release else latest_release()
+        print(f"Using the BAFU release from {source}")
+        for newer in newer_releases():
+            print(f"{newer.name} is newer. Download it from {NEXUS} and give its folder to use it")
     try:
         log = run(
             source,
@@ -132,6 +141,8 @@ def main(argv: list[str] | None = None) -> None:
         if args.report:
             print(f"Report written to {args.report}", file=sys.stderr)
         sys.exit(str(e))
+    if skipped := [step.id for step in log.steps if step.not_needed]:
+        print(f"Not needed on {log.release.name}: {', '.join(skipped)}")
     print(f"Wrote {log.written} file(s) to {args.destination}")
     if args.report:
         print(f"Report written to {args.report}")
