@@ -58,7 +58,8 @@
   ],
   "scope": "Swiss 4–11 kW vehicles, per vehicle-km. Nine motorbike services and one gasoline scooter service.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Each service and its vehicle production supplier state a 30,000 km life. Each service purchases 0.000040 vehicles/km, implying 25,000 km. At the stated lifetime the amount would be 1/30,000 = 0.0000333333 vehicles/km. The current manufacturing input is 20% higher. For comparison, scooter 211012 uses 0.0000333 vehicles/km for 30,000 km.",
   "exposure": "Fleet averages 422351 and 451952 directly reference affected services. Using the stated life reduces the existing vehicle manufacturing contribution by 16.7%. The percentage change to the full transport result depends on the manufacturing share.",

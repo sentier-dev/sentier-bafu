@@ -313,7 +313,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The start date is later than the end date in 61 datasets:\n\n- 46 datasets for waste management: 2021-01 to 2010-12\n- 14 datasets, mostly paper, chemicals and materials: 1993-01 to 1991-12\n- one dataset: 2001-01 to 2000-12\n\n55 of the 61 carry no warning such as `xx` or obsolete.",
   "exposure": "This concerns the metadata only. A filter by year misses these datasets or misreads them.",

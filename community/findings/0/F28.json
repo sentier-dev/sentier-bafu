@@ -24,7 +24,8 @@
   ],
   "scope": "152 datasets without a warning that buy from 48 suppliers with one",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "1,346 datasets carry a warning: a name that begins with `xx` or `xxx`, or the word obsolete or notMaintained in the category or subcategory (F11). 152 datasets without a warning buy from 48 of them, in 172 exchanges. Two of these exchanges have the amount 0.\n\n88 of the 172 go to one supplier: 291059 `xx Methane, 96 vol-%, from biogas, from medium pressure network, at service station` (CH). All 86 lorries, cars and buses that run on biomethane buy it, and so do two datasets for the fuel supply of gas vehicles. A current dataset for biomethane at the service station exists, 210664. The next supplier is `xxx Gas boiler` (542998) with 9.\n\nShould these links move to current datasets where one exists?",
   "exposure": "The climate score hardly changes for the largest group: 291059 scores 1.572 and 210664 scores 1.564 kg CO₂-eq per kg. The point is selection. Whoever avoids datasets with a warning still depends on them one step up.",
@@ -50,5 +51,5 @@
     "role": "reviewer"
   },
   "retained": [],
-  "notes": "The warnings themselves are F11 ([#4](https://github.com/sentier-dev/sentier-bafu/issues/4)). FOEN answered there that these datasets should be avoided.\n\nFirst recorded in [lci-bafu-catalog #50](https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/50).\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
+  "notes": "The warnings themselves are F11 ([#4](https://github.com/sentier-dev/sentier-bafu/issues/4)). FOEN answered there that these datasets should be avoided.\n\nFirst recorded in [lci-bafu-catalog #50](https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/50).\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome.\n\nBAFU:2026 v2 has more of these links: 188 datasets without a warning buy from 50 suppliers with one, in 209 exchanges. 36 of them go to `xxx Lime mortar, at plant`, which is newly retired."
 }

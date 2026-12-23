@@ -13,7 +13,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Lorry transport 4.345E-4 tkm/kg in the dataset; the cited 2020 cement/concrete report's table prints 2.00E-2 tkm for CEM II/B-LL (rail 1.50E-4 in both). Found by comparing the dataset with its report.",
   "exposure": "",
@@ -38,9 +39,9 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/12"
   ],
   "next": {
-    "action": "Check the value in the next BAFU release. Send FOEN the second dataset with the same gap, 528086, with the next batch.",
+    "action": "Send FOEN the second dataset with the same gap, 528086, with the next batch.",
     "role": "maintainer"
   },
   "retained": [],
-  "notes": ""
+  "notes": "BAFU:2026 v2 gives 286952 the 0.02 tkm of the report. 528086 still has 0.0010306 tkm."
 }

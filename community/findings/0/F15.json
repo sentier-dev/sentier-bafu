@@ -25,14 +25,16 @@
   },
   "sent": null,
   "answer": null,
-  "fixed_in": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "All natural gas inputs have the unit of their supplier. The amounts did not change.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/160"
+  },
   "closed": null,
   "related": [],
   "threads": [],
-  "next": {
-    "action": "Send to FOEN with the next batch: relabel the 40 exchanges as Nm3, no rescale.",
-    "role": "maintainer"
-  },
+  "next": null,
   "retained": [],
   "notes": ""
 }

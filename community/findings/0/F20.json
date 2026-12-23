@@ -71,7 +71,12 @@
   "repeated": null,
   "sent": null,
   "answer": null,
-  "fixed_in": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "The number, name and location of a supplier now always name the same dataset.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/160"
+  },
   "closed": null,
   "related": [
     "F3"
@@ -79,10 +84,7 @@
   "threads": [
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/47"
   ],
-  "next": {
-    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
-    "role": "reviewer"
-  },
+  "next": null,
   "retained": [],
   "notes": "F3 ([#8](https://github.com/sentier-dev/sentier-bafu/issues/8)) is the related case where no dataset exists at the stated location.\n\nFirst recorded in [lci-bafu-catalog #47](https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/47).\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
 }

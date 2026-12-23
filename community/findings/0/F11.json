@@ -7,7 +7,8 @@
   "datasets": [],
   "scope": "1,289 datasets named `xx …` / `xxx …`",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Retired by name prefix and/or category words (`obsolete`: 803, `notMaintained`: 441, current category: 45; 57 `obsolete` datasets carry no prefix). The convention is undocumented; consumers that match by name anchor on retired datasets unknowingly.",
   "exposure": "",
@@ -34,7 +35,7 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/15"
   ],
   "next": {
-    "action": "Verify the 'not maintained' category in the next BAFU release; ask whether the 57 unprefixed obsolete datasets belong to it (sentier-importers' obsolete test already includes the category; patch 0003 does not).",
+    "action": "Ask FOEN whether the 57 obsolete datasets without a prefix belong to the retired ones (sentier-importers' obsolete test already includes the category; patch 0003 does not).",
     "role": "maintainer"
   },
   "retained": [
@@ -44,5 +45,5 @@
       "evidence_url": "https://github.com/sentier-dev/sentier-bafu/issues/4"
     }
   ],
-  "notes": ""
+  "notes": "BAFU:2026 v2 writes `xxx` in front of every retired name; `xx` is gone. It has 1,447 such names, and 57 datasets with the category word obsolete still have none."
 }

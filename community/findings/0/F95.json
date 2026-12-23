@@ -18,7 +18,8 @@
   ],
   "scope": "LCIA results workbooks of BAFU:2025 and BAFU:2026 v1, column IPCC 2021 GWP 100",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "The GWP column treats biogenic methane differently in the two workbooks.\n\n- Disposal of packaging cardboard 196268 emits 0.054023 kg of biogenic methane per kg. Its inventory is the same in both years. Its GWP goes from 0.0157 to 1.4743 kg CO₂-eq per kg, which is 27.0 per kg of methane.\n- Reservoir power in Finland 279937 emits 0.00143 kg per kWh, also unchanged. Its GWP goes from 0.000075 to 0.038684 kg CO₂-eq per kWh, again 27.0.\n\n27 is the value of the IPCC's sixth report for methane that is not fossil, so the 2026 treatment follows the report. The change log of BAFU:2026 v1 and the information sheet of the workbook do not mention the change.\n\nOnly this column changed. The UBP column `Global warming` counts biogenic methane in both years: 1,528 UBP per kg for 196268.",
   "exposure": "Results from the two years can't be compared directly where biogenic methane matters: landfill, reservoirs, manure and biogas. Of 9,477 datasets with an unchanged inventory of their own, 1,117 move by more than 2 %. Not all of that is methane.",

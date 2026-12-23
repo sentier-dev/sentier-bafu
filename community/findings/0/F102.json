@@ -68,7 +68,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Twelve datasets `Electricity, hydropower, at pumped storage plant, ENTSO, …` for AT, DE, FR and IT report 1.752 kg of evaporated water per kWh as `Water, CH`. The three Swiss datasets have the same row, and apart from the electricity for pumping every other amount is the same too. So the Swiss inventory seems to be copied, and the country of the water stayed.\n\nThe datasets `Electricity, hydropower, at pumped storage power plant` for AT, FR and IT give the same 1.752 kg under their own country.",
   "exposure": "It matters for methods with factors per country, such as water scarcity. It does not change the GWP.",

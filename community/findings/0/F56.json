@@ -71,7 +71,8 @@
   "scope": "",
   "releases": [
     "2025-v2",
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "`Gold, primary, at refinery` (231775, GLO) scores 18,923 kg CO₂e/kg in the LCIA workbook of BAFU:2026 v1. It mixes nine country datasets from Classen et al. (2009), with data for 2002 to 2006. Six figures from four recent sources, for 2017 to 2024, lie between 21,862 and 36,415 kg CO₂e/kg, which is 1.2 to 1.9 times as high. Four of the six count only a mine's own fuel, its process emissions and the electricity it buys. The dataset counts the supply chains as well, so on the same gold it should score higher than such a figure, not lower. No unit or linking error was found. The question to BAFU: are the gold datasets due for an update?",
   "exposure": "Eight datasets buy `Gold, primary, at refinery` directly, among them `Integrated circuit, IC, logic type, at plant` (234939) with 0.0108 kg per kg. Through that circuit, gold carries 35.5 of the 161 kg CO₂e per kg of `Printed wiring board, surface mounted, unspec., Pb free, at plant` (593934). With the recent figures the board would score about 5.5 to 33 kg CO₂e/kg higher. Only climate change was compared.",

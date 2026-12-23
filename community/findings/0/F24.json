@@ -28,7 +28,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "`Sheet rolling, chromium steel` (440148) stands twice, with the same amount, in four datasets:\n\n- 354541 buffer tank: 220 kg\n- 392086 container for a diaphragm compressor: 1,500 kg\n- 539733 diaphragms for a diaphragm compressor: 405 kg\n- 242470 electrolyser, operation and maintenance: 0.185 kg per hour\n\nNone of them buys chromium steel. The second row should be the steel itself. The electrolyser datasets 377220 and 168955 contain the same container and diaphragms. There, 1,500 kg and 405 kg of `Chromium steel 18/8, at plant` (609015) stand next to the same amounts of rolling. Of the 116 datasets with this rolling, 85 buy the same mass of chromium steel. No other dataset has two identical rolling rows.\n\nThe transport points the same way. The lorry row of the buffer tank is 22 tkm, which is 220 kg over 100 km.\n\n392086 and 539733 also list the same lorry transport twice, with 250 and 231 tkm.",
   "exposure": "With 4.418 kg CO₂-eq per kg for the steel and 0.429 for rolling, replacing one of the two rows by steel adds 878 kg CO₂-eq to the buffer tank (now 195), 5,983 kg to the container (now 3,187), 1,615 kg to the diaphragms (now 3,856) and 0.74 kg per hour to 242470 (now 1.73). Two datasets for hydrogen from electrolysis, 148627 and 409620, buy 242470.",

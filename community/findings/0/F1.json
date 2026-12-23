@@ -42,16 +42,18 @@
     "summary": "FOEN confirmed the error and gave corrected amounts. They equal each dataset's own polyethylene granulate input. FOEN said it will correct the datasets in its next release.",
     "url": "https://github.com/sentier-dev/sentier-bafu/issues/6#issuecomment-6312243969"
   },
-  "fixed_in": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "The three datasets have the corrected amounts: 0.00957, 0.0423 and 0.0363 kg.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/160"
+  },
   "closed": null,
   "related": [],
   "threads": [
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/1"
   ],
-  "next": {
-    "action": "Verify the corrected amounts in the next BAFU release; then record the correction and retire patch 0001.",
-    "role": "maintainer"
-  },
+  "next": null,
   "retained": [
     {
       "kind": "earlier-interpretation",

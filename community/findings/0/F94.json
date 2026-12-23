@@ -121,17 +121,19 @@
   "repeated": null,
   "sent": null,
   "answer": null,
-  "fixed_in": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "The twenty datasets now use kBq, and the workbook is back near the values of 2025.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/pull/160"
+  },
   "closed": null,
   "related": [
     "F12",
     "F27"
   ],
   "threads": [],
-  "next": {
-    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
-    "role": "reviewer"
-  },
+  "next": null,
   "retained": [],
   "notes": "The two units themselves are F12 ([#32](https://github.com/sentier-dev/sentier-bafu/issues/32)). Giving the twenty datasets in kBq would remove the cause.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome."
 }

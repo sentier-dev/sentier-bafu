@@ -188,7 +188,8 @@
   ],
   "scope": "Electricity, production mix and Electricity mix, 1 kWh output. The shortfalls occur in the original XML before any database import.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Iceland 610859 and 278334 each sum to 0.701303 kWh. New Zealand 278507 and 415653 sum to 0.823786 kWh. Philippine production 168473 sums to 0.906516 kWh. [Oberschelp (2025), Electricity mixes in the UVEK database (v2025)](https://www.bafu.admin.ch/dam/de/sd-web/sk1lTsVsPFP8/report_update_lci_electricity_mixes.pdf) shows geothermal generation in Figure 4, while Table 6 lists no default geothermal supplier. No explicit geothermal electricity supplier appears in these mixes. Could the technology mapping have left some shares without an exchange?",
   "exposure": "Grid datasets 552846 and 308503 directly use the Icelandic mixes. If the entire Icelandic gap were supplied by a technology with an illustrative intensity of 50 g CO₂e/kWh, the added burden would be 0.298697 × 50 = 14.93 g CO₂e per kWh of mix, holding other inputs fixed. This is a sensitivity only.",

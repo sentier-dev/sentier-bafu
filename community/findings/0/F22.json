@@ -19,7 +19,8 @@
   ],
   "scope": "",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "271499 `Heat, from natural gas` (LU) takes 0.7998 MJ from the CHP plant 542426 and 0.2002 MJ from itself. Of the 33 other datasets with this name, 26 buy from `Heat, natural gas, at heat plant`, and none buys from itself. A heat plant for Luxembourg exists, 284631, and no dataset buys it. The comments give a heat production of about 250 TJ for the heat plant and 1,000 TJ for the CHP plant. These are the two shares, 20 % and 80 %. So the 0.2002 MJ were probably meant for 284631.",
   "exposure": "The loop cancels out, so the dataset scores exactly like its CHP input: 0.05860 kg CO₂-eq per MJ. With the heat plant in place of the loop it would be 0.06337. The published value is 7.5 % below that. No other dataset uses 271499.",

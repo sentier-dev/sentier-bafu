@@ -7,7 +7,8 @@
   "datasets": [],
   "scope": "`Nitrogen` to water (647 exchanges on 506 datasets) and `Nitrogen, organic bound` to water (413)",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Both carry CAS 7727-37-9, molecular nitrogen (N₂). The flow list (`SetupDatabase_file.CSV` of the BAFU:2025 SimaPro import guide; the 2026 download has no such file) writes `Formula: N` under Waterborne and `Formula: N2` under Airborne with that number, and the release's openLCA package gives `Nitrogen` to water the formula N2; probably an inherited convention. A question, not a value defect: what does `Nitrogen` to water measure (202 exchanges call it a sum parameter), and where it is total N, do nitrate and ammonium on the same dataset count twice? Of the 104 unit processes that report it next to those species, it is smaller than their nitrogen in 70, so there it cannot be their sum; a double count could occur in the other 34, and none has been shown.",
   "exposure": "",

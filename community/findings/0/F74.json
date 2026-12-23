@@ -83,7 +83,8 @@
   ],
   "scope": "Efficiency and generation fields in 12 combined heat and power (CHP) records match their electricity-only counterparts, with three additional inconsistencies. Reference output 1 kWh.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "For FI 208274 the comment gives 25.6% and 10 GWh. The 6.30 MJ/kWh gas combustion input implies an allocated electrical efficiency of 57.14%, consistent with 57.1% and 880 GWh in Table A2. The comment matches the electricity-only entry in Table A1. Other examples include HR 584432 (29.0% vs 45.98%) and CN 527507 (53.9% vs 42.81%). The same pairing occurs in CZ, DE, ES, FR, GR, HU, IE, IT and KR. Separately, ENTSO-E 513935 reports 31.4% vs 51.36% implied by 7.01 MJ/kWh. SK 426915 gives 1,500 vs 20 GWh and RME 388470 gives 770,000 vs 4,900 GWh in the narrative and production-volume entries.",
   "exposure": "Comment-based comparisons and production-volume weighting can be misleading. Changing explanatory text alone would leave fixed-exchange LCIA unchanged. The screen does not establish that gas inputs need to change.",

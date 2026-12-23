@@ -18,7 +18,8 @@
   ],
   "scope": "Ground-source and water-source heat pump production, per system produced. XML location CH. The cited study models UK systems.",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
   "observation": "Ground-source 580038 includes 301.2 + 183.1 = 484.3 kg of HDPE and 167 + 100.2 = 267.2 kg of ethylene glycol. Water-source 359884 includes 301.2 + 194.9 = 496.1 kg HDPE, 167 + 106.9 = 273.9 kg glycol and 34 + 8.5 = 42.5 kg cast iron. [Greening and Azapagic (2012), Table 2, p. 209](https://doi.org/10.1016/j.energy.2012.01.028) identify the paired quantities as horizontal and vertical configurations. The XML describes a choice of loop design.",
   "exposure": "Heat datasets 228502 and 230028 use 580038. Datasets 506782 and 572080 use 359884. Choosing one design would remove 183.1–301.2 kg HDPE from the ground system or 194.9–301.2 kg from the water system, plus associated processing. These are material sensitivities.",

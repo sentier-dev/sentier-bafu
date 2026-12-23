@@ -42,5 +42,5 @@
       "evidence_url": "https://github.com/sentier-dev/sentier-bafu/issues/32"
     }
   ],
-  "notes": ""
+  "notes": "BAFU:2026 v2 gives every elementary flow one unit."
 }
