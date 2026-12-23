@@ -50,10 +50,11 @@
   "closed": null,
   "related": [
     "F153",
-    "F154"
+    "F154",
+    "F162"
   ],
   "threads": [],
   "next": null,
   "retained": [],
-  "notes": "Check the original conversion and whether compartment amounts are intentionally reported in different energy units; avoid automatically equating fuel and emitted heat in unrelated inventories.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results.\n\nIn BAFU:2026 v2 the three helicopter datasets left (353681, 324673 and 503698) have 34.2 MJ per kg of kerosene, where v1 had 45.6. That may be a new error."
+  "notes": "Check the original conversion and whether compartment amounts are intentionally reported in different energy units; avoid automatically equating fuel and emitted heat in unrelated inventories.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results.\n\nIn BAFU:2026 v2 the three helicopter datasets left (353681, 324673 and 503698) have 34.2 MJ per kg of kerosene, where v1 had 45.6. That is F162."
 }
