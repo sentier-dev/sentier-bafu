@@ -1,0 +1,64 @@
+{
+  "schema": 2,
+  "id": "F153",
+  "issue": 153,
+  "title": "Average aviation inventories assign the entire manufacturing requirement to long-haul aircraft",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 587715,
+      "name": "Transport, aircraft, passenger",
+      "location": "RER"
+    },
+    {
+      "code": 310838,
+      "name": "Transport, aircraft, passenger, Fahrzeug",
+      "location": "RER"
+    },
+    {
+      "code": 259073,
+      "name": "Transport, aircraft, freight",
+      "location": "RER"
+    },
+    {
+      "code": 208043,
+      "name": "Transport, aircraft, freight, Fahrzeug",
+      "location": "RER"
+    }
+  ],
+  "scope": "Passenger pkm, freight tkm, four datasets.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The aggregate aircraft demand is entirely assigned to long-haul aircraft despite a mixture of short, medium and long-haul transport. Passenger medium/long observed 0 / 6.734e-11 unit/pkm; reconstructed 5.688e-11 / 1.046e-11. Freight observed 0 / 1.661e-10 unit/tkm; reconstructed 7.388e-11 / 9.219e-11. The reconstructed totals match the original demand within rounding.",
+  "exposure": "Manufacturing-related climate contribution −55.4% passenger / −29.2% freight; overall GWP sensitivities −0.134% / −0.032%. 14 freight consumers in prior audit.",
+  "method": "Sum the two aircraft supplier classes. Weight the per-haul manufacturing demands by service shares; use medium-haul aircraft as the proxy for short-haul as the source does, and include the 5% maintenance adjustment. Frischknecht & Krebs (2021), [Life Cycle Inventories of Air Transport Services; Update and Completion 2021](https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf), Tables 5.4–5.9. Table 5.9 itself records the long-haul supplier, so the discrepancy predates import.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/153"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/153#issuecomment-8004297395",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "The aircraft demand is now split between medium-haul and long-haul aircraft.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/153#issuecomment-8004297395"
+  },
+  "closed": null,
+  "related": [
+    "F152",
+    "F154"
+  ],
+  "threads": [],
+  "next": null,
+  "retained": [],
+  "notes": "Ask whether use of a long-haul proxy was intentional; if not, split the coefficients between aircraft types. Do not present the reconstructed values as an authorised change.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}

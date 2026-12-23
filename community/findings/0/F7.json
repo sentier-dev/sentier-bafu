@@ -1,17 +1,184 @@
 {
   "schema": 2,
   "id": "F7",
-  "issue": null,
-  "title": "LCIA workbook: ecotoxicity total differs from its parts by more than 5 % on 33 rows; 110 datasets score zero",
+  "issue": 105,
+  "title": "Results workbook 2026: 33 ecotoxicity totals are lower than the sum of the parts",
   "kind": "defect",
-  "datasets": [],
-  "scope": "published LCIA workbook 2026 v1",
-  "releases": [
-    "2026-v1"
+  "datasets": [
+    {
+      "code": 152186,
+      "name": "Metallization paste, front side, at plant",
+      "location": "RER"
+    },
+    {
+      "code": 163555,
+      "name": "CPU, network equipment, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 169184,
+      "name": "Platinum, at regional storage",
+      "location": "RER"
+    },
+    {
+      "code": 176100,
+      "name": "Maneb, at regional storehouse",
+      "location": "CH"
+    },
+    {
+      "code": 183914,
+      "name": "Resistor, SMD type, surface mounting, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 184135,
+      "name": "Rhodium, at regional storage",
+      "location": "RER"
+    },
+    {
+      "code": 185726,
+      "name": "Resistor, unspecified, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 188482,
+      "name": "xx Copper, primary, from platinum group metal production",
+      "location": "ZA"
+    },
+    {
+      "code": 200442,
+      "name": "Silver, from combined gold-silver production, at refinery",
+      "location": "PE"
+    },
+    {
+      "code": 227318,
+      "name": "xx Nickel, primary, from platinum group metal production",
+      "location": "ZA"
+    },
+    {
+      "code": 231775,
+      "name": "Gold, primary, at refinery",
+      "location": "GLO"
+    },
+    {
+      "code": 245996,
+      "name": "xx Mancozeb, at regional storage",
+      "location": "RER"
+    },
+    {
+      "code": 275898,
+      "name": "Platinum, primary, at refinery",
+      "location": "ZA"
+    },
+    {
+      "code": 292035,
+      "name": "Connector, PCI bus, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 301775,
+      "name": "Metallization paste, back side, at plant",
+      "location": "RER"
+    },
+    {
+      "code": 312262,
+      "name": "Inductor, low value multilayer chip type, LMCI, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 313045,
+      "name": "xx Maneb, at regional storehouse",
+      "location": "RER"
+    },
+    {
+      "code": 313761,
+      "name": "Silver, at regional storage",
+      "location": "RER"
+    },
+    {
+      "code": 336763,
+      "name": "Disposal, zinc in car shredder residue, 0% water, to municipal incineration",
+      "location": "CH"
+    },
+    {
+      "code": 364234,
+      "name": "Silver, from combined gold-silver production, at refinery",
+      "location": "GLO"
+    },
+    {
+      "code": 376682,
+      "name": "PEM electrolyzer, Stack",
+      "location": "GLO"
+    },
+    {
+      "code": 388864,
+      "name": "Switch, toggle type, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 409460,
+      "name": "Rhodium, primary, at refinery",
+      "location": "ZA"
+    },
+    {
+      "code": 440702,
+      "name": "Gold, from combined gold-silver production, at refinery",
+      "location": "PE"
+    },
+    {
+      "code": 473651,
+      "name": "Gold, at regional storage",
+      "location": "RER"
+    },
+    {
+      "code": 504085,
+      "name": "Disposal, used mineral oil, 10% water, to hazardous waste incineration",
+      "location": "CH"
+    },
+    {
+      "code": 513680,
+      "name": "Sodium dithionite, anhydrous, at plant",
+      "location": "RER"
+    },
+    {
+      "code": 521266,
+      "name": "Dithiocarbamate-compounds, at regional storehouse",
+      "location": "CH"
+    },
+    {
+      "code": 522736,
+      "name": "Exhaust gas treatment 1",
+      "location": "RER"
+    },
+    {
+      "code": 538637,
+      "name": "Silver, from combined gold-silver production, at refinery",
+      "location": "PG"
+    },
+    {
+      "code": 548073,
+      "name": "Gold, from combined gold-silver production, at refinery",
+      "location": "PG"
+    },
+    {
+      "code": 551369,
+      "name": "Palladium, primary, at refinery",
+      "location": "ZA"
+    },
+    {
+      "code": 563845,
+      "name": "Dithiocarbamate-compounds, at regional storehouse",
+      "location": "RER"
+    }
   ],
-  "observation": "33 rows where the ecotoxicity total differs from inorganics + organics by more than 5 % (worst 23.4 %); 110 datasets score zero in every category.",
-  "exposure": "",
-  "method": "Measured on the published LCIA workbook only; inventories not recomputed.",
+  "scope": "LCIA results workbook of BAFU:2026 v1, columns for freshwater ecotoxicity",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "The workbook gives freshwater ecotoxicity as a total and in two parts, inorganics and organics. For 33 datasets the two parts add up to more than 5% above the total. The largest gap is 23.4%, for `Disposal, zinc in car shredder residue, 0% water, to municipal incineration` (336763). The gap goes one way: in all 239 rows where it is above 1%, the total is the lower figure. The ecotoxicity results were not computed from the inventories. Which of the three columns is meant to be used?",
+  "exposure": "A total that is not the sum of its parts looks like an import error to whoever checks an import against the workbook. The 33 datasets include gold, silver and platinum group metals, and electronic components.",
+  "method": "The columns of the LCIA results workbook were compared with each other, row by row. The inventories behind the rows of zeros in the notes were read in the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`).",
   "reported": {
     "by": "mklarmann",
     "date": "2026-09-25",
@@ -27,9 +194,9 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/7"
   ],
   "next": {
-    "action": "Recompute the 33 ecotoxicity rows from an independent score run before sending to FOEN.",
+    "action": "A second person computes the ecotoxicity of some of the 33 datasets from their inventories. Then the finding is reported to FOEN.",
     "role": "reviewer"
   },
   "retained": [],
-  "notes": ""
+  "notes": "110 other rows of the workbook are zero in every category. 107 of these datasets hold nothing but their own product. Three (302215, 436131, 594482) add only carbon dioxide taken from the air. So the zeros come from the inventories. Six of the 110 are bought by another dataset: 180718, 246725, 267135, 302215, 509435 and 571397. In the workbook of BAFU:2025, 109 of the 110 were zero as well, in GWP and in UBP.\n\n`Exhaust gas treatment 1` (522736) is close to zero, so its percentage says little.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement is welcome.\n\nBAFU:2026 v2 has 35 such datasets in its workbook."
 }

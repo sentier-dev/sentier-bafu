@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "id": "F115",
+  "issue": 115,
+  "title": "Freight in two DN 300 sewer inventories exceeds the amounts reconstructed from material masses",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 277234,
+      "name": "Sewer system, construction, GFRP pipe, SN 10000-20000, DN 300, profile 4",
+      "location": "CH"
+    },
+    {
+      "code": 586984,
+      "name": "Disposal, sewer system, PP-HM pipe, SN 16, DN 300, profile 1",
+      "location": "CH"
+    }
+  ],
+  "scope": "Swiss sewer construction and disposal, per metre.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "The four freight exchanges to 243234 total 267.43 tkm/m for GFRP construction and 594.20 tkm/m for PP-HM disposal. Reconstructing freight from the corresponding materials gives about 214.23 and 567.68 tkm/m. Are there additional loads or different distances for these profiles?",
+  "exposure": "The differences under these assumptions are 53.20 and 26.52 tkm per metre. The distance assumptions are the main uncertainty.",
+  "method": "The audit used the [original ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) with [Sentier’s archive checksum](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). For 277234 assume 100 km for pipe, 30 km for concrete and gravel, and 2,300 kg/m³ for concrete. Calculate (9.1 × 100 + (0.556 × 2,300 + 346 + 5,486) × 30) / 1,000 = 214.23 tkm/m. For 586984 assume 80 km to treatment. Calculate (12 + 419 + 1,186 + 5,479) × 80 / 1,000 = 567.68 tkm/m. The 27.41 tkm entry also appears in another DN 300 profile with a different material.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/115"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/115#issuecomment-7958290366",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check the load and route behind each freight entry, particularly the 27.41 tkm exchange in 586984, before adjusting either total.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

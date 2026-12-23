@@ -2,16 +2,17 @@
   "schema": 2,
   "id": "F5",
   "issue": null,
-  "title": "Chloride to water: seven sub-compartments in the files, one entry without sub-compartment in the flow list",
+  "title": "Chloride to water: seven sub-compartments in the files, one flow in the list",
   "kind": "difference",
   "datasets": [],
   "scope": "flow list, all releases",
   "releases": [
-    "2026-v1"
+    "2026-v1",
+    "2026-v2"
   ],
-  "observation": "The XML declares chloride to water with seven sub-compartments (ocean, river, groundwater …); the published flow list carries one `Chloride` without sub-compartment. A structure question, not a value defect.",
+  "observation": "The release files declare chloride to water with seven sub-compartments, in 1,397 exchanges: river (644), groundwater, long-term (234), groundwater (140), unspecified (120), ocean (103), river, long-term (91) and lake (65). The published flow list carries one `Chloride` without a sub-compartment. This is a question of structure, not a value defect.",
   "exposure": "",
-  "method": "Structure question about the published flow list; no value defect.",
+  "method": "Counted in the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`). The published flow list was read beside it.",
   "reported": {
     "by": "mklarmann",
     "date": "2026-09-25",
@@ -32,9 +33,9 @@
     "https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/5"
   ],
   "next": {
-    "action": "Check whether the Brightway Flows crosswalk keeps the seven chloride sub-compartments distinct.",
+    "action": "Nothing to do for now. The Brightway Flows crosswalk keeps the seven apart, with one exception given in the notes.",
     "role": "flow curator"
   },
   "retained": [],
-  "notes": ""
+  "notes": "The Brightway Flows crosswalk for BAFU:2026 v1 was read on 22 December 2026. It maps the seven sub-compartments to six flows. `groundwater, long-term` and `river, long-term` share one, and the crosswalk marks both as a close match, not an exact one.\n\nBAFU:2026 v2 still has the seven sub-compartments, in 1,375 exchanges."
 }

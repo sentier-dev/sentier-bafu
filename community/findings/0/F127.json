@@ -1,0 +1,47 @@
+{
+  "schema": 2,
+  "id": "F127",
+  "issue": 127,
+  "title": "Organic tomatoes 272960 use the same number for tunnel area, steel and two polypropylene purchases",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 272960,
+      "name": "Tomatoes organic, tunnel, at farm",
+      "location": "CH"
+    }
+  ],
+  "scope": "Per kg of Swiss organic tunnel tomatoes.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "Tunnel infrastructure is 0.0625 m²-year. Low-alloyed steel, polypropylene for film extrusion and polypropylene for injection moulding are each 0.0625 kg. The two polypropylene purchases sum to 0.125 kg/kg fruit.",
+  "exposure": "The recorded steel and total polypropylene are about 11.8 and 33.9 times those material estimates respectively. The appropriate split between the two plastic uses remains uncertain.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). At a yield of 160,000 kg/ha, the tunnel area is 10,000 / 160,000 = 0.0625 m²-year/kg. Tables 6 and 8 of [Kägi et al. (2021), Life cycle assessment of tomatoes and green beans](https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf) give 844 kg of steel and 590 kg of plastic per hectare. This implies 844 / 160,000 = 0.005275 kg steel and 590 / 160,000 = 0.003688 kg plastic per kg fruit.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/127"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/127#issuecomment-7958309769",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F123"
+  ],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check whether the area formula was reused for the material rows. Verify the equipment quantities, split between extrusion and injection moulding and corresponding processing services.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

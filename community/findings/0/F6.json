@@ -2,16 +2,57 @@
   "schema": 2,
   "id": "F6",
   "issue": null,
-  "title": "Concrete effluent treatment on 4 of 63 CH concrete datasets",
+  "title": "Concrete effluent treatment: bought by 6 of 62 Swiss concrete datasets",
   "kind": "question",
-  "datasets": [],
+  "datasets": [
+    {
+      "code": 150482,
+      "name": "Concrete, exacting, with de-icing salt contact, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 260003,
+      "name": "Concrete, sole plate and foundation, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 321183,
+      "name": "Poor concrete, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 349211,
+      "name": "Lightweight concrete block, expanded clay, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 367058,
+      "name": "Concrete, normal, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 371401,
+      "name": "Autoclaved aerated concrete block, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 459528,
+      "name": "Concrete, exacting, at plant",
+      "location": "CH"
+    },
+    {
+      "code": 780885,
+      "name": "Normal concrete, C20/25, with resource correction, at plant",
+      "location": "CH"
+    }
+  ],
   "scope": "CH concrete family",
   "releases": [
     "2026-v1"
   ],
-  "observation": "`Treatment, concrete production effluent` (0.0143 m³/m³) is carried by 4 of the 63 CH concrete datasets and by none of the civil-engineering concretes. Inconsistent modelling or a scope choice?",
+  "observation": "Six of the 62 Swiss datasets for concrete per m³ buy `Treatment, concrete production effluent, to wastewater treatment, class 3` (218890): five between 0.0131 and 0.0147 m³ per m³, and `Normal concrete, C20/25, with resource correction, at plant` (780885) 0.0348 m³ per m³. Two datasets for concrete blocks (349211, 371401) buy 0.0000833 m³ per kg. The other 56 do not buy it, among them all five concretes for civil engineering. Is the difference a choice of scope?",
   "exposure": "",
-  "method": "Counted across the 63 CH concrete datasets.",
+  "method": "Counted in the ecoSpold XML of BAFU:2026 v1 (archive SHA-256 `cbaeed4a…52f5`): Swiss datasets in the sub-category `concrete` with the unit m³.",
   "reported": {
     "by": "mklarmann",
     "date": "2026-09-25",
@@ -41,5 +82,5 @@
     "role": "maintainer"
   },
   "retained": [],
-  "notes": ""
+  "notes": "The count reported on 25 September 2026, which FOEN answered, was 4 of 63 datasets. It left out `Poor concrete, at plant` (321183) and `Normal concrete, C20/25, with resource correction, at plant` (780885)."
 }

@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "id": "F118",
+  "issue": 118,
+  "title": "Railway platform 330288 appears to understate bitumen sealing by about 1,000× and reinforcing steel by 10×",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 330288,
+      "name": "Platform, standard",
+      "location": "CH"
+    }
+  ],
+  "scope": "One m²-year of Swiss railway platform.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "The inventory purchases 0.000702 kg of bitumen sealing and 0.006512 kg of reinforcing steel per m²-year. Both small figures also appear in the report appendix. The material schedule and service lives imply about 0.700 kg and 0.06514 kg respectively.",
+  "exposure": "Changing both quantities raises estimated GWP100 from 6.056 to 7.100 kg CO₂-eq/m²-year (+17.2%). Estimated impact for average track 245979 increases by 0.73%.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). From Table 14 of [Conrad et al. (2024), Swiss railway infrastructure study](https://www.aramis.admin.ch/Default?DocumentID=72489&Load=true), calculate 0.0175 t × 1,000 / 25 years = 0.700 kg/m²-year for sealing and (3.81 + 0.111 + 1.16) / 78 years ≈ 0.06514 kg/m²-year for reinforcement. The reconstructed reinforcement plus the associated converter steels gives 0.12939 kg, close to the 0.1295 kg rolling service.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/118"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/118#issuecomment-7958295939",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please verify the tonne-to-kilogram conversion for sealing and the annualisation of reinforcing steel against the source calculations.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 2,
+  "id": "F114",
+  "issue": 114,
+  "title": "Vitrified clay sewers record 3.776–5.615 kg of gravel per metre where freight supports a volume in m³",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 417414,
+      "name": "Sewer system, construction, vitrified clay pipe, DN 300, profile 2",
+      "location": "CH"
+    },
+    {
+      "code": 318673,
+      "name": "Sewer system, construction, vitrified clay pipe, DN 600, profile 3",
+      "location": "CH"
+    },
+    {
+      "code": 349946,
+      "name": "Sewer system, construction, vitrified clay pipe, DN 800, profile 3",
+      "location": "CH"
+    }
+  ],
+  "scope": "Swiss DN 300, 600 and 800 sewer construction, per metre.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "Gravel inputs to supplier 292551 sum to 3.776, 5.124 and 5.615 kg/m. Treating these numbers as m³ and applying a density of 1,800 kg/m³ gives 6,797, 9,223 and 10,107 kg/m, consistent with the freight quantities.",
+  "exposure": "With that density conversion, estimated complete-system climate impacts rise from 366.4 to 387.4, 761.4 to 789.9 and 960.6 to 991.8 kg CO₂-eq/m respectively.",
+  "method": "The audit used the [original ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) with [Sentier’s archive checksum](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). For DN 300 add the two gravel purchases (0.647 + 3.129) and multiply by 1,800 to get 6,796.8 kg/m. Independently, the gravel freight at 30 km gives (34.95 + 168.95) / 30 × 1,000 ≈ 6,797 kg/m. Disposal dataset 554715 also accounts for about 6,796 kg of gravel. Repeat the supplier sum for DN 600 and DN 800.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/114"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/114#issuecomment-7958288488",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check the source volume and density conversion for the two gravel inputs in each dataset. Confirm the intended mass before changing the kilogram purchases.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

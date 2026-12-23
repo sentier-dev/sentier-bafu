@@ -1,0 +1,60 @@
+{
+  "schema": 2,
+  "id": "F152",
+  "issue": 152,
+  "title": "Aircraft waste heat is three orders of magnitude lower than kerosene energy",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 587715,
+      "name": "Transport, aircraft, passenger",
+      "location": "RER"
+    },
+    {
+      "code": 259073,
+      "name": "Transport, aircraft, freight",
+      "location": "RER"
+    },
+    {
+      "code": 466749,
+      "name": "Transport, aircraft, passenger, long-haul",
+      "location": "RER"
+    }
+  ],
+  "scope": "23 aircraft inventories, 69 heat exchanges; per pkm/tkm or MJ of fuel as declared.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Examples recorded → reconstructed MJ/FU: 587715 0.001506 → 1.506; 259073 0.008307 → 8.307; 466749 0.001285 → 1.285. Per kg kerosene, recorded heat is 0.0456 MJ vs about 45.6 MJ for nine helicopter inventories (kerosene supplier 225199). Process 448446 records 0.001 MJ waste heat per MJ fuel.",
+  "exposure": "Direct IPCC 2021 GWP effect negligible; thermal/energy balance is inconsistent under the model’s convention.",
+  "method": "Sum the relevant heat emissions and divide by kerosene consumption in kg. Compare the aircraft result with the helicopter cohort and the direct 1 MJ fuel reference. Frischknecht & Krebs (2021), [Life Cycle Inventories of Air Transport Services; Update and Completion 2021](https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf), and prior 2016 report.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/152"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/152#issuecomment-8004282357",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": {
+    "release": "2026-v2",
+    "detail": "In the aircraft datasets the waste heat is now 43.2 MJ per kg of kerosene.",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/152#issuecomment-8004282357"
+  },
+  "closed": null,
+  "related": [
+    "F153",
+    "F154",
+    "F162"
+  ],
+  "threads": [],
+  "next": null,
+  "retained": [],
+  "notes": "Check the original conversion and whether compartment amounts are intentionally reported in different energy units; avoid automatically equating fuel and emitted heat in unrelated inventories.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results.\n\nIn BAFU:2026 v2 the three helicopter datasets left (353681, 324673 and 503698) have 34.2 MJ per kg of kerosene, where v1 had 45.6. That is F162."
+}

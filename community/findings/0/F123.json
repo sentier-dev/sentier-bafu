@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "id": "F123",
+  "issue": 123,
+  "title": "Swiss organic tomatoes 272960 take in 2.6375 kg of irrigation water but release or retain 26.45 kg",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 272960,
+      "name": "Tomatoes organic, tunnel, at farm",
+      "location": "CH"
+    }
+  ],
+  "scope": "Per kg of tomatoes grown in a Swiss organic tunnel.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "The tap water purchase is 2.6375 kg, while evaporation of 18.5 kg, discharge of 0.007 m³ and water in the product of 0.95 kg total 26.45 kg. Figure 38 already shows the low input.",
+  "exposure": "Using 26.375 kg instead of 2.6375 kg increases the estimated EF 3.1 water-use score from 0.0237 to about 0.0605 m³ world-eq/kg (+155%).",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Tables 6 and 8 of [Kägi et al. (2021), Life cycle assessment of tomatoes and green beans](https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf) give 4,220 m³/ha and 160 tonnes/ha. Calculate 4,220 × 1,000 / 160,000 = 26.375 kg/kg. This balances the three outputs within 0.3%. The irrigation electricity input independently agrees with 422 kWh/ha.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/123"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/123#issuecomment-7958303807",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check the yield and water conversion behind Figure 38 and the XML tap water exchange. The source data support a factor of ten increase.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

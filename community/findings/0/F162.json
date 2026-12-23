@@ -1,0 +1,51 @@
+{
+  "schema": 2,
+  "id": "F162",
+  "issue": 162,
+  "title": "Three helicopter datasets take 34.2 MJ/kg as the energy content of kerosene, the aircraft take 43.2",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 353681,
+      "name": "Transport, freight helicopter, single-engine",
+      "location": "CH"
+    },
+    {
+      "code": 324673,
+      "name": "Transport, passenger helicopter, twin-engine",
+      "location": "CH"
+    },
+    {
+      "code": 503698,
+      "name": "Transport, passenger, helicopter, single-engine",
+      "location": "CH"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v2"
+  ],
+  "observation": "BAFU:2026 v2 gives two values for the energy content of kerosene. It uses each one to calculate the waste heat:\n\n- **The three helicopter datasets:** 34.2 MJ per kg. The amounts fit it, and the remarks name 34.20 as the energy content of kerosene.\n- **The 16 new aircraft datasets:** 43.2 MJ per kg. The amounts fit it, and the remarks in six of them name 43.2 as the energy content of kerosene.\n\nBoth groups were updated in the same project. 43.2 is in the usual range for kerosene and 34.2 is not, so two digits may have been swapped.\n\n| Dataset | Kerosene, kg per hour | Waste heat now, MJ | With 43.2 MJ/kg |\n|---|---|---|---|\n| 353681 | 188.78 | 6,456 | 8,155 |\n| 324673 | 212.61 | 7,271 | 9,185 |\n| 503698 | 175.52 | 6,003 | 7,583 |",
+  "exposure": "The waste heat of the three datasets is 21 % too low. The climate result doesn't change, because waste heat has no climate factor. I did not check other indicators.\n\n16 datasets buy one of them directly, for pipelines and wood from forests. No dataset buys 324673.",
+  "method": "I read the ecoSpold XML of BAFU:2026 v2 (17 December 2026) with a small parser written for this check, not through an importer. For each dataset I added up its emissions of waste heat to air and divided the sum by its input of kerosene (225199). I did this for every dataset that has both, and read the remarks of the rows.\n\nThis is new in v2. In v1 the same three datasets had 45.6 MJ per kg.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/162"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F152"
+  ],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Suggested correction: 43.2 MJ per kg in the three datasets.\n\nA second point in the same three datasets: their description says that emissions during take-off and landing go to `low. pop.` and those of the cruise to `unspecified`. In the files, every emission has the same compartment in both phases, mostly `low. pop.`. Was the split meant to be there?\n\nI found this while I measured #152 again. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement by someone else is welcome."
+}

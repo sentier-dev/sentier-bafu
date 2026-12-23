@@ -1,0 +1,60 @@
+{
+  "schema": 2,
+  "id": "F120",
+  "issue": 120,
+  "title": "Four biogas cogeneration inventories emit 3.598 kg fossil CO₂ per kg of ignition diesel",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 324150,
+      "name": "Electricity, at cogen with ignition biogas engine, allocation exergy",
+      "location": "CH"
+    },
+    {
+      "code": 163644,
+      "name": "Electricity, at cogen with ignition biogas engine, agric. covered, alloc. exergy",
+      "location": "CH"
+    },
+    {
+      "code": 385926,
+      "name": "Heat, at cogen with ignition biogas engine, allocation exergy",
+      "location": "CH"
+    },
+    {
+      "code": 564844,
+      "name": "Heat, at cogen with ignition biogas engine, agricultural covered, alloc. exergy",
+      "location": "CH"
+    }
+  ],
+  "scope": "Electricity per kWh and heat per MJ from Swiss ignition biogas engines.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "The ratio of direct fossil CO₂ to diesel is 3.598 kg/kg across both outputs and variants. If the diesel alone supplied this carbon, it would contain 3.598 × 12/44 ≈ 98.1% carbon. Is another fossil source included in the emission?",
+  "exposure": "If ignition diesel accounts for all fossil CO₂, using 3.15 would lower direct emissions by approximately 8.1 and 8.9 g CO₂/kWh for the electricity variants.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Divide fossil CO₂ by the diesel input from 355103 in each inventory, in the order listed. The ratios are 0.065051/0.018079, 0.071623/0.019904, 0.003072/0.00085375 and 0.0019564/0.00054367. Compare with the [FOEN diesel factor](https://www.bafu.admin.ch/dam/en/sd-web/NlGIhzJ8OW0t/Faktenblatt_CO2-Emissionsfaktoren_01-2026_DE.pdf) of about 3.15 kg CO₂/kg.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/120"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/120#issuecomment-7958297841",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check the source factor, its mass or volume basis, and whether lubricating oil or other fossil inputs explain the difference. The used-oil exchange should be considered in that balance.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

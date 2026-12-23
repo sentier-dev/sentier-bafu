@@ -1,0 +1,55 @@
+{
+  "schema": 2,
+  "id": "F113",
+  "issue": 113,
+  "title": "GFRP sewer disposal records about 7–12 kg of mineral waste per metre where freight implies tonnes",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 539752,
+      "name": "Disposal, sewer system, GFRP pipe, SN 10000-20000, DN 300, profile 4",
+      "location": "CH"
+    },
+    {
+      "code": 574138,
+      "name": "Disposal, sewer system, GFRP pipe, SN 10000-20000, DN 600, profile 4",
+      "location": "CH"
+    },
+    {
+      "code": 411927,
+      "name": "Disposal, sewer system, GFRP pipe, SN 10000-20000, DN 800, profile 4",
+      "location": "CH"
+    }
+  ],
+  "scope": "Swiss DN 300, 600 and 800 glass fibre reinforced polymer sewer disposal, per metre.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "The mineral waste sent to recycling and landfill totals 7.0799, 10.623 and 12.4333 kg/m respectively. The freight quantities suggest about 1,000 times those masses. Pipe disposal is recorded separately and appears consistent.",
+  "exposure": "Multiplying only the mineral treatment quantities by 1,000 gives estimated changes from 427 to 471, 818 to 886 and 1,207 to 1,287 kg CO₂-eq/m for complete systems 82215, 342948 and 753196 respectively.",
+  "method": "The audit used the [original ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) with [Sentier’s archive checksum](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Sum every input to 360832, 457613, 171658 and 256569, retaining repeated exchanges. For DN 300, at an assumed 80 km to treatment, gravel freight implies (27.65 + 438.96) / 80 × 1,000 ≈ 5,833 kg and concrete freight implies 99.73 / 80 × 1,000 ≈ 1,247 kg. Together that is about 7,080 kg/m. The 9.1 kg pipe separately accounts for about 0.73 tkm.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/113"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/113#issuecomment-7958271852",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check whether the source quantities are tonnes and the disposal suppliers expect kilograms. Preserve the separate pipe disposal and existing freight if confirmed.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

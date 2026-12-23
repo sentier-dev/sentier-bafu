@@ -1,0 +1,47 @@
+{
+  "schema": 2,
+  "id": "F148",
+  "issue": 148,
+  "title": "Scooter charger PCB quantities in square metres appear assigned to kg-based mounted-board suppliers",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 612144,
+      "name": "Charger, for electric scooter",
+      "location": "RER"
+    }
+  ],
+  "scope": "Per kg charger.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "Bare PCB areas in original 3.025 kg charger BOM: 0.00584 m² surface mount, 0.03495 + 0.00224 m² through-hole. Normalised 0.0019306 and 0.012294 m²/kg. BAFU retains those numbers but links kg-based mounted-board suppliers 593934 and 356003, rather than area-based bare-board suppliers 236561 and 505060.",
+  "exposure": "Relinking to the two bare-board suppliers in isolation: +0.488 kg CO₂-eq/kg charger (+2.40%).",
+  "method": "Calculate 0.00584/3.025 and (0.03495 + 0.00224)/3.025; reconcile units, supplier names and PCB mounting boundary. Swiss E-Scooter research project, component inventory report, pp. 61 and 65; [project English summary](https://www.newride.ch/documents/Forschungsprojekt_E-Scooters_2013/SB_E-Scooter_Zusammenfassung_Engl.pdf).\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/148"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/148#issuecomment-8004294262",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F147"
+  ],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Confirm bare board vs mounted board and the intended unit, then correct mapping with no duplicated mounting operations. Do not sum the sensitivity with the overlapping manufacturing service sensitivity without a combined model.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}

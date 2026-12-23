@@ -1,0 +1,52 @@
+{
+  "schema": 2,
+  "id": "F125",
+  "issue": 125,
+  "title": "Heated tomato inventories 366205 and 372602 appear to enter kWh against an MJ heat supplier",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 366205,
+      "name": "Tomatoes conventional, hors-sol heated, at greenhouse, late harvest",
+      "location": "CH"
+    },
+    {
+      "code": 372602,
+      "name": "Tomatoes conventional, hors-sol heated, at greenhouse, early harvest",
+      "location": "CH"
+    }
+  ],
+  "scope": "Heat per kg of Swiss greenhouse tomatoes, late and early harvests.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "Supplier 358951 provides 4.9098 and 6.7097 MJ/kg respectively. Those numbers closely match the heat requirement expressed in kWh/kg. The auxiliary electricity inputs of 0.048969 and 0.06701 kWh/kg also agree with the documented 1% of heating demand on that basis.",
+  "exposure": "Multiplying just these purchased heat quantities by 3.6 adds an estimated 0.97 and 1.32 kg CO₂-eq/kg of tomatoes respectively.",
+  "method": "[BAFU:2026 v1 ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) (SHA-256 `cbaeed4a…52f5`). Use Tables 6 and 10 of [Kägi et al. (2021), Life cycle assessment of tomatoes and green beans](https://www.bafu.admin.ch/dam/en/sd-web/GVmLWCDjKVBI/report_tomatoes_and_beans.pdf). The yield is 310 t/ha. Late harvest requires 1,524 MWh/ha × 3,600 / 310,000 ≈ 17.70 MJ/kg. Early harvest requires 2,083 MWh/ha × 3,600 / 310,000 ≈ 24.19 MJ/kg. Compare with the heat exchange unit and mean value.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/125"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/125#issuecomment-7958307859",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [
+    "F124"
+  ],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please verify energy conversion in the source calculation. The obsolete supplier links in #92 and [catalogue issue 50](https://gitlab.com/eos-lci/lci-bafu-catalog/-/issues/50) are related. A link change alone would leave the heat quantity discrepancy in place.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}

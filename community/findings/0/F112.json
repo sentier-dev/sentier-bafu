@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "id": "F112",
+  "issue": 112,
+  "title": "Residential methanol fuel cell 576013 emits half the biogenic CO₂ implied by its methanol input",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 576013,
+      "name": "Heat, residential, by conversion of methanol using fuel cell, DMFC allocated by exergy, distributed by truck, produced by Electrolysis, PEM using electricity from grid and carbon sourced from DAC",
+      "location": "CH"
+    },
+    {
+      "code": 209702,
+      "name": "Heat, residential, by conversion of methanol using fuel cell, DMFC allocated by exergy, distributed by truck, produced by Electrolysis, PEM using electricity from Solar PV + Wind (MA) and carbon sourced from DAC",
+      "location": "CH"
+    }
+  ],
+  "scope": "1 MJ of heat from a direct methanol fuel cell, with carbon from direct air capture.",
+  "releases": [
+    "2026-v1",
+    "2026-v2"
+  ],
+  "observation": "Both heat inventories consume 0.01743 kg methanol/MJ. The grid-electricity route emits 0.01195 kg biogenic CO₂/MJ and the renewable route 0.02391 kg. Their electricity counterparts report 0.6798 kg CO₂ per 0.4954 kg methanol.",
+  "exposure": "The difference is about 12 g biogenic CO₂/MJ. It affects carbon balances and methods that characterise this flow. A method assigning zero to biogenic CO₂ would show no direct change.",
+  "method": "The audit used the [original ecoSpold XML](https://files.brightway.dev/bafu-2026-v1-ecospold.zip) with [Sentier’s archive checksum](https://github.com/sentier-dev/sentier-bafu/blob/main/src/bafu_community_fixes/download.py). Compare the methanol supply and biogenic CO₂ exchanges for heat and electricity separately. The electricity ratio is 0.6798 / 0.4954 ≈ 1.372 kg CO₂/kg methanol. Applying it to heat gives 0.01743 × 1.372 ≈ 0.02391 kg CO₂/MJ.\n\n[Sacchi & Bauer (2024), LCA of Power-to-X processes and applications in the residential sector](https://www.bafu.admin.ch/dam/en/sd-web/kCYpryYBYcZt/report_lca_power-to-X_in_residential_sector.pdf)",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/112"
+  },
+  "repeated": {
+    "by": "mklarmann",
+    "date": "2026-12-22",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/112#issuecomment-7958286603",
+    "result": "reproduced"
+  },
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "Report to FOEN with the next batch.",
+    "role": "maintainer"
+  },
+  "retained": [],
+  "notes": "Please check the allocation of the CO₂ exchange in 576013 against the paired electricity inventory and 209702. If the methanol basis is shared, the expected emission is about 0.02391 kg/MJ.\n\nAI assisted with the inventory analysis, calculations and drafting. Data from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. An independent repeat measurement is welcome."
+}
