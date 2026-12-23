@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "id": "F139",
+  "issue": 139,
+  "title": "Steel and stainless steel fittings disposal includes unrelated manufacturing inputs",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 592760,
+      "name": "Disposal, steel branch connections and fittings",
+      "location": "CH"
+    },
+    {
+      "code": 339610,
+      "name": "Disposal, stainless steel branch connections and fittings",
+      "location": "CH"
+    },
+    {
+      "code": 186004,
+      "name": "Steel branch connections and fittings",
+      "location": "CH"
+    },
+    {
+      "code": 398727,
+      "name": "Stainless steel branch connections and fittings",
+      "location": "CH"
+    }
+  ],
+  "scope": "Per kg.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Steel fitting disposal includes 6.28 kg aluminium, 6.28 kg injection moulding and 4.40 kg cast iron per kg, which appear inconsistent with disposal boundary. Compare the four datasets with Klingler et al. (2014), Tables 88–89 and 92–93.",
+  "exposure": "Published GWP / diagnostic scenario kg CO₂-eq/kg in dataset order: 44.718→0.0034, 6.760→0.0034, 12.413→2.591, 16.218→4.863. Prior calculations for heat systems 405049/429909/477503 suggest −95.3%, −90.6%, −53.7%; 10 direct and 10 further inventories.",
+  "method": "Trace original XML inputs and published disposal/production model; compare source material and treatment rows. Sensitivity omit only unexplained exchanges, calculate each removed coefficient × supplier published GWP (not a corrected full LCIA).\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/139"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Reconcile exact input identities and disposal/production modelling with source tables; preserve legitimate fitting manufacture and disposal. No definite cause identified.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
