@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "id": "F158",
+  "issue": 158,
+  "title": "OLED assembly uses a regional Asian grid despite South Korean documentation",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 502307,
+      "name": "Assembly, OLED module, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 319529,
+      "name": "OLED module, at plant",
+      "location": "GLO"
+    },
+    {
+      "code": 403224,
+      "name": "OLED screen 43 inches, at plant",
+      "location": "GLO"
+    }
+  ],
+  "scope": "502307 per kg; 319529 per kg; 403224 per screen.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "502307 purchases 14.5 kWh of RAS electricity (268196), whose Korean share is 3.83%. Documentation describes Korean manufacturing/electricity, but the source report has conflicting regional statements (Tables 9.5-5 and 9.5-7). South Korean supplier 529218 exists.",
+  "exposure": "Assembly published baseline ~30.04; Korean grid scenario ~27.62 kg CO₂-eq/kg (−8.0%). Module and screen exposed; no independent screen total asserted.",
+  "method": "Compare the raw exchange, comments and Tables 9.5-5/9.5-7 in Empa, [Life cycle inventories of the ICT sector in the UVEK database](https://www.bafu.admin.ch/dam/it/sd-web/gZ-92Z5p3ki9/report_lci_ict_sector.pdf). For sensitivity only, 14.5 × 3.6 × (0.155087096 − 0.201384613) = −2.41673 kg CO₂-eq/kg using published IPCC 2021 GWP100 per MJ.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/158"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Ask whether Eastern Asian or Korean electricity is intended; use the appropriate supplier or align the documentation.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
