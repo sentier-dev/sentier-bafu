@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F149",
+  "issue": 149,
+  "title": "Two cell inventories include aluminium rolling but omit container aluminium",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 288232,
+      "name": "Single cell, lithium-ion battery, NCM",
+      "location": "RAS"
+    },
+    {
+      "code": 490160,
+      "name": "Single cell, lithium-ion battery, LiFePO4",
+      "location": "CH"
+    }
+  ],
+  "scope": "Per kg cell.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Both buy 0.002814 kg aluminium rolling per kg, but no corresponding aluminium for the container. Container recipe supports the same 2.814 g aluminium; the cathode aluminium is distinct.",
+  "exposure": "Sensitivity +0.06% cumulative fossil CO₂/kg cell.",
+  "method": "Reconstruct 0.0067 × (0.22 + 0.40 × 0.50) = 0.002814 kg. Compare rolls, casting infrastructure, copper and polymers with the [container recipe](https://clic.psi.ch/datasets/cell-container-2/) and corrected pouch. Distinguish electrode aluminium.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/149"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Confirm the aluminium production mix and restore the missing container material if not included in another supplier.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
