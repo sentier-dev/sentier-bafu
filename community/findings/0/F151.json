@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "id": "F151",
+  "issue": 151,
+  "title": "NMVOC combustion emissions are absent in sixteen LNG shipping inventories",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 602200,
+      "name": "LNG freight ship, US route",
+      "location": "OCE"
+    },
+    {
+      "code": 307325,
+      "name": "LNG freight ship, Qatar route",
+      "location": "OCE"
+    },
+    {
+      "code": 226999,
+      "name": "LNG freight ship, Norway route",
+      "location": "OCE"
+    }
+  ],
+  "scope": "16 origin-specific LNG shipping inventories, per tkm.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Generic NMVOC is absent despite fuel-specific inventory factors in the source; methane, CO, NOx, CO₂ and N₂O reconcile with the documented fuel calculation. Expected generic NMVOC 12.33 mg/tkm.",
+  "exposure": "EF 3.1 photochemical ozone formation sensitivity +6.2–6.8%, in isolation.",
+  "method": "Calculate 0.0016478 × 0.00308 + 0.00429 × 0.735 × 0.00230 = 1.233e-5 kg/tkm. Compare the result with all NMVOC/speciated organic air flows in each XML. Bussa, Meili & Jungbluth (2025), [Life cycle inventories of long-distance transport and distribution of natural gas](https://esu-services.ch/data/public-lci-reports/), Tables 4.8–4.12.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/151"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Verify that VOCs are not already represented by speciated flows, and add only the unrepresented quantity. Distinct from the wastewater question.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
