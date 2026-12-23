@@ -1,0 +1,44 @@
+{
+  "schema": 2,
+  "id": "F155",
+  "issue": 155,
+  "title": "Medium-haul economy and business aircraft descriptions are reversed",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 593632,
+      "name": "Medium-haul passenger aviation, economy",
+      "location": "RER"
+    },
+    {
+      "code": 521682,
+      "name": "Medium-haul passenger aviation, business",
+      "location": "RER"
+    }
+  ],
+  "scope": "Per pkm; metadata only.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "593632 describes business travel with 22 passengers despite its economy title; 521682 describes economy travel with 110 passengers despite its business title. Their numerical aircraft and fuel exchanges follow the dataset names.",
+  "exposure": "Description-only correction; no quantified inventory or LCIA change.",
+  "method": "Compare the XML comments and titles with aircraft and kerosene exchanges and passenger figures in Frischknecht & Krebs (2021), [Life Cycle Inventories of Air Transport Services; Update and Completion 2021](https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf), Table 5.2.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/155"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Correct the class and passenger-count descriptions as appropriate, retaining numerical data if the check confirms they match the titles.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
