@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "id": "F154",
+  "issue": 154,
+  "title": "Long-haul cabin-class manufacturing requirements omit the passenger allocation factor",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 603112,
+      "name": "Long-haul passenger air transport, economy",
+      "location": "RER"
+    },
+    {
+      "code": 430798,
+      "name": "Long-haul passenger air transport, business",
+      "location": "RER"
+    },
+    {
+      "code": 490870,
+      "name": "Long-haul passenger air transport, first",
+      "location": "RER"
+    }
+  ],
+  "scope": "Per pkm, three classes.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Aircraft manufacturing unit/pkm, recorded → reconstructed: economy 1.5661e-11 → 1.2142e-11; business 3.6020e-11 → 2.7927e-11; first 7.7750e-11 → 6.0281e-11. Passenger-weighted class total is about 1.29223 times unclassified passenger demand. Fuel agrees within ~0.2%.",
+  "exposure": "Manufacturing contribution about 29% overstated under this interpretation; total GWP sensitivity −0.020 to −0.021%.",
+  "method": "Multiply each class aircraft coefficient by passenger allocation 0.775, with the 0.225 freight share unchanged; weight by number of passengers (195/49/7). Frischknecht & Krebs (2021), [Life Cycle Inventories of Air Transport Services; Update and Completion 2021](https://treeze.ch/fileadmin/user_upload/downloads/Publications/Case_Studies/Mobility/735_aircraftTransport_2021_v1.2.pdf), Tables 5.1, 5.2, 5.4 and 5.8–5.9.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/154"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Verify passenger-versus-cargo allocation for aircraft production, separately from the fuel allocation, before changing.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
