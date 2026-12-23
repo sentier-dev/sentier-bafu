@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "id": "F135",
+  "issue": 135,
+  "title": "BAFU multilayer pouch retains 1 kg aluminium where the existing CLIC correction uses 0.5 kg",
+  "kind": "defect",
+  "datasets": [
+    {
+      "code": 355674,
+      "name": "Multilayer pouch",
+      "location": "GLO"
+    }
+  ],
+  "scope": "Per kg pouch; persistence in BAFU of a previously corrected external inventory.",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "Aluminium 1.000 kg plus polymers 0.503 kg = 1.503 kg. Aluminium rolling is 0.500 kg; casting infrastructure and published supporting inventory also indicate about 0.500 kg metal. With 0.500 kg aluminium the total input is 1.003 kg, before any losses. Historical carculator row 3171 has 1 kg aluminium, so the discrepancy is not necessarily BAFU-specific.",
+  "exposure": "Earlier cumulative fossil-CO₂ sensitivity: pouch −35.0%, cell container −18.8%, five battery cells −0.06–0.37%. Scope 250 downstream inventories in earlier calculation.",
+  "method": "Read metal, plastic and rolling rows in 355674; reconcile mass and compare the [CLIC corrected pouch inventory v1.0.2](https://clic.psi.ch/datasets/multilayer-pouch/versions/1.0.2/) (0.5 kg aluminium, correction dated 3 November 2026). The prior audit also compared Gottardo et al. (2023) supporting inventory.\n\nEarlier AI-assisted audit of the [BAFU:2026 v1 ecoSpold archive](https://files.brightway.dev/bafu-2026-v1-ecospold.zip), SHA-256 `cbaeed4ae79c0be98709c854211cd72725d4f22f8b9b3fe334b7f343fca152f5`. Measurements have not been independently repeated in this publication step.",
+  "reported": {
+    "by": "romainsacchi",
+    "date": "2026-12-23",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/135"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "Known external correction; this finding concerns persistence in BAFU and downstream consequences. Verify intended aluminium amount rather than automatically renormalizing.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. AI assisted with measurement, calculations and drafting; independent repeat measurement is welcome. Sensitivity estimates are not official revised LCIA results."
+}
