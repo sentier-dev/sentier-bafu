@@ -1,0 +1,79 @@
+{
+  "schema": 2,
+  "id": "F164",
+  "issue": 164,
+  "title": "Swiss meadow grass: lead content 3.3 mg per kg in the datasets, 1.2 in the report",
+  "kind": "question",
+  "datasets": [
+    {
+      "code": 612456,
+      "name": "Grass from natural meadow extensive IP, at field",
+      "location": "CH"
+    },
+    {
+      "code": 211825,
+      "name": "xx Grass from natural meadow extensive organic, at field",
+      "location": "CH"
+    },
+    {
+      "code": 387454,
+      "name": "Straw, from straw areas, at field",
+      "location": "CH"
+    },
+    {
+      "code": 172853,
+      "name": "Grass from natural meadow intensive IP, at field",
+      "location": "CH"
+    },
+    {
+      "code": 141516,
+      "name": "xx Grass from natural meadow intensive organic, at field",
+      "location": "CH"
+    },
+    {
+      "code": 370776,
+      "name": "Grass from meadow intensive IP, at field",
+      "location": "CH"
+    },
+    {
+      "code": 447299,
+      "name": "xx Grass from meadow intensive, organic, at field",
+      "location": "CH"
+    },
+    {
+      "code": 259940,
+      "name": "xx Grass silage IP, at farm",
+      "location": "CH"
+    },
+    {
+      "code": 177592,
+      "name": "xx Grass silage organic, at farm",
+      "location": "CH"
+    }
+  ],
+  "scope": "",
+  "releases": [
+    "2026-v1"
+  ],
+  "observation": "The meadow datasets book heavy metals to soil as a balance: what fertiliser brings in, minus what the harvested grass takes out. Negative values are therefore intended.\n\nThe question is the lead content of the grass. The datasets use 3.3 mg per kg dry matter. The report in the BAFU documentation gives 1.2 (Nemecek, 2007, Tab. A.1, \"Grass / Hay\").\n\nThe three unfertilised datasets (612456, 211825, 387454) show it directly, because their balance is just the content of the grass. The other six metals match the report exactly:\n\n| mg per kg dry matter | Cd | Cu | Zn | Pb | Ni | Cr | Hg |\n|---|---|---|---|---|---|---|---|\n| Report, Tab. A.1 | 0.13 | 8.6 | 40 | **1.2** | 1.68 | 1.09 | 0.15 |\n| Taken out in the datasets | 0.13 | 8.6 | 40 | **3.3** | 1.68 | 1.09 | 0.15 |\n\nThe remarks cite Nemecek et al. (2004). That edition is not in the BAFU documentation, so I could not check whether it gives 3.3. Which value is meant?",
+  "exposure": "Human toxicity, non-cancer (EF 3.1, factors for agricultural soil): the metals to soil of 172853 add up to -3.2e-8 CTUh per kg. With 1.2 mg of lead it would be about -2.1e-8, a third less. It stays below zero because of mercury. Climate results do not change. I did not measure the effect on milk, meat or other products.",
+  "method": "1. I read the emissions to agricultural soil in the ecoSpold files of BAFU:2026 v1 and compared them with Tab. A.1.\n2. I recalculated 172853 from Tab. A.1 (grass), A.2 (ammonium nitrate) and A.3 (cattle liquid manure, 9 % dry matter, diluted 1:1). All seven metals come out within 0.01 mg per kg, but lead only with 3.3: -2.279 against -2.280 in the dataset. With 1.2 it would be -0.18.\n3. The other five datasets lose 2.0 to 2.5 mg of lead per kg. That is more than 1.2, so they cannot rest on the value in the report.",
+  "reported": {
+    "by": "mklarmann",
+    "date": "2026-12-24",
+    "url": "https://github.com/sentier-dev/sentier-bafu/issues/164"
+  },
+  "repeated": null,
+  "sent": null,
+  "answer": null,
+  "fixed_in": null,
+  "closed": null,
+  "related": [],
+  "threads": [],
+  "next": {
+    "action": "A second person verifies the issue in the BAFU release files. Then the finding is reported to FOEN.",
+    "role": "reviewer"
+  },
+  "retained": [],
+  "notes": "If 1.2 is meant: add 2.1 mg of lead per kg to the emission to soil in the seven datasets at field, then recalculate the two silages.\n\nThe nine datasets hold the same amounts in BAFU:2026 v2.\n\nData from the Life Cycle Inventory database of the Swiss Federal Administration, BAFU:2026. Agent-run measurement; a second measurement by someone else is welcome."
+}
